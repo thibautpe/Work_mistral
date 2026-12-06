@@ -359,12 +359,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .et:first-of-type{margin-top:0}
 .et .dh{margin-bottom:20px}
 @media(max-width:900px){.duo{grid-template-columns:1fr}}
+.tsw{display:flex;border:1px solid var(--line);flex:none}
+.tsw button{background:none;border:0;border-right:1px solid var(--line);color:var(--mute);font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.tsw button:last-child{border-right:0}
+.tsw button.on{background:var(--goldd);color:var(--gold)}
+body[data-tool="claude"] [data-tool="copilot"]{display:none!important}
+body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
+@media(max-width:700px){.tsw{display:none}}
 </style>
 </head>
 
-<body>
+<body data-tool="claude">
 <nav><div class="wrap"><a class="logo" href="#top">Agentic engineering</a>
-<ul><li><a href="#fondations">01 Fondations</a></li><li><a href="#construire">02 Construire</a></li><li><a href="#prod">03 Livrer en prod</a></li><li><a href="#exploiter">04 Exploiter</a></li></ul>
+<ul><li><a href="#fondations">01 Fondations</a></li><li><a href="#construire">02 Construire</a></li><li><a href="#prod">03 Livrer en prod</a></li><li><a href="#exploiter">04 Exploiter</a></li></ul><div class="tsw" role="group" aria-label="Outil utilisé dans les exemples"><button data-t="claude" class="on" aria-pressed="true">Claude Code</button><button data-t="copilot" aria-pressed="false">Copilot CLI</button></div>
 </div></nav>
 
 <div class="bc" id="bc" role="navigation" aria-label="Progression du cours">
@@ -386,7 +393,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="s" id="parcours" style="border-top:0"><div class="wrap">
  <div class="head"><span class="m g">Support de cours · le programme en détail</span>
   <h1>Le programme, <span class="g">notion par notion.</span></h1>
-  <p class="lead">Chaque étape du parcours est décomposée : les notions expliquées, un exemple technique à manipuler, et des ressources officielles pour aller plus loin. Lisez dans l'ordre : chaque étape s'appuie sur la précédente.</p></div>
+  <p class="lead">Chaque étape du parcours est décomposée : les notions expliquées, un exemple technique à manipuler, et des ressources officielles pour aller plus loin. Lisez dans l'ordre : chaque étape s'appuie sur la précédente.</p><p class="m">Les exemples techniques existent en deux versions — basculez avec le sélecteur en haut de page.</p></div>
 
  <span class="m g">Vue d'ensemble · 10 étapes, 10 livrables</span>
  <div class="wk" style="margin-top:18px">
@@ -425,21 +432,37 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <h3>Les fondamentaux<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Modèle, produit, harnais.</b> Le <b>modèle</b> génère du texte. Le <b>produit</b> est votre application. Le <b>harnais</b> (Claude Code, Cursor…) est la boucle qui branche le modèle sur des outils, un contexte et des permissions : c'est lui qui transforme un générateur de texte en agent.</p>
-    <p class="def"><b class="g">Token.</b> Unité de découpage du texte (~4 caractères ou ¾ de mot). Les coûts et la vitesse se mesurent en tokens, à l'entrée comme à la sortie. Visualisez le découpage avec un tokenizer en ligne — c'est la notion n°1 à sentir.</p>
-    <p class="def"><b class="g">Fenêtre de contexte.</b> La mémoire de travail du modèle est finie (ex. 200 000 tokens). Au-delà, le début « sort » du contexte. D'où les trois réflexes : règles dans un fichier dédié, résumés plutôt que copier-coller, et découpage du travail en petites unités.</p>
-    <p class="def"><b class="g">Non-déterminisme et hallucinations.</b> Même prompt, sorties différentes ; le modèle peut inventer avec aplomb. Les antidotes : des tests qui vérifient le résultat, des sources dans le contexte (documentation, code existant), et jamais de confiance aveugle.</p>
-    <p class="def"><b class="g">La boucle d'un agent.</b> Le modèle propose une action → le harnais l'exécute (outil) → le résultat repart dans le contexte → le modèle recommence, jusqu'à l'objectif. Un agent seul sans outils ne peut rien faire de plus que discuter.</p>
-    <p class="def"><b class="g">Règles, skills, hooks, sub-agents.</b> Les <b>règles</b> vivent dans un fichier de projet (CLAUDE.md). Les <b>skills</b> sont des procédures réutilisables. Les <b>hooks</b> déclenchent des actions automatiques (lint après chaque édition). Les <b>sub-agents</b> permettent de déléguer une sous-tâche isolée.</p>
+    <p class="def"><b class="g">Modèle, produit et harnais.</b> Le <b>modèle</b> (Claude, GPT, Gemini…) ne sait faire qu'une chose : prédire la suite d'un texte. Le <b>produit</b> est votre application. Le <b>harnais</b> (<span data-tool="claude">Claude Code</span><span data-tool="copilot">GitHub Copilot CLI</span>, Cursor…) est la boucle logicielle qui branche ce prédicteur sur des outils (fichiers, shell, git), un contexte et des permissions : c'est lui qui transforme un générateur de texte en agent capable d'agir sur votre machine.</p>
+    <p class="def"><b class="g">Comment un modèle génère du texte.</b> Le modèle prédit le token suivant étant donné tout ce qui précède, en le choisissant dans une distribution de probabilités (échantillonnage piloté par la température). Il ne « consulte » ni une base de connaissances ni votre disque : tout ce qu'il sait de votre projet est ce qui se trouve dans le contexte.</p>
+    <p class="def"><b class="g">La tokenisation.</b> Le texte est découpé en tokens (~4 caractères ou ¾ de mot) par un tokenizer BPE. Conséquences concrètes : l'indentation et les symboles répétitifs coûtent cher, un fichier de 1 000 lignes peut représenter 15 000 tokens, et le modèle « voit » vos fichiers en fragments — jamais en caractères.</p>
+    <p class="def"><b class="g">Tokens, coûts et limites.</b> On paie à l'entrée comme à la sortie (la sortie coûte ~3 à 5 fois plus cher), et chaque tour de boucle renvoie tout le contexte : une longue session multiplie le coût plus vite qu'on ne l'imagine. <span data-tool="claude">La commande <b>/cost</b> affiche le coût cumulé de la session.</span><span data-tool="copilot">Suivez votre consommation dans le tableau de bord GitHub Copilot.</span></p>
+    <p class="def"><b class="g">La fenêtre de contexte.</b> La mémoire de travail est finie (ex. 200 000 tokens ≈ 500 pages). Tout y entre : instructions, règles, historique, fichiers lus, sorties d'outils. Passé un seuil, le début « sort » du contexte — et la qualité décroît avant même l'overflow. D'où les trois réflexes : règles dans un fichier dédié, résumés plutôt que copier-coller, lots courts.</p>
+    <p class="def"><b class="g">La mémoire du modèle.</b> Aucune mémoire persistante entre les sessions : un modèle repart de zéro à chaque fois. La mémoire de votre projet est donc externe et écrite — règles, ADR, journal des runs — et c'est vous qui la rechargez dans le contexte à chaque session.</p>
+    <p class="def"><b class="g">Le non-déterminisme.</b> À température non nulle, deux runs du même prompt divergent : ordre des fichiers modifiés, formulation, parfois choix d'approche. Conséquences : on n'« avance » pas en relançant un run à l'identique, on encadre par des règles et des tests — et un comportement instable côté agent se traite comme un comportement instable côté code.</p>
+    <p class="def"><b class="g">Limites et hallucinations.</b> Le modèle peut inventer avec aplomb : API inexistante, nom de fonction plausible, chiffre précis mais faux. Antidotes : mettre les sources dans le contexte (documentation, code existant), exiger des tests, vérifier toute affirmation factuelle avant de fusionner.</p>
+    <p class="def"><b class="g">Comment un modèle utilise des outils.</b> Le modèle émet une demande structurée (nom d'outil + arguments JSON), le harnais l'exécute réellement (lecture de fichier, commande, requête) et renvoie le résultat dans le contexte. Le modèle ne touche jamais directement au disque : tout passe par les outils que le harnais accepte de lui prêter.</p>
+    <p class="def"><b class="g">La boucle d'un agent.</b> Proposer → exécuter → observer → recommencer. Le modèle propose une action, le harnais l'exécute, le résultat repart dans le contexte, et on recommence jusqu'à l'objectif, une permission refusée ou un budget épuisé. C'est cette boucle — pas l'intelligence du modèle — qui définit un agent.</p>
+    <p class="def"><b class="g">Les limites d'un agent seul.</b> Sans outils, il ne peut que discuter. Sans règles, il devine vos conventions. Sans tests, il s'auto-évalue sur ses impressions. Sans contexte géré, il oublie le début de la session. Toute la discipline de ce programme consiste à lever ces quatre limites.</p>
+    <p class="def"><b class="g">Vibe coding ou agentic engineering ?</b> Vibe coding : accepter la sortie du modèle sans la vérifier — acceptable pour un prototype jetable. Agentic engineering : cadrer avant, vérifier après, systématiser par des règles et des artefacts. La différence n'est pas l'outil, c'est le contrôle.</p>
+    <p class="def"><b class="g">Le cycle complet de développement.</b> Cadrer (PRD, lots) → construire et livrer (fondation, lots, CI, prod) → exploiter (observabilité, maintenance) — et la prod nourrit le cadrage. Les chapitres de ce cours suivent ce cycle ; chaque étape produit un livrable vérifiable.</p>
+    <p class="def"><b class="g">Installer et lancer une première session.</b> Le harnais s'installe en quelques minutes et se lance dans le dossier du projet (voir le terminal à droite). Premier réflexe : générer les règles du projet, revoir les permissions, puis demander une lecture d'architecture — jamais une écriture.</p>
+    <p class="def"><b class="g">Mode plan, permissions et coûts.</b> Mode plan : l'agent lit et propose un plan sans rien modifier — utilisez-le avant tout lot non trivial. Permissions : liste explicite des outils autorisés (lecture large, écriture à confirmer). Coûts : on compte en tokens et en sessions, pas en heures.</p>
+    <p class="def"><b class="g">Les règles du projet.</b> Elles vivent dans <span data-tool="claude"><b>CLAUDE.md</b></span><span data-tool="copilot"><b>.github/copilot-instructions.md</b></span>, lu au début de chaque session : stack, conventions, interdits, definition of done. Chaque règle écrite est une consigne que vous ne répéterez plus jamais.</p>
+    <p class="def"><b class="g">Les skills.</b> Une skill est une procédure réutilisable, déclenchable à la demande : « publier une release », « ajouter un endpoint CRUD ». Là où la règle dit interdit, la skill dit comment faire, pas à pas.</p>
+    <p class="def"><b class="g">Commandes et hooks.</b> Les commandes personnalisées sont des raccourcis de prompts (« /lot 12 »). Les hooks déclenchent des actions automatiques (lint après chaque édition, tests avant commit) : la qualité ne dépend plus de la mémoire de l'agent.</p>
+    <p class="def"><b class="g">Les sub-agents.</b> Un agent principal peut déléguer une sous-tâche isolée à un sub-agent doté de son propre contexte (relire un diff, chercher dans la doc, écrire des tests). Intérêts : ne pas polluer le contexte principal, et paralléliser.</p>
+    <p class="def"><b class="g">Outils externes et mémoire.</b> MCP (Model Context Protocol) est le standard pour brancher des outils externes : bases de données, API internes, navigateurs. La « mémoire » d'un projet, elle, reste triviale et robuste : des fichiers dans le dépôt.</p>
     <div class="lnk">
-     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Documentation officielle Claude Code <span>docs.anthropic.com</span></a>
+     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" data-tool="claude">Documentation officielle Claude Code <span>docs.anthropic.com</span></a>
+     <a href="https://docs.github.com/copilot" target="_blank" rel="noopener" data-tool="copilot">Documentation officielle GitHub Copilot <span>docs.github.com</span></a>
      <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol — brancher des outils externes <span>modelcontextprotocol.io</span></a>
      <a href="https://tiktokenizer.vercel.app" target="_blank" rel="noopener">Visualiser la tokenisation en direct <span>tiktokenizer.vercel.app</span></a>
      <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Guide d'écriture de prompts <span>docs.anthropic.com</span></a>
+     <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Tool use — comment un modèle appelle des outils <span>docs.anthropic.com</span></a>
     </div>
    </div>
    <div>
-    <div class="code"><span class="cl">CLAUDE.md · règles du projet</span><pre><span class="c"># CLAUDE.md — lu au début de chaque session</span>
+    <div class="code" data-tool="claude"><span class="cl">CLAUDE.md · règles du projet</span><pre><span class="c"># CLAUDE.md — lu au début de chaque session</span>
 
 <span class="k">## Stack</span>
 - Next.js 14, TypeScript strict, Tailwind, Vitest.
@@ -449,7 +472,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 - Un lot = une branche = une PR. Ne pousse jamais sur main.
 - Ne modifie jamais /migrations sans validation humaine.
 - Si un critère d'acceptation est ambigu : stop, pose la question.</pre></div>
-    <div class="code"><span class="cl">.claude/settings.json · hook automatique</span><pre>{
+    <div class="code" data-tool="copilot"><span class="cl">.github/copilot-instructions.md · mêmes règles, autre emplacement</span><pre><span class="c"># Instructions du dépôt — chargées par Copilot à chaque session</span>
+
+<span class="k">## Stack</span>
+- Next.js 14, TypeScript strict, Tailwind, Vitest.
+
+<span class="k">## Règles</span>
+- Chaque composant a un test. Lance `npm test` avant de dire « fini ».
+- Un lot = une branche = une PR. Ne pousse jamais sur main.
+- Ne modifie jamais /migrations sans validation humaine.
+- Si un critère d'acceptation est ambigu : stop, pose la question.</pre></div>
+    <div class="code" data-tool="claude"><span class="cl">.claude/settings.json · hook automatique</span><pre>{
   <span class="k">"hooks"</span>: {
     <span class="k">"PostToolUse"</span>: [{
       <span class="k">"matcher"</span>: "Edit|Write",
@@ -458,7 +491,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     }]
   }
 }</pre></div>
-    <div class="note">Chaque règle écrite ici supprime une consigne à répéter dans les prompts. C'est le premier levier de productivité.</div>
+    <div class="code" data-tool="copilot"><span class="cl">.github/agents/relecteur.md · agent personnalisé</span><pre>---
+<span class="k">description:</span> Relit chaque lot avant la fusion
+---
+
+<span class="k">## Consignes</span>
+- Vérifie que chaque critère d'acceptation a un test au vert.
+- Refuse toute modification de /migrations sans validation humaine.
+- Signale les secrets en dur et les appels réseau sans timeout.
+- Ne propose jamais de refactoring au-delà du lot en cours.</pre></div>
+    <div class="code" data-tool="claude"><span class="cl">terminal · première session</span><pre><span class="c"># lancer dans le dossier du projet</span>
+<span class="k">claude</span>
+&gt; /init          <span class="c"># génère le CLAUDE.md initial</span>
+&gt; /permissions   <span class="c"># revoir les outils autorisés</span>
+&gt; explique-moi l'architecture de ce projet</pre></div>
+    <div class="code" data-tool="copilot"><span class="cl">terminal · première session</span><pre><span class="c"># extension Copilot pour le terminal</span>
+gh extension install github/gh-copilot
+<span class="k">copilot</span>
+&gt; explique-moi l'architecture de ce projet</pre></div>
+    <div class="code"><span class="cl">tool use · ce qui circule réellement</span><pre><span class="c">// 1. le modèle demande une action structurée</span>
+{ <span class="k">"tool"</span>: "read_file", <span class="k">"args"</span>: { <span class="k">"path"</span>: "src/api/cart.ts" } }
+
+<span class="c">// 2. le harnais exécute et renvoie le résultat au modèle</span>
+{ <span class="k">"result"</span>: "export function getCart(id) { … }" }</pre></div>
+    <div class="note" data-tool="claude">Chaque règle écrite dans CLAUDE.md supprime une consigne à répéter dans les prompts. C'est le premier levier de productivité.</div>
+    <div class="note" data-tool="copilot">Chaque règle écrite dans copilot-instructions.md supprime une consigne à répéter dans les prompts. C'est le premier levier de productivité.</div>
    </div>
   </div>
  </div>
@@ -468,35 +525,50 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <h3>Cadrer<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Le PRD.</b> Document de spécifications écrit <b>avant</b> de coder : problème, objectif, périmètre (inclus <i>et exclu</i>), fonctionnalités priorisées, critères d'acceptation. On l'écrit <i>avec</i> l'agent, mais les arbitrages restent humains.</p>
-    <p class="def"><b class="g">Critère d'acceptation.</b> Une vérification binaire, testable : « si le panier est vide, le bouton Commander est désactivé ». Si vous ne pouvez pas dire oui ou non, le critère est mal écrit — et l'agent ne pourra pas se auto-vérifier.</p>
-    <p class="def"><b class="g">Fonctionnalité → lot → tâche.</b> Une fonctionnalité se découpe en <b>lots</b> (livrables indépendamment, vérifiables par un agent en une session) puis en <b>tâches</b>. Un lot trop gros ne peut pas être vérifié — c'est le même piège que la story trop grosse.</p>
-    <p class="def"><b class="g">Le chiffrage.</b> Estimer chaque lot en sessions d'agent et en tokens, pas en jours-homme. Un lot qui dépasse une session doit être coupé en deux.</p>
+    <p class="def"><b class="g">La méthode Zero to Prod.</b> Trois principes : rien n'entre dans le code sans cadrage écrit ; chaque changement est découpé en lots indépendants, livrables de bout en bout ; chaque lot est vérifié par des tests avant fusion. Le PRD et le backlog sont des fichiers du dépôt, versionnés comme le code.</p>
+    <p class="def"><b class="g">Écrire le PRD avec l'agent.</b> Vous décrivez le problème en langue naturelle ; l'agent pose les questions qui manquent (utilisateurs, cas limites, hors-périmètre) et rédige. Vous tranchez à chaque désaccord. L'agent produit le premier jet, jamais la décision.</p>
+    <p class="def"><b class="g">Anatomie d'un PRD.</b> Problème, objectifs et non-objectifs, personas, user stories, critères d'acceptation, hors périmètre, risques. Chaque section élimine une classe d'ambiguïté que l'agent sinon interpréterait à sa manière — et chaque ambiguïté restante devient une dérive pendant l'exécution.</p>
+    <p class="def"><b class="g">Décrire un changement.</b> Format : « En tant que <i>persona</i>, je veux <i>action</i> afin de <i>valeur</i> ». Si vous ne pouvez pas nommer la valeur, le changement n'a pas sa place dans le backlog.</p>
+    <p class="def"><b class="g">Des critères d'acceptation testables.</b> Chaque critère s'écrit Given / When / Then : état initial, action, résultat observable. Un critère ambigu (« l'interface doit être rapide ») est un critère que l'agent assumera de travers — reformulez-le en seuil mesurable.</p>
+    <p class="def"><b class="g">Le chiffrage.</b> On ne chiffre pas en jours-homme mais en sessions d'agent et en risque. Un lot doit tenir dans une session (fenêtre de contexte) ; s'il ne tient pas, il est mal découpé — ce n'est pas l'agent qui est trop lent.</p>
+    <p class="def"><b class="g">Fonctionnalité, lot, tâche.</b> La <b>fonctionnalité</b> est une valeur livrée à l'utilisateur. Le <b>lot</b> est la plus grande unité livrable et vérifiable en une session. La <b>tâche</b> est un pas de plan interne à un lot. L'agent pilote des tâches ; vous pilotez des lots.</p>
+    <p class="def"><b class="g">Du PRD aux lots.</b> Découpez par valeur et par indépendance : chaque lot doit pouvoir fusionner sans attendre un autre. Deux lots qui touchent le même fichier sont soit fusionnés, soit séquencés explicitement dans le backlog.</p>
+    <p class="def"><b class="g">Où vivent les lots et les tickets.</b> Dans le dépôt : un backlog.md versionné, ou une issue par lot. Un lot = une issue = une branche = une PR. La traçabilité complète va du critère du PRD au test qui le vérifie.</p>
     <div class="lnk">
-     <a href="https://www.atlassian.com/agile/project-management/user-stories" target="_blank" rel="noopener">User stories : format et pièges <span>atlassian.com</span></a>
-     <a href="https://docs.github.com/issues" target="_blank" rel="noopener">GitHub Issues — où vivent les lots <span>docs.github.com</span></a>
+     <a href="https://docs.github.com/issues" target="_blank" rel="noopener">GitHub Issues — suivi des lots <span>docs.github.com</span></a>
+     <a href="https://www.atlassian.com/agile/project-management/user-stories" target="_blank" rel="noopener">User stories — format et exemples <span>atlassian.com</span></a>
     </div>
    </div>
    <div>
-    <div class="code"><span class="cl">PRD.md · extrait</span><pre><span class="k">## Fonctionnalité : panier</span>
+    <div class="code"><span class="cl">docs/prd/0007-panier-persistent.md</span><pre><span class="k"># PRD 0007 — Panier persistant</span>
 
-<span class="k">### Critères d'acceptation</span>
-- [ ] Panier vide → bouton « Commander » désactivé.
-- [ ] Ajout d'un article → total recalculé &lt; 100 ms.
-- [ ] Quantité = 0 → l'article disparaît du panier.
-- [ ] Session expirée → panier restauré depuis le serveur.
+<span class="k">## Problème</span>
+Les articles choisis disparaissent si la session expire.
 
-<span class="k">### Hors périmètre</span>
-- Paiement (lot 7), codes promo (lot 8).</pre></div>
-    <div class="code"><span class="cl">Lot 3 · format de story vérifiable</span><pre><span class="k">Lot</span> : restauration du panier
-<span class="k">Story</span> : En tant que visiteur revenu sur le site,
-je veux retrouver mon panier, afin de ne pas recommencer.
+<span class="k">## Objectifs / non-objectifs</span>
++ Le panier survit à une reconnexion (7 jours).
+- Pas de partage de panier, pas de liste d'envie.
 
-<span class="k">Étant donné</span> un panier serveur valide pour ma session
-<span class="k">Quand</span> j'ouvre /panier
-<span class="k">Alors</span> les articles et quantités serveur sont affichés
+<span class="k">## User stories</span>
+En tant que visiteur, je veux retrouver mon panier après
+reconnexion, afin de finir ma commande sans recommencer.
 
-<span class="k">Vérification</span> : test E2E `panier.spec.ts` au vert</pre></div>
+<span class="k">## Critères d'acceptation</span>
+<span class="k">Given</span> un panier avec 2 articles <span class="k">When</span> la session expire
+<span class="k">Then</span> les 2 articles sont restaurés à la reconnexion
+<span class="k">Given</span> un panier expiré depuis 8 jours <span class="k">When</span> reconnexion
+<span class="k">Then</span> le panier est vide, sans erreur</pre></div>
+    <div class="code"><span class="cl">docs/backlog.md · lots découpés et chiffrés</span><pre><span class="k">## Lot 12 — Restauration du panier</span>
+Critères : PRD 0007 (les 2 premiers).
+Dépendances : aucune. Sessions estimées : 1. <span class="c">← prêt</span>
+
+<span class="k">## Lot 13 — Notifications d'expédition</span>
+Dépendances : lot 12 (hook post-checkout).
+Sessions estimées : 1. <span class="c">← séquencé après le 12</span>
+
+<span class="k">## Lot 14 — Emails transactionnels</span>
+Dépendances : aucune (templates à créer d'abord).
+Sessions estimées : 2. <span class="c">← à redécouper en 14a + 14b</span></pre></div>
    </div>
   </div>
  </div>
@@ -513,10 +585,16 @@ je veux retrouver mon panier, afin de ne pas recommencer.
    <h3>Fonder<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">La fondation.</b> Le squelette qui rend tout le reste vérifiable : build qui passe, lint configuré, socle de tests, CI minimale. Un agent lancé sans fondation produit du code impossible à vérifier.</p>
-    <p class="def"><b class="g">L'ADR.</b> Architecture Decision Record : une décision = un court document (contexte, décision, conséquences). C'est la mémoire technique du projet — et le contexte que l'agent relira au lieu de réinventer.</p>
-    <p class="def"><b class="g">Données, autorisations, isolation.</b> Les secrets ne vivent jamais dans le dépôt (variables d'environnement, store CI). Les agents travaillent avec le minimum d'accès nécessaire : pas de clé de prod sur un poste de dev.</p>
-    <p class="def"><b class="g">La définition de « fini ».</b> Écrite une seule fois : tests au vert, lint propre, build qui passe, revue faite. C'est ce que l'agent doit atteindre avant d'annoncer un lot terminé.</p>
+    <p class="def"><b class="g">Poser les fondations.</b> Le minimum vital avant le premier lot : le build passe, un socle de tests s'exécute, la CI tourne sur chaque PR, les règles d'agent existent, l'arborescence est posée. Une fondation faible se paie en dérives d'agents pendant tout le reste du projet.</p>
+    <p class="def"><b class="g">Piloter un agent architecte.</b> En mode plan, demandez deux ou trois options de fondation avec leurs compromis (monolithe modulaire vs microservices, ORM vs SQL brut). Faites écrire la décision choisie en ADR. Vous êtes l'architecte ; l'agent est le rédacteur et le challenger.</p>
+    <p class="def"><b class="g">Les décisions (ADR).</b> Un ADR trace une décision irréversible ou coûteuse à revenir : contexte, décision, conséquences — positives <i>et</i> négatives. Numérotés, immuables, dans docs/adr/. Six mois plus tard, l'agent comme le nouveau venu lira <i>pourquoi</i> ce choix a été fait.</p>
+    <p class="def"><b class="g">Données, autorisations, isolation.</b> Décidez tôt : qui peut lire et écrire quoi, où vivent les secrets, comment un environnement de dev est isolé de la prod. Un agent qui démarre avec une clé de prod dans son .env est un incident en attente d'arriver.</p>
+    <p class="def"><b class="g">Les règles pour les agents.</b> Elles se posent avec la fondation, pas après le premier incident : stack, conventions, interdits, definition of done — dans <span data-tool="claude"><b>CLAUDE.md</b></span><span data-tool="copilot"><b>.github/copilot-instructions.md</b></span>. L'arborescence de droite montre leur place dans le dépôt.</p>
+    <p class="def"><b class="g">Vérifier une fondation.</b> Checklist exécutable : build, tests et lint verts ; une PR vide déclenche bien la CI ; les règles sont chargées (demandez à l'agent « quelles sont les règles du projet ? ») ; le rollback a été testé au moins une fois.</p>
+    <p class="def"><b class="g">La direction visuelle.</b> Avant les composants : palette, typographie, espacements, contrastes — écrits dans un fichier de design tokens. Un agent qui n'a pas de direction visuelle en invente une différente à chaque composant.</p>
+    <p class="def"><b class="g">Le design system.</b> Un petit jeu de composants de base (bouton, champ, carte, modale), testés et documentés. Les agents excellent à assembler des briques existantes — et à en inventer des redondantes quand il n'y en a pas.</p>
+    <p class="def"><b class="g">QA et autonomie des agents.</b> Partagez le travail : la CI vérifie le mécanique (tests, lint, build) ; l'humain vérifie le sens (UX, cas limites, cohérence produit). Plus la CI couvre, plus vous pouvez laisser d'autonomie aux agents.</p>
+    <p class="def"><b class="g">La définition de « fini ».</b> Écrite, partagée, exécutable : critères testés, lint, build, review humaine. C'est LE contrat entre vous et vos agents — sans elle, « fini » veut dire « j'ai écrit du code qui a l'air de marcher ».</p>
     <div class="lnk">
      <a href="https://adr.github.io" target="_blank" rel="noopener">Architecture Decision Records — format et exemples <span>adr.github.io</span></a>
      <a href="https://12factor.net/fr/config" target="_blank" rel="noopener">Les 12 facteurs — configuration et secrets <span>12factor.net</span></a>
@@ -537,12 +615,19 @@ PostgreSQL 16, accès via Prisma ORM, migrations `prisma migrate`.
 + Typage de bout en bout, migrations relues en revue.
 - Lock-in ORM partiel : requêtes SQL brutes possibles si besoin.</pre></div>
     <div class="code"><span class="cl">Arborescence de fondation</span><pre>.
-├── <span class="k">CLAUDE.md</span>            <span class="c">← règles pour les agents</span>
+├── <span class="k"><span data-tool="claude">CLAUDE.md</span><span data-tool="copilot">.github/copilot-instructions.md</span></span>   <span class="c">← règles pour les agents</span>
 ├── <span class="k">docs/adr/</span>            <span class="c">← décisions tracées</span>
 ├── src/
 ├── tests/               <span class="c">← socle : unit + e2e</span>
 ├── .github/workflows/   <span class="c">← CI minimale</span>
 └── package.json</pre></div>
+    <div class="code"><span class="cl">docs/DEFINITION-DU-FINI.md</span><pre><span class="k">Un lot est fini quand :</span>
+- tous ses critères d'acceptation ont un test au vert ;
+- `npm run lint` et `npm test` passent en local ET en CI ;
+- la preview a été vérifiée visuellement par un humain ;
+- la PR décrit le changement et référence l'issue du lot.
+
+<span class="c">Rien de tout ceci n'est négociable en fin de run.</span></pre></div>
    </div>
   </div>
  </div>
@@ -552,15 +637,26 @@ PostgreSQL 16, accès via Prisma ORM, migrations `prisma migrate`.
    <h3>Livrer lot par lot<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">La pyramide de tests.</b> Beaucoup de tests unitaires rapides, quelques tests d'intégration, très peu de tests E2E lents. Le socle de tests est ce qui permet à l'agent de s'auto-corriger sans vous.</p>
-    <p class="def"><b class="g">Des critères aux tests.</b> Chaque critère d'acceptation du PRD devient un test nommé d'après lui. C'est la traduction mécanique qui rend la livraison vérifiable.</p>
-    <p class="def"><b class="g">Le cycle d'un lot.</b> <b>Research</b> (lire le code existant) → <b>Design</b> (approche proposée) → <b>Plan</b> (tâches ordonnées) → <b>Execute</b> (code + tests) → <b>Review</b> (autre regard) → <b>Ship</b> (fusion). La <b>boucle de correction</b> tourne entre Execute et Review jusqu'au vert.</p>
-    <p class="def"><b class="g">Faux positifs et sécurité.</b> En mode autonome, un agent peut déclarer « fini » à tort : exigez la sortie des tests dans la preuve. Sécurité : revue systématique des entrées utilisateur, dépendances scannées, jamais de secret en dur.</p>
+    <p class="def"><b class="g">La stratégie de tests.</b> Pyramide : beaucoup de tests unitaires (millisecondes), quelques tests d'intégration, très peu d'E2E lents. Chaque niveau supérieur coûte plus cher et casse plus facilement — les E2E sont le filet, pas la base. Le socle de tests est ce qui permet à l'agent de s'auto-corriger sans vous.</p>
+    <p class="def"><b class="g">Le socle de tests.</b> Installé dans la fondation, avant le premier lot : runner unitaire (Vitest), E2E (Playwright), seuil de couverture. Un test rouge doit vouloir dire quelque chose de précis — sinon l'agent apprendra à le contourner plutôt qu'à le corriger.</p>
+    <p class="def"><b class="g">E2E et contrôle visuel.</b> Un test E2E par parcours critique (inscription, achat…), pas par composant. Le contrôle visuel (capture comparée) attrape ce que les assertions logiques ne voient pas : un texte tronqué, un élément chevauché.</p>
+    <p class="def"><b class="g">Des critères aux tests.</b> Chaque critère d'acceptation du PRD devient un test nommé d'après lui. C'est la traduction mécanique PRD → code qui rend la livraison vérifiable : l'agent ne décide pas ce que « fini » veut dire, le test le lui dit.</p>
+    <p class="def"><b class="g">Le cycle d'un lot.</b> <b>Research</b> (lire le code existant, jamais écrire avant d'avoir lu) → <b>Design</b> (approche proposée, validée si le lot est gros) → <b>Plan</b> (tâches ordonnées) → <b>Execute</b> (code + tests) → <b>Review</b> (autre regard : sub-agent ou humain) → <b>Ship</b> (fusion + deploy).</p>
+    <p class="def"><b class="g">La boucle de correction.</b> Test rouge → correction → test → … Encadrez-la : après 3 itérations sans progrès, l'agent s'arrête et escalade avec son diagnostic. Un agent qui tourne en rond sur un test rouge brûle du contexte et des tokens sans rien produire.</p>
+    <p class="def"><b class="g">Ship.</b> La PR est prête quand : description générée puis relue, référence à l'issue, CI verte, preview vérifiée. La fusion reste une décision humaine — surtout pour les lots sensibles (migrations, paiements, permissions).</p>
+    <p class="def"><b class="g">Mesurer son ratio.</b> Temps de pilotage vs temps repris à la main, par lot, tenu dans le journal. C'est la métrique qui indique où écrire la prochaine règle, le prochain skill, le prochain hook.</p>
+    <p class="def"><b class="g">Les points de contrôle.</b> Deux moments où vous devez lire : après le <b>Plan</b> (l'approche est-elle la bonne ?) et avant le <b>Ship</b> (la PR fait-elle ce que dit l'issue ?). Tout le reste peut tourner sans vous.</p>
+    <p class="def"><b class="g">Développement rapide.</b> Pour les lots triviaux (typo, copie, micro-fix) : pas de plan formel, un prompt direct, un test si faisable. La méthode est un investissement — ne la payez pas sur un changement de trois lignes.</p>
+    <p class="def"><b class="g">Le mode autonome.</b> Session lancée sans intervention : lots préparés, dépendances posées, critères dans le contexte. Règle d'or : exigez la preuve — sortie des tests dans le compte-rendu, diff listé, PR ouverte (voir « preuve exigée » à droite).</p>
+    <p class="def"><b class="g">Les faux positifs.</b> Un agent peut déclarer « fini » à tort : tests skippés, assertions affaiblies, cas limites ignorés. Défenses : exiger la sortie brute des tests, relire le diff à la recherche d'assertions édulcorées, grep des <i>skip</i> avant fusion.</p>
+    <p class="def"><b class="g">La sécurité du code.</b> Revue systématique : entrées utilisateur validées, requêtes paramétrées, dépendances scannées (Dependabot, Semgrep), aucun secret en dur. Faites de ces vérifications des hooks, pas des souvenirs.</p>
+    <p class="def"><b class="g">Déboguer avec méthode.</b> Reproduire → isoler → hypothèse → test qui échoue → correction. Donnez à l'agent le message d'erreur complet et les étapes de reproduction : c'est 80 % du diagnostic. Vous gardez le verdict.</p>
     <div class="lnk">
      <a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">The Practical Test Pyramid <span>martinfowler.com</span></a>
      <a href="https://vitest.dev" target="_blank" rel="noopener">Vitest — socle de tests unitaires <span>vitest.dev</span></a>
      <a href="https://playwright.dev" target="_blank" rel="noopener">Playwright — tests E2E et contrôle visuel <span>playwright.dev</span></a>
      <a href="https://semgrep.org" target="_blank" rel="noopener">Semgrep — analyse statique de sécurité <span>semgrep.org</span></a>
+     <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10 — les failles à balayer <span>owasp.org</span></a>
     </div>
    </div>
    <div>
@@ -581,22 +677,36 @@ PostgreSQL 16, accès via Prisma ORM, migrations `prisma migrate`.
 <span class="c">[Execute]</span> 3 fichiers modifiés, 4/4 tests au vert
 <span class="c">[Review]</span>  1 remarque : cas session expirée → correction
 <span class="c">[Ship]</span>    PR #12 prête, CI verte</pre></div>
+    <div class="code"><span class="cl">fin de run · la preuve exigée</span><pre><span class="k">Definition of done — preuves :</span>
+$ npm test -- --run
+  ✓ panier vide → bouton désactivé
+  ✓ restauration après expiration (2 articles)
+  ✓ panier expiré &gt; 7 jours → vide
+  3 passed, 0 skipped, 0 todo
+$ npm run lint   <span class="c">→ 0 erreur</span>
+PR #12 · issue #45 · preview : panier-persist.vercel.app</pre></div>
    </div>
   </div>
  </div>
 
  <div class="et" id="e05">
-  <div class="dh"><span class="m g">Étape 05 · Agents en parallèle — livrable : un run sans intervention</span>
+  <div class="dh"><span class="m g">Étape 05 · Agents en parallèle — livrable : plusieurs lots en parallèle, un run sans intervention</span>
    <h3>Passer en parallèle<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Isoler chaque lot.</b> Un lot = une branche = un <b>worktree</b> Git : chaque agent travaille dans son propre répertoire, sur son propre serveur de dev, sans marcher sur les pieds des autres.</p>
-    <p class="def"><b class="g">Isoler les tests E2E.</b> Des ports et des bases de données dédiés par agent, sinon les runs se sabotent mutuellement.</p>
-    <p class="def"><b class="g">Le run.</b> Une session batch préparée (lots prêts, dépendances posées, critères dans le contexte) et lancée sans intervention. On l'<b>analyse</b> après coup : ce qui a passé, ce qui a dérivé, ce qu'il faut recadrer dans les règles.</p>
-    <p class="def"><b class="g">Parallèle ou séquentiel ?</b> Parallèle quand les lots sont indépendants ; séquentiel quand ils se touchent. Le graphe de dépendances décide, pas l'enthousiasme.</p>
+    <p class="def"><b class="g">Le backlog en continu.</b> Pendant que les agents tournent, votre travail ne s'arrête pas : préparer les lots suivants, affiner les critères, écrire les règles nées de la dernière review. Le goulot n'est plus le code, c'est la qualité du cadrage.</p>
+    <p class="def"><b class="g">Parallèle ou séquentiel ?</b> Parallèle quand les lots sont indépendants (pas de fichier partagé, pas de dépendance d'ordre) ; séquentiel quand ils se touchent. Le graphe de dépendances du backlog décide, pas l'enthousiasme.</p>
+    <p class="def"><b class="g">Isoler chaque lot.</b> Un lot = une branche = un <b>worktree</b> Git : chaque agent travaille dans son propre répertoire, sur son propre serveur de dev. Deux agents dans le même répertoire se sabotent : mêmes fichiers, mêmes ports, même index git.</p>
+    <p class="def"><b class="g">Isoler les tests E2E.</b> Ports et bases de données dédiés par agent (PORT=3101, base de test dédiée), sinon les runs échouent en se marchant dessus — et vous chercherez un bug d'application qui n'existe pas.</p>
+    <p class="def"><b class="g">Sandbox d'agents.</b> En mode autonome, limitez ce que l'agent peut faire : permissions par outil (lecture large, écriture cadrée), pas de réseau sortant superflu, jamais de credentials de prod. La sandbox est ce qui rend le parallélisme insouciant.</p>
+    <p class="def"><b class="g">Orchestrer des sous-agents.</b> Un agent « chef » peut distribuer des sous-tâches à des sub-agents à contexte séparé (tests, doc, relecture) puis consolider. Efficace pour un gros lot ; inutile pour des petits lots déjà parallélisés par worktree.</p>
+    <p class="def"><b class="g">Préparer un run.</b> Checklist avant lancement : critères dans le prompt ou l'issue, dépendances installées, worktree créé, ports alloués, definition of done rappelée. Un run raté est presque toujours un run mal préparé.</p>
+    <p class="def"><b class="g">Analyser un run.</b> Après coup, à froid : ce qui a passé, ce qui a dérivé, ce que vous avez repris à la main. Chaque reprise manuelle est une règle ou un hook manquant — écrivez-le immédiatement (voir le journal à droite).</p>
+    <p class="def"><b class="g">Organiser ses runs dans la semaine.</b> Rythme réaliste : le matin, cadrage et préparation (humain) ; la journée, runs en parallèle (agents) ; le soir, analyse, fusion, règles (humain). Vous passez de « celui qui code » à « celui qui fait tourner l'usine ».</p>
     <div class="lnk">
      <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git worktree — plusieurs répertoires, un dépôt <span>git-scm.com</span></a>
-     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Sub-agents, permissions et sandbox <span>docs.anthropic.com</span></a>
+     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" data-tool="claude">Sub-agents, permissions et mode autonome <span>docs.anthropic.com</span></a>
+     <a href="https://docs.github.com/copilot" target="_blank" rel="noopener" data-tool="copilot">Copilot CLI — agents et permissions <span>docs.github.com</span></a>
     </div>
    </div>
    <div>
@@ -608,11 +718,17 @@ git worktree add ../lot-13 -b lot/13-notifications
 cd ../lot-12 &amp;&amp; PORT=3101 npm run dev &amp;
 cd ../lot-13 &amp;&amp; PORT=3102 npm run dev &amp;
 
-claude --dangerously-skip-permissions \
-  <span class="k">"Implémente le lot 12. Definition of done : npm test."</span></pre></div>
+<span data-tool="claude">claude --dangerously-skip-permissions \
+  <span class="k">"Implémente le lot 12. Definition of done : npm test."</span></span><span data-tool="copilot">copilot --allow-all-tools -p \
+  <span class="k">"Implémente le lot 12. Definition of done : npm test."</span></span></pre></div>
+    <div class="code"><span class="cl">prompt de run · préparé et autonome</span><pre><span class="k">&gt;</span> Implémente le lot 12 (issue #45).
+Contexte : docs/prd/0007, critères dans l'issue.
+Rappels : definition of done dans docs/DEFINITION-DU-FINI.md.
+Ne touche pas à /migrations. Lance `npm test -- --run` à la fin.
+Si un critère est ambigu : stop, et liste tes questions.</pre></div>
     <div class="code"><span class="cl">journal/run-2026-12-06.md · analyse de run</span><pre><span class="k">Lot 12</span> : 4/4 tests, PR prête. <span class="c">→ fusion directe</span>
 <span class="k">Lot 13</span> : a modifié /migrations sans raison.
-        <span class="c">→ règle ajoutée à CLAUDE.md :</span>
+        <span class="c">→ règle ajoutée <span data-tool="claude">à CLAUDE.md</span><span data-tool="copilot">aux instructions Copilot</span> :</span>
           « migrations : lecture seule sans validation »</pre></div>
    </div>
   </div>
@@ -630,10 +746,11 @@ claude --dangerously-skip-permissions \
    <h3>Mettre en prod<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">L'intégration continue.</b> Chaque PR déclenche : install, lint, tests, build. C'est le filet de sécurité qui rend le mode autonome acceptable — un lot ne fusionne que si la CI est verte.</p>
-    <p class="def"><b class="g">La preview.</b> Chaque PR est déployée dans un environnement temporaire avec son URL : on vérifie le visuel et le comportement <i>avant</i> de fusionner.</p>
-    <p class="def"><b class="g">Environnements et secrets.</b> Dev / preview / prod strictement séparés. Les secrets vivent dans le store de la CI, jamais dans le code — et jamais la clé de prod dans un agent.</p>
-    <p class="def"><b class="g">Retour arrière et smoke test.</b> Un déploiement doit être réversible en une commande. Après chaque deploy, un smoke test : les 3–5 parcours critiques vérifiés en 30 secondes.</p>
+    <p class="def"><b class="g">L'intégration continue.</b> Chaque PR déclenche le même pipeline : install, lint, tests, build, smoke E2E. C'est le contrat de confiance avec les agents : rien n'entre sans passer. Une CI qui laisse passer un rouge détruit la discipline — l'agent apprend que « rouge » est négociable.</p>
+    <p class="def"><b class="g">La preview.</b> Chaque PR est déployée dans un environnement temporaire avec son URL : on vérifie le visuel et le comportement <i>avant</i> de fusionner. Les agents produisent du code « correct » mais parfois inutilisable — la preview est là pour ça.</p>
+    <p class="def"><b class="g">Environnements et secrets.</b> Dev / preview / prod strictement séparés. Les secrets vivent dans le store de la CI, injectés au runtime, jamais committés, jamais dans le contexte d'un agent. La clé de prod ne traverse jamais une session d'agent.</p>
+    <p class="def"><b class="g">Déployer.</b> Une commande, reproductible, déclenchée automatiquement après fusion (déploiement continu). Si déployer demande trois étapes manuelles documentées dans un wiki, les agents comme les humains finiront par échouer.</p>
+    <p class="def"><b class="g">Retour arrière et smoke test.</b> Un déploiement doit être réversible en une commande, et un smoke test vérifie les 3–5 parcours critiques en 30 secondes après chaque deploy. Le rollback s'exerce avant d'en avoir besoin.</p>
     <div class="lnk">
      <a href="https://docs.github.com/actions" target="_blank" rel="noopener">GitHub Actions — la CI pas à pas <span>docs.github.com</span></a>
      <a href="https://docs.github.com/actions/security-guides/using-secrets-in-github-actions" target="_blank" rel="noopener">Secrets dans GitHub Actions <span>docs.github.com</span></a>
@@ -653,31 +770,42 @@ claude --dangerously-skip-permissions \
       - <span class="k">run:</span> npm test -- --run
       - <span class="k">run:</span> npm run build
       - <span class="k">run:</span> npx playwright test --project=smoke</pre></div>
-    <div class="code"><span class="cl">terminal · retour arrière</span><pre><span class="c"># rollback : redeployer la version précédente</span>
+    <div class="code"><span class="cl">terminal · retour arrière</span><pre><span class="c"># rollback : redéployer la version précédente</span>
 vercel rollback &lt;deployment-url&gt;
 
-<span class="c"># smoke test post-deploiement (les 4 parcours critiques)</span>
+<span class="c"># smoke test post-déploiement (les 4 parcours critiques)</span>
 npx playwright test smoke/ --project=prod</pre></div>
    </div>
   </div>
  </div>
 
  <div class="et" id="e07">
-  <div class="dh"><span class="m g">Étape 07 · Legacy — livrable : sprint sur un projet existant</span>
+  <div class="dh"><span class="m g">Étape 07 · Legacy — livrable : sprint d'équipe sur un projet existant</span>
    <h3>Le legacy<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Analyser avant de toucher.</b> Cartographier le module (qui l'appelle, ce qu'il produit), puis écrire les <b>règles du legacy</b> dans un fichier dédié : interdits, zones sensibles, conventions locales.</p>
-    <p class="def"><b class="g">Characterization tests.</b> On <b>fige le comportement actuel</b> — même s'il est bizarre — avant toute modification. Si le test rouge après refactor, on a changé le comportement sans le vouloir.</p>
-    <p class="def"><b class="g">Strangler fig.</b> On remplace le legacy par morceaux : le nouveau code prend le contrôle route par route, l'ancien s'éteint progressivement. Jamais de réécriture big bang.</p>
-    <p class="def"><b class="g">Trier le backlog avec des agents.</b> Un agent peut balayer le code mort, les dépendances obsolètes et les zones sans tests — et proposer un plan de remise à niveau par priorité.</p>
+    <p class="def"><b class="g">Analyser avant de toucher.</b> Cartographiez d'abord : qui appelle ce module, ce qu'il produit, quels fichiers y touchent encore. Demandez à l'agent un rapport d'appelants et un graphe de dépendances — c'est un travail d'archéologie parfait pour lui (prompt à droite).</p>
+    <p class="def"><b class="g">Tests sur le legacy (characterization).</b> On <b>fige le comportement actuel</b> — même s'il est incorrect — avant toute modification. Si le test passe au rouge après refactor, on a changé le comportement sans le vouloir. Le corriger est une décision séparée, documentée.</p>
+    <p class="def"><b class="g">Écrire les règles du legacy.</b> Un LEGACY.md dans le module : interdits, zones sensibles, conventions locales, stratégie de sortie. L'agent le lit comme n'importe quelle règle — et c'est ce qui l'empêche de « nettoyer » imprudemment.</p>
+    <p class="def"><b class="g">Diagnostiquer l'architecture.</b> Demandez à l'agent : cycles de dépendances, couches mélangées, code mort, duplications. Il produit l'état des lieux ; vous tranchez la stratégie (encapsuler, remplacer, retirer).</p>
+    <p class="def"><b class="g">Refactoring du legacy (strangler fig).</b> Le nouveau code prend le contrôle route par route, l'ancien s'éteint progressivement, avec un flag de bascule réversible. Jamais de réécriture big bang : c'est elle qui tue les projets.</p>
+    <p class="def"><b class="g">Travailler à plusieurs.</b> Sur le legacy, la review humaine est obligatoire sur chaque PR : l'historique et les conventions locales ne sont pas dans le contexte de l'agent. Deux agents ne fusionnent jamais seuls sur du code sensible.</p>
+    <p class="def"><b class="g">Apprendre de la review.</b> Chaque remarque de review qui se répète devient une règle du module. Le legacy est le meilleur professeur de ce que votre contexte a d'unique.</p>
+    <p class="def"><b class="g">Trier le backlog avec des agents.</b> Balayage par agent : code mort, dépendances obsolètes, zones sans tests, dette documentée. Résultat : un plan de remise à niveau priorisé, intégré au backlog comme des lots normaux.</p>
     <div class="lnk">
      <a href="https://martinfowler.com/bliki/StranglerFigApplication.html" target="_blank" rel="noopener">Strangler Fig Application — la stratégie <span>martinfowler.com</span></a>
+     <a href="https://refactoring.guru/fr/refactoring" target="_blank" rel="noopener">Refactoring — catalogue de techniques (français) <span>refactoring.guru</span></a>
      <a href="https://semgrep.org" target="_blank" rel="noopener">Balayage statique du code existant <span>semgrep.org</span></a>
     </div>
    </div>
    <div>
-    <div class="code"><span class="cl">tests/legacy/format-date.spec.ts</span><pre><span class="c">// characterization : on fige le comportement ACTUEL,</span>
+    <div class="code"><span class="cl">prompt · analyse du legacy</span><pre><span class="k">&gt;</span> Analyse le module facturation/ sans rien modifier :
+- liste les appelants de calcul_tva.php (grep + imports)
+- repère les duplications et le code mort
+- signale les zones sans aucun test
+Rends un rapport markdown : constats, risques, ordre
+d'attaque proposé. Ne propose pas de réécriture globale.</pre></div>
+    <div class="code"><span class="cl">tests/legacy/format-date.spec.ts · characterization</span><pre><span class="c">// characterization : on fige le comportement ACTUEL,</span>
 <span class="c">// même s'il est incorrect — c'est lui qu'on doit garder.</span>
 <span class="k">test</span>(<span class="k">'comportement actuel figé'</span>, () =&gt; {
   expect(formatDate(<span class="k">'2024-02-30'</span>)).toBe(<span class="k">'02/31/2024'</span>) <span class="c">// oui, oui</span>
@@ -696,11 +824,14 @@ npx playwright test smoke/ --project=prod</pre></div>
    <h3>Sa propre méthode<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Le journal de sessions.</b> Après chaque run : ce qui a marché, ce qui a dérivé, ce qui a été corrigé à la main. C'est la matière première de votre méthode — et le carburant des règles.</p>
-    <p class="def"><b class="g">Le ratio.</b> Temps de pilotage vs temps repris à la main, par type de lot. Il montre où écrire la prochaine règle, le prochain skill, le prochain hook.</p>
-    <p class="def"><b class="g">Packager la méthode.</b> Ce qui se répète devient un artefact : template de PRD, skills de projet, hooks de CI, checklists de review. La méthode devient transférable — d'un projet, d'un outil, d'une personne à l'autre.</p>
+    <p class="def"><b class="g">Le journal de sessions.</b> Après chaque run : ce qui a marché, ce qui a dérivé, ce qui a été repris à la main, le temps passé. Trois lignes suffisent, tenues froidement. C'est la matière première de votre méthode — et le carburant des règles.</p>
+    <p class="def"><b class="g">Auditer son journal et son ratio.</b> Une fois par semaine : relisez les runs, classez les reprises par cause. Les causes récurrentes pointent l'artefact à créer — règle, skill, hook ou template (voir l'audit à droite).</p>
+    <p class="def"><b class="g">Analyser son workflow.</b> Où passent les reprises ? Où le contexte déborde ? Où les agents demandent ? Chaque friction a une réponse d'artefact — et la vôtre peut différer de celle du voisin : c'est précisément le but.</p>
+    <p class="def"><b class="g">Construire sa propre méthode.</b> Une page : vos phases, vos livrables, vos checkpoints, vos artefacts (squelette à droite). Elle évolue à chaque audit. La méthode n'est pas un document figé : c'est le dépôt des artefacts qui font que le prochain run est meilleur que le précédent.</p>
+    <p class="def"><b class="g">Packager la méthode.</b> Ce qui se répète devient un artefact : template de PRD, skills de projet, hooks de CI, checklists de review, template de dépôt. La méthode devient transférable — d'un projet, d'un outil, d'une personne à l'autre.</p>
     <div class="lnk">
-     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Skills, hooks et mémoire projet <span>docs.anthropic.com</span></a>
+     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" data-tool="claude">Skills, hooks et mémoire projet <span>docs.anthropic.com</span></a>
+     <a href="https://docs.github.com/copilot" target="_blank" rel="noopener" data-tool="copilot">Instructions, agents et extensions Copilot <span>docs.github.com</span></a>
     </div>
    </div>
    <div>
@@ -710,9 +841,16 @@ npx playwright test smoke/ --project=prod</pre></div>
 | 13 notif.| 25 min   | 18 min       | règle migrations   |
 | 14 emails| 15 min   | 22 min       | templates absents  |
 
-<span class="k">Décisions</span> : 1 hook « pas de migration sans OK »
-           + skill `nouveau-template-email`</pre></div>
-    <div class="note">La méthode n'est pas un document figé : c'est le dépôt des artefacts qui font que le prochain run est meilleur que le précédent.</div>
+<span class="k">Décisions</span> : <span data-tool="claude">1 hook « pas de migration sans OK »
+           + skill `nouveau-template-email`</span><span data-tool="copilot">1 agent « garde-migration »
+           + instructions enrichies (templates email)</span></pre></div>
+    <div class="code"><span class="cl">METHODE.md · le squelette d'une méthode personnelle</span><pre><span class="k">## Cadrer</span>     PRD avec critères Gherkin · lots ≤ 1 session
+<span class="k">## Fonder</span>     build + tests + CI + règles + ADR avant tout lot
+<span class="k">## Livrer</span>     cycle R/D/P/E/R/S · preuve de tests exigée
+<span class="k">## Parallèle</span>  1 worktree par lot · ports dédiés · run du soir
+<span class="k">## Capitaliser</span> journal quotidien · audit hebdo · artefacts
+
+<span class="c">Chaque ligne pointe vers un artefact réel du dépôt.</span></pre></div>
    </div>
   </div>
  </div>
@@ -729,11 +867,14 @@ npx playwright test smoke/ --project=prod</pre></div>
    <h3>Exploiter<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Les quatre signaux d'or.</b> Latence, trafic, erreurs, saturation. Si vous ne suivez que quatre choses en prod, ce sont celles-là.</p>
-    <p class="def"><b class="g">Logs structurés.</b> Une ligne JSON par événement, avec un identifiant de requête : c'est ce qui permet de reconstituer un parcours d'utilisateur — par vous ou par un agent.</p>
-    <p class="def"><b class="g">Erreurs et alertes.</b> Agréger les erreurs (taux, stacktraces), alerter sur des seuils qui ont du sens (taux d'erreur &gt; 1 % sur 5 min), pas sur chaque exception.</p>
-    <p class="def"><b class="g">Surveiller les coûts.</b> Tokens par feature, par session, par run. Le coût est une métrique d'exploitation comme les autres — à mettre sur le même dashboard.</p>
-    <p class="def"><b class="g">Agents de maintenance.</b> Tâches planifiées : mise à jour des dépendances, scans de sécurité, rapport hebdo d'anomalies. La prod s'entretient aussi avec des agents.</p>
+    <p class="def"><b class="g">Observer la prod.</b> Un dashboard unique : trafic, latence, erreurs, saturation, coûts. Ce qui n'est pas observé n'est pas exploité — et un agent qui met en prod sans dashboard vous rend aveugle.</p>
+    <p class="def"><b class="g">Les quatre signaux d'or.</b> Latence (le p95, pas la moyenne), trafic, erreurs (le taux, pas le compte brut), saturation (CPU, mémoire, files). Si vous ne suivez que quatre choses en prod, ce sont celles-là.</p>
+    <p class="def"><b class="g">Logs structurés.</b> Une ligne JSON par événement, avec un identifiant de requête : c'est ce qui permet de reconstituer un parcours d'utilisateur — par vous, ou par un agent à qui vous donnez le log à analyser.</p>
+    <p class="def"><b class="g">Suivre les erreurs.</b> Agrégation par type avec stacktrace et compte par version de l'application. Suivez le <b>taux</b> d'erreur, pas le compte brut : 100 erreurs sur 1M requêtes n'est pas 100 erreurs sur 500.</p>
+    <p class="def"><b class="g">Les alertes.</b> Sur des seuils qui ont du sens et des durées (taux d'erreur &gt; 1 % sur 5 min), pas sur chaque exception. Une alerte qui crie toutes les heures est une alerte qu'on ne lit plus — et un incident raté.</p>
+    <p class="def"><b class="g">Surveiller les coûts.</b> Tokens par feature, par session, par run, mis sur le même dashboard que la technique. Un lot « gratuit » en apparence peut coûter plus en tokens qu'il ne rapporte.</p>
+    <p class="def"><b class="g">Agents de maintenance.</b> Tâches planifiées et encadrées : mise à jour des dépendances, scans de sécurité, rapport hebdo d'anomalies, nettoyage. La prod s'entretient aussi avec des agents — permissions limitées, sorties relues.</p>
+    <p class="def"><b class="g">Les tâches planifiées.</b> cron + mode non interactif (<span data-tool="claude"><b>claude -p</b></span><span data-tool="copilot"><b>copilot -p</b></span>) : un prompt précis, un format de sortie imposé (markdown), un dépôt de sortie (issue, fichier). La sortie d'un agent planifié est une <b>proposition</b>, jamais une action directe.</p>
     <div class="lnk">
      <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Les quatre signaux d'or <span>sre.google</span></a>
      <a href="https://opentelemetry.io" target="_blank" rel="noopener">OpenTelemetry — logs, métriques, traces <span>opentelemetry.io</span></a>
@@ -750,8 +891,12 @@ npx playwright test smoke/ --project=prod</pre></div>
   <span class="k">"msg"</span>: "payment timeout",
   <span class="k">"duration_ms"</span>: 30004
 }</pre></div>
+    <div class="code"><span class="cl">alertes · seuils qui ont du sens</span><pre><span class="k">SLO</span>    99,5 % des /api/checkout &lt; 2 s (p95)
+<span class="k">Alerte</span>  taux d'erreur &gt; 1 % sur 5 min     <span class="c">→ page</span>
+<span class="k">Alerte</span>  p95 &gt; 3 s sur 15 min              <span class="c">→ ticket</span>
+<span class="k">Alerte</span>  coût tokens/jour &gt; 2× moyenne 7 j  <span class="c">→ ticket</span></pre></div>
     <div class="code"><span class="cl">agent de maintenance · tâche planifiée</span><pre><span class="c"># cron : tous les lundis 7h, un agent balaie</span>
-<span class="k">claude</span> -p "Liste les dépendances obsolètes de niveau
+<span class="k"><span data-tool="claude">claude</span><span data-tool="copilot">copilot</span></span> -p "Liste les dépendances obsolètes de niveau
 critique, les erreurs les plus fréquentes de la semaine
 et propose 3 tickets pour le backlog. Format : markdown."</pre></div>
    </div>
@@ -763,9 +908,9 @@ et propose 3 tickets pour le backlog. Format : markdown."</pre></div>
    <h3>Maintenir<b>.</b></h3></div>
   <div class="duo">
    <div>
-    <p class="def"><b class="g">Le hotfix.</b> Branche depuis la prod, correctif <b>minimal</b> avec le test qui échouait en rouge, fusion + deploy, puis backport sur main. Pas de refactoring opportuniste pendant un incident.</p>
-    <p class="def"><b class="g">Le post-mortem sans blâme.</b> Que s'est-il passé, pourquoi, quelles actions concrètes (règle, test, alerte) pour que ça ne se reproduise pas. L'agent aide à rédiger et à chiffrer l'impact.</p>
-    <p class="def"><b class="g">De la prod au backlog.</b> Chaque incident devient des stories vérifiables. C'est la boucle qui referme le cycle : la prod nourrit le cadrage, qui nourrit les lots.</p>
+    <p class="def"><b class="g">Le hotfix.</b> Branche depuis la prod, correctif <b>minimal</b> avec le test qui échouait en rouge d'abord, fusion + deploy, puis backport sur main. Pas de refactoring opportuniste pendant un incident : chaque ligne de plus est un risque de plus.</p>
+    <p class="def"><b class="g">Le post-mortem sans blâme.</b> Chronologie, impact chiffré, cause racine, actions concrètes et datées (règle, test, alerte, PR). L'agent aide à reconstituer la chronologie depuis les logs et à chiffrer l'impact — vous gardez l'analyse.</p>
+    <p class="def"><b class="g">De la prod au backlog.</b> Chaque incident et chaque signal deviennent des stories vérifiables. C'est la boucle qui referme le cycle : la prod nourrit le cadrage, qui nourrit les lots, qui nourrissent la prod.</p>
     <div class="lnk">
      <a href="https://sre.google/workbook/postmortem-culture/" target="_blank" rel="noopener">Postmortem culture — la méthode <span>sre.google</span></a>
     </div>
@@ -790,6 +935,18 @@ git switch main &amp;&amp; git merge --no-ff hotfix/timeout-paiement</pre></div>
 </main>
 <footer><div class="wrap"><span>Agentic engineering</span><span>Support de cours · le programme en détail</span></div></footer>
 
+<script>
+/* SELECTEUR D'OUTIL : Claude Code <-> GitHub Copilot CLI */
+(function(){
+function set(t){document.body.dataset.tool=t;
+ document.querySelectorAll('.tsw button').forEach(function(b){
+  var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+document.querySelectorAll('.tsw button').forEach(function(b){
+ b.addEventListener('click',function(){set(b.dataset.t);try{localStorage.setItem('aetool',b.dataset.t)}catch(e){}})});
+var saved='claude';try{saved=localStorage.getItem('aetool')||'claude'}catch(e){}
+set(saved==='copilot'?'copilot':'claude');
+})();
+</script>
 <script>
 /* FIL D'ARIANE : 4 chapitres, sous-points = les 10 étapes */
 (function(){var ids=['fondations','construire','prod','exploiter'];
