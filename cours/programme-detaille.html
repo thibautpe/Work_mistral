@@ -425,7 +425,7 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
 <section class="s" id="fondations"><div class="wrap">
  <div class="head"><span class="m g">Chapitre 01 — Fondations et cadrage · E01–E02</span>
   <h2>Comprendre la machine. <span class="g">Cadrer le travail.</span></h2>
-  <p class="lead">Avant de déléguer, il faut savoir ce qu'est un agent : un modèle de langage branché sur des outils par un harnais. Et avant de lancer un agent, il faut un cadrage écrit et vérifiable.</p></div>
+  <p class="lead">Avant de déléguer, il faut savoir ce qu'est un agent : un modèle de langage branché sur des outils par un harnais. Et avant de lancer un agent, il faut un cadrage écrit et vérifiable.</p><p class="m">Dans ce chapitre : E01 anatomise un agent — ses entrées, sa boucle, ses outils, ses sorties — puis E02 transforme une intention en lots prêts à exécuter.</p></div>
 
  <div class="et" id="e01">
   <div class="dh"><span class="m g">Étape 01 · Les fondamentaux — livrable : poste prêt, première session</span>
@@ -519,6 +519,32 @@ gh extension install github/gh-copilot
     <div class="note" data-tool="copilot">Chaque règle écrite dans copilot-instructions.md supprime une consigne à répéter dans les prompts. C'est le premier levier de productivité.</div>
    </div>
   </div>
+  <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 250" role="img" aria-label="Anatomie d'un agent : entrées, boucle du harnais, sorties">
+<text class="s" x="16" y="14" style="text-anchor:start">IN · CE QUE L'AGENT VOIT</text>
+<rect class="nd" x="16" y="24" width="180" height="118" rx="6"/>
+<text x="106" y="54">prompt + règles</text>
+<text x="106" y="82">fichiers lus</text>
+<text x="106" y="110">sorties d'outils</text>
+<path class="fl" d="M200 83 H244"/><polygon class="sp" points="244,78 256,83 244,88"/>
+<rect class="go" x="256" y="24" width="180" height="118" rx="6"/>
+<text x="346" y="56">harnais</text>
+<text class="s" x="346" y="80">modèle + boucle</text>
+<text class="s" x="346" y="98">proposer → exécuter</text>
+<text class="s" x="346" y="114">→ observer → recommencer</text>
+<path class="fl" d="M440 83 H484"/><polygon class="sp" points="484,78 496,83 484,88"/>
+<rect class="nd" x="496" y="24" width="148" height="118" rx="6"/>
+<text x="570" y="54">écritures</text>
+<text x="570" y="82">commandes</text>
+<text x="570" y="110">réponse · PR</text>
+<path class="fl" d="M570 142 V186 H346 V150"/><polygon class="sp" points="341,150 351,150 346,162"/>
+<text class="s" x="458" y="180">le résultat repart dans le contexte</text>
+<text class="s" x="16" y="238" style="text-anchor:start">OUTILS PRÊTÉS PAR LE HARNAIS</text>
+<rect class="nd" x="240" y="222" width="72" height="22" rx="11"/><text class="s" x="276" y="237">fichiers</text>
+<rect class="nd" x="322" y="222" width="58" height="22" rx="11"/><text class="s" x="351" y="237">shell</text>
+<rect class="nd" x="390" y="222" width="46" height="22" rx="11"/><text class="s" x="413" y="237">git</text>
+<rect class="nd" x="446" y="222" width="52" height="22" rx="11"/><text class="s" x="472" y="237">tests</text>
+<rect class="nd" x="508" y="222" width="52" height="22" rx="11"/><text class="s" x="534" y="237">web · MCP</text>
+</svg></div>
  </div>
 
  <div class="et" id="e02">
@@ -579,7 +605,7 @@ Sessions estimées : 2. <span class="c">← à redécouper en 14a + 14b</span></
 <section class="s" id="construire"><div class="wrap">
  <div class="head"><span class="m g">Chapitre 02 — Construire · E03–E05</span>
   <h2>Fonder, tester, livrer. <span class="g">Puis passer à l'échelle.</span></h2>
-  <p class="lead">La fondation est ce qui rend les agents fiables : socle de tests, règles, décisions tracées. Ensuite, chaque lot suit le même cycle — d'abord un par un, puis en parallèle.</p></div>
+  <p class="lead">La fondation est ce qui rend les agents fiables : socle de tests, règles, décisions tracées. Ensuite, chaque lot suit le même cycle — d'abord un par un, puis en parallèle.</p><p class="m">Dans ce chapitre : E03 pose les fondations, E04 fait vivre le cycle d'un lot à un agent, E05 multiplie les lots en parallèle.</p></div>
 
  <div class="et" id="e03">
   <div class="dh"><span class="m g">Étape 03 · Fonder — livrable : fondation validée</span>
@@ -688,6 +714,29 @@ $ npm run lint   <span class="c">→ 0 erreur</span>
 PR #12 · issue #45 · preview : panier-persist.vercel.app</pre></div>
    </div>
   </div>
+  <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 200" role="img" aria-label="Agent de lot : entrées, cycle, sorties et points de contrôle">
+<text class="s" x="16" y="14" style="text-anchor:start">AGENT DE LOT · IN → CYCLE → OUT</text>
+<rect class="nd" x="16" y="24" width="180" height="112" rx="6"/>
+<text x="106" y="54">issue #45</text>
+<text x="106" y="82">critères du PRD</text>
+<text x="106" y="110">code existant</text>
+<path class="fl" d="M200 80 H244"/><polygon class="sp" points="244,75 256,80 244,85"/>
+<rect class="go" x="256" y="24" width="180" height="112" rx="6"/>
+<text x="346" y="56">agent de lot</text>
+<text class="s" x="346" y="80">cycle R·D·P·E·R·S</text>
+<text class="s" x="346" y="98">boucle de correction ≤ 3</text>
+<text class="s" x="346" y="116">definition of done</text>
+<path class="fl" d="M440 80 H484"/><polygon class="sp" points="484,75 496,80 484,85"/>
+<rect class="nd" x="496" y="24" width="148" height="112" rx="6"/>
+<text x="570" y="54">branche + PR</text>
+<text x="570" y="82">tests verts</text>
+<text x="570" y="110">preuve · description</text>
+<text class="s" x="16" y="172" style="text-anchor:start">POINTS DE CONTRÔLE HUMAINS</text>
+<path class="fl" d="M250 166 H216 V144"/><polygon class="sp" points="211,144 221,144 216,156"/>
+<text class="s" x="316" y="170">l'approche, après Plan</text>
+<path class="fl" d="M442 166 H476 V144"/><polygon class="sp" points="471,144 481,144 476,156"/>
+<text class="s" x="486" y="170">la PR, avant Ship</text>
+</svg></div>
  </div>
 
  <div class="et" id="e05">
@@ -733,6 +782,25 @@ Si un critère est ambigu : stop, et liste tes questions.</pre></div>
           « migrations : lecture seule sans validation »</pre></div>
    </div>
   </div>
+  <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 250" role="img" aria-label="Orchestrateur et sub-agents isolés en parallèle">
+<text class="s" x="16" y="14" style="text-anchor:start">ORCHESTRATION · UN CHEF, DES SUB-AGENTS ISOLÉS</text>
+<rect class="go" x="240" y="24" width="180" height="58" rx="6"/>
+<text x="330" y="50">orchestrateur</text>
+<text class="s" x="330" y="70">backlog + dépendances</text>
+<path class="fl" d="M330 82 V110 H106 V122"/><polygon class="sp" points="101,122 111,122 106,134"/>
+<path class="fl" d="M330 82 V122"/><polygon class="sp" points="325,122 335,122 330,134"/>
+<path class="fl" d="M330 82 V110 H554 V122"/><polygon class="sp" points="549,122 559,122 554,134"/>
+<rect class="nd" x="16" y="134" width="180" height="70" rx="6"/>
+<text x="106" y="162">sub-agent lot 12</text>
+<text class="s" x="106" y="184">worktree A · port 3101</text>
+<rect class="nd" x="240" y="134" width="180" height="70" rx="6"/>
+<text x="330" y="162">sub-agent lot 13</text>
+<text class="s" x="330" y="184">worktree B · port 3102</text>
+<rect class="nd" x="464" y="134" width="180" height="70" rx="6"/>
+<text x="554" y="162">sub-agent relecteur</text>
+<text class="s" x="554" y="184">contexte séparé · diff seul</text>
+<text class="s" x="330" y="234">consolidation : 2 PR + 1 journal de run</text>
+</svg></div>
  </div>
 </div></section>
 
@@ -740,7 +808,7 @@ Si un critère est ambigu : stop, et liste tes questions.</pre></div>
 <section class="s" id="prod"><div class="wrap">
  <div class="head"><span class="m g">Chapitre 03 — Livrer en prod · E06–E08</span>
   <h2>Sortir en production. <span class="g">Apprendre du réel.</span></h2>
-  <p class="lead">La CI est le contrat de confiance avec les agents : rien n'entre sans passer. Ensuite, la prod, le legacy, puis la capitalisation de votre propre méthode.</p></div>
+  <p class="lead">La CI est le contrat de confiance avec les agents : rien n'entre sans passer. Ensuite, la prod, le legacy, puis la capitalisation de votre propre méthode.</p><p class="m">Dans ce chapitre : E06 fait entrer le travail en production, E07 apprivoise le legacy, E08 transforme vos sessions en méthode réutilisable.</p></div>
 
  <div class="et" id="e06">
   <div class="dh"><span class="m g">Étape 06 · Mettre en prod — livrable : le projet en production</span>
@@ -818,6 +886,24 @@ d'attaque proposé. Ne propose pas de réécriture globale.</pre></div>
   l'ancien code sera débranché route par route.</pre></div>
    </div>
   </div>
+  <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 180" role="img" aria-label="Agent archéologue : analyse du legacy en lecture seule">
+<text class="s" x="16" y="14" style="text-anchor:start">AGENT ARCHÉOLOGUE · LECTURE SEULE</text>
+<rect class="nd" x="16" y="24" width="180" height="96" rx="6"/>
+<text x="106" y="54">module legacy</text>
+<text x="106" y="82">question précise</text>
+<text class="s" x="106" y="104">« qui appelle quoi ? »</text>
+<path class="fl" d="M200 72 H244"/><polygon class="sp" points="244,67 256,72 244,77"/>
+<rect class="go" x="256" y="24" width="180" height="96" rx="6"/>
+<text x="346" y="56">archéologue</text>
+<text class="s" x="346" y="80">grep · imports · tests</text>
+<text class="s" x="346" y="98">zéro écriture</text>
+<path class="fl" d="M440 72 H484"/><polygon class="sp" points="484,67 496,72 484,77"/>
+<rect class="nd" x="496" y="24" width="148" height="96" rx="6"/>
+<text x="570" y="54">rapport md</text>
+<text x="570" y="82">risques · code mort</text>
+<text x="570" y="108">ordre d'attaque</text>
+<text class="s" x="330" y="156">la stratégie reste humaine : encapsuler · remplacer · retirer</text>
+</svg></div>
  </div>
 
  <div class="et" id="e08">
@@ -861,7 +947,7 @@ d'attaque proposé. Ne propose pas de réécriture globale.</pre></div>
 <section class="s" id="exploiter"><div class="wrap">
  <div class="head"><span class="m g">Chapitre 04 — Exploiter et maintenir · E09–E10</span>
   <h2>Exploiter. Maintenir. <span class="g">Boucler.</span></h2>
-  <p class="lead">Ce que personne ne montre : la prod le samedi soir. Observer, alerter, réparer vite, et transformer chaque incident en backlog.</p></div>
+  <p class="lead">Ce que personne ne montre : la prod le samedi soir. Observer, alerter, réparer vite, et transformer chaque incident en backlog.</p><p class="m">Dans ce chapitre : E09 installe les capteurs et les agents de maintenance, E10 referme la boucle des incidents vers le backlog.</p></div>
 
  <div class="et" id="e09">
   <div class="dh"><span class="m g">Étape 09 · Exploiter — livrable : monitoring et observabilité</span>
@@ -902,6 +988,24 @@ critique, les erreurs les plus fréquentes de la semaine
 et propose 3 tickets pour le backlog. Format : markdown."</pre></div>
    </div>
   </div>
+  <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 180" role="img" aria-label="Agent de maintenance planifié : entrées, exécution, sorties">
+<text class="s" x="16" y="14" style="text-anchor:start">AGENT DE MAINTENANCE · PLANIFIÉ</text>
+<rect class="nd" x="16" y="24" width="180" height="96" rx="6"/>
+<text x="106" y="54">cron · lundi 7h</text>
+<text x="106" y="82">logs de la semaine</text>
+<text x="106" y="108">dépendances</text>
+<path class="fl" d="M200 72 H244"/><polygon class="sp" points="244,67 256,72 244,77"/>
+<rect class="go" x="256" y="24" width="180" height="96" rx="6"/>
+<text x="346" y="56">agent planifié</text>
+<text class="s" x="346" y="80">claude -p · copilot -p</text>
+<text class="s" x="346" y="98">permissions limitées</text>
+<path class="fl" d="M440 72 H484"/><polygon class="sp" points="484,67 496,72 484,77"/>
+<rect class="nd" x="496" y="24" width="148" height="96" rx="6"/>
+<text x="570" y="54">3 tickets</text>
+<text x="570" y="82">rapport hebdo</text>
+<text class="s" x="570" y="108">format : markdown</text>
+<text class="s" x="330" y="156">sortie = proposition → relue par un humain avant toute action</text>
+</svg></div>
  </div>
 
  <div class="et" id="e10">
