@@ -671,6 +671,7 @@ PostgreSQL 16, accès via Prisma ORM, migrations `prisma migrate`.
     <p class="def"><b class="g">Le cycle d'un lot.</b> <b>Research</b> (lire le code existant, jamais écrire avant d'avoir lu) → <b>Design</b> (approche proposée, validée si le lot est gros) → <b>Plan</b> (tâches ordonnées) → <b>Execute</b> (code + tests) → <b>Review</b> (autre regard : sub-agent ou humain) → <b>Ship</b> (fusion + deploy). C'est un workflow : six étapes toujours dans le même ordre à chaque lot — seul le contenu change.</p>
     <p class="def"><b class="g">La boucle de correction.</b> Test rouge → correction → test → … Encadrez-la : après 3 itérations sans progrès, l'agent s'arrête et escalade avec son diagnostic. Un agent qui tourne en rond sur un test rouge brûle du contexte et des tokens sans rien produire.</p>
     <p class="def"><b class="g">Ship.</b> La PR est prête quand : description générée puis relue, référence à l'issue, CI verte, preview vérifiée. La fusion reste une décision humaine — surtout pour les lots sensibles (migrations, paiements, permissions).</p>
+    <p class="def"><b class="g">Une definition of done exécutable.</b> La DoD n'est pas une liste de qualités, c'est une suite de commandes : « tests verts » se vérifie par <b>npm test</b>, « lint propre » par <b>npm run lint</b>, « preview déployée » par une URL qui répond. Une DoD écrite en adjectifs (« code propre », « bien testé ») est invérifiable — donc contournée à la première difficulté. Écrite en commandes, elle devient ce que l'agent, un hook ou la CI peut rejouer sans vous : c'est le contrat que le workflow peut contrôler, et en cas d'échec, relancer. Le document de droite montre les deux faces : ce qui est dans le contrat, ce qui en est exclu — et pourquoi.</p>
     <p class="def"><b class="g">Mesurer son ratio.</b> Temps de pilotage vs temps repris à la main, par lot, tenu dans le journal. C'est la métrique qui indique où écrire la prochaine règle, le prochain skill, le prochain hook.</p>
     <p class="def"><b class="g">Les points de contrôle.</b> Deux moments où vous devez lire : après le <b>Plan</b> (l'approche est-elle la bonne ?) et avant le <b>Ship</b> (la PR fait-elle ce que dit l'issue ?). Tout le reste peut tourner sans vous.</p>
     <p class="def"><b class="g">Développement rapide.</b> Pour les lots triviaux (typo, copie, micro-fix) : pas de plan formel, un prompt direct, un test si faisable. La méthode est un investissement — ne la payez pas sur un changement de trois lignes.</p>
@@ -712,6 +713,30 @@ $ npm test -- --run
   3 passed, 0 skipped, 0 todo
 $ npm run lint   <span class="c">→ 0 erreur</span>
 PR #12 · issue #45 · preview : panier-persist.vercel.app</pre></div>
+    <div class="code"><span class="cl">docs/definition-du-fini.md · lot #45</span><pre><span class="k">## Lot #45 — restauration du panier (issue #45)</span>
+
+<span class="k">Fonctionnel — chaque critère du PRD devient un test :</span>
+$ npm test -- --run
+  ✓ panier vide → bouton désactivé
+  ✓ restauration après expiration (2 articles)
+  ✓ panier expiré &gt; 7 jours → vide
+  <span class="c">→ 3 passed, 0 skipped, 0 todo</span>
+
+<span class="k">Qualité :</span>
+$ npm run lint        <span class="c">→ 0 erreur, 0 warning</span>
+$ npm run build       <span class="c">→ succès, bundle &lt; 250 Ko</span>
+
+<span class="k">Parcours E2E critique :</span>
+$ npx playwright test panier
+  <span class="c">→ parcours achat complet, reconnecté, au vert</span>
+
+<span class="k">Déployable et traçable :</span>
+$ npm run preview     <span class="c">→ panier-persist.vercel.app répond 200</span>
+PR #12 → issue #45, description avec captures avant/après
+
+<span class="k">Hors contrat — invérifiables, donc exclus :</span>
+✗ « code propre »     <span class="c">→ par qui ? mesuré comment ?</span>
+✗ « bien testé »      <span class="c">→ remplacé par la liste des tests ci-dessus</span></pre></div>
    </div>
   </div>
   <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 200" role="img" aria-label="Agent de lot : entrées, cycle, sorties et points de contrôle">
@@ -750,6 +775,7 @@ PR #12 · issue #45 · preview : panier-persist.vercel.app</pre></div>
     <p class="def"><b class="g">Isoler les tests E2E.</b> Ports et bases de données dédiés par agent (PORT=3101, base de test dédiée), sinon les runs échouent en se marchant dessus — et vous chercherez un bug d'application qui n'existe pas.</p>
     <p class="def"><b class="g">Sandbox d'agents.</b> En mode autonome, limitez ce que l'agent peut faire : permissions par outil (lecture large, écriture cadrée), pas de réseau sortant superflu, jamais de credentials de prod. La sandbox est ce qui rend le parallélisme insouciant.</p>
     <p class="def"><b class="g">Orchestrer des sous-agents.</b> Un agent « chef » peut distribuer des sous-tâches à des sub-agents à contexte séparé (tests, doc, relecture) puis consolider. Efficace pour un gros lot ; inutile pour des petits lots déjà parallélisés par worktree.</p>
+    <p class="def"><b class="g">Lire un run annoté.</b> La trace de droite se lit comme un workflow miniature : <b>déclencheur</b> (votre prompt de run), <b>distribution</b> (le chef spawn un sub-agent par lot, chacun dans son worktree), <b>contrôle</b> (les tests de la DoD), <b>relance</b> (échec → correction avec le message d'erreur complet → re-test, dans la limite de 3 itérations), <b>relecture</b> (un sub-agent au contexte séparé, qui ne voit que le diff), <b>sortie</b> (2 PR + un journal). Entre la distribution et la consolidation, vous n'êtes intervenu nulle part : c'est exactement le signe d'un run bien préparé. Et quand un échec devient une règle, le run suivant ne reproduira plus l'erreur — c'est ainsi que la boucle workflow se resserre à chaque itération.</p>
     <p class="def"><b class="g">Préparer un run.</b> Checklist avant lancement : critères dans le prompt ou l'issue, dépendances installées, worktree créé, ports alloués, definition of done rappelée. Un run raté est presque toujours un run mal préparé. Un run est un workflow agentic miniature : déclencheur (le prompt), entrées (les critères), exécution (l'agent), contrôle (la preuve), sortie (la PR).</p>
     <p class="def"><b class="g">Analyser un run.</b> Après coup, à froid : ce qui a passé, ce qui a dérivé, ce que vous avez repris à la main. Chaque reprise manuelle est une règle ou un hook manquant — écrivez-le immédiatement (voir le journal à droite).</p>
     <p class="def"><b class="g">Organiser ses runs dans la semaine.</b> Rythme réaliste : le matin, cadrage et préparation (humain) ; la journée, runs en parallèle (agents) ; le soir, analyse, fusion, règles (humain). Vous passez de « celui qui code » à « celui qui fait tourner l'usine ».</p>
@@ -776,6 +802,34 @@ Contexte : docs/prd/0007, critères dans l'issue.
 Rappels : definition of done dans docs/DEFINITION-DU-FINI.md.
 Ne touche pas à /migrations. Lance `npm test -- --run` à la fin.
 Si un critère est ambigu : stop, et liste tes questions.</pre></div>
+    <div class="code"><span class="cl">run annoté · orchestrateur → sub-agents → consolidation</span><pre><span class="c"># 07:32 — lancement (vous, une seule fois)</span>
+<span class="k">&gt;</span> Orchestre les lots 12 et 13, puis fais relire les 2 PR.
+  DoD : npm test -- --run et npm run lint. Ne touche pas à /migrations.
+
+<span class="c"># 07:32 — distribution (l'orchestrateur)</span>
+spawn sub-agent lot 12 → worktree ../lot-12 · port 3101
+spawn sub-agent lot 13 → worktree ../lot-13 · port 3102
+
+<span class="c"># 08:14 — lot 13 : premier contrôle (la DoD) échoue</span>
+sub-agent 13 : npm test → ✗ notifications:expire (1/5 rouge)
+orchestrateur : relance avec le message d'erreur complet
+  boucle de correction · itération 2/3
+
+<span class="c"># 08:41 — re-contrôle après correction</span>
+sub-agent 13 : npm test → 5/5 verts · npm run lint → 0 erreur
+
+<span class="c"># 09:05 — relecture (sub-agent, contexte séparé, diff seul)</span>
+relecteur lot 12 : 1 remarque — cas session expirée non testé
+  → sub-agent 12 ajoute le test → 4/4 verts
+relecteur lot 13 : rien à signaler
+
+<span class="c"># 09:20 — consolidation (l'orchestrateur)</span>
+PR #12 prête, DoD complète   <span class="k">→ À RELIRE PAR VOUS avant fusion</span>
+PR #13 prête, DoD complète   <span class="k">→ À RELIRE PAR VOUS avant fusion</span>
+journal/run-2026-12-06.md : timings, échec lot 13, règle à écrire
+
+<span class="c"># votre intervention : le prompt de 07:32, la relecture, la fusion.</span>
+<span class="c"># tout le reste a tourné seul — vérifié et relancé par le workflow.</span></pre></div>
     <div class="code"><span class="cl">journal/run-2026-12-06.md · analyse de run</span><pre><span class="k">Lot 12</span> : 4/4 tests, PR prête. <span class="c">→ fusion directe</span>
 <span class="k">Lot 13</span> : a modifié /migrations sans raison.
         <span class="c">→ règle ajoutée <span data-tool="claude">à CLAUDE.md</span><span data-tool="copilot">aux instructions Copilot</span> :</span>
