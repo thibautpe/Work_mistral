@@ -374,8 +374,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <div class="cmp"><p><b class="g">Avant :</b> la situation actuelle.</p><p><b class="g">Après :</b> la situation visée.</p></div>
 </div></section>
 
-<!-- ============ CHAPITRE 02 : section QUADRAN (scroll épinglé) ============ -->
-<section class="quad" id="s2" aria-label="Le cadran">
+<!-- ============ CHAPITRE 02 : scène scrollée épinglée (exemple de mise en page : cadran 2×2) ============ -->
+<section class="quad" id="s2" aria-label="Scène scrollée — exemple : cadran 2×2" data-steps="6" data-labels="Deux axes|Case une|Case deux|Case trois|Case quatre|Ouverture">
 <div class="stick">
  <div class="qleft">
   <div class="qtop"><span class="m">Le cadran · <span id="ql">Deux axes</span></span><span class="m g">02 — Le cadran</span></div>
@@ -449,14 +449,18 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 })();
 </script>
 <script>
-/* QUADRAN : scroll épinglé. Adapté sans les pièges : 1 repère + N cases. */
+/* SCÈNE SCROLLÉE — patron générique. La mise en page (cadran, frise, timeline, pile de
+   cartes, graphe…) est libre : seuls comptent les .box (marquées on/act), les .txt (slides
+   superposés) et le nombre total d'étapes. Configurable par data-steps et data-labels. */
 (function(){var q=document.getElementById('s2');if(!q)return;
-var L=['Deux axes','Case une','Case deux','Case trois','Case quatre','Ouverture'];
 var bx=q.querySelectorAll('.box'),tx=q.querySelectorAll('.txt'),ql=document.getElementById('ql'),cur=-1;
-function setStep(s){if(s===cur)return;cur=s;ql.textContent=L[Math.min(s,L.length-1)];
- bx.forEach(function(b,i){var shown=s>=i+1;b.classList.toggle('on',shown);b.classList.toggle('act',s===i+1)});
- tx.forEach(function(t,i){t.classList.toggle('act',i===Math.min(s,bx.length))})}
-function onScroll(){var r=q.getBoundingClientRect(),h=r.height-innerHeight,p=Math.min(.999,Math.max(0,-r.top/h));setStep(Math.floor(p*6))}
+var total=Number(q.dataset.steps)||bx.length+2;
+var L=(q.dataset.labels||'').split('|').filter(Boolean);
+function setStep(s){if(s===cur)return;cur=s;
+ if(ql&&L[s])ql.textContent=L[s];
+ bx.forEach(function(b,i){b.classList.toggle('on',s>=i+1);b.classList.toggle('act',s===i+1)});
+ tx.forEach(function(t,i){t.classList.toggle('act',i===Math.min(s,tx.length-1))})}
+function onScroll(){var r=q.getBoundingClientRect(),h=r.height-innerHeight,p=Math.min(.999,Math.max(0,-r.top/h));setStep(Math.floor(p*total))}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 })();
 </script>

@@ -2,25 +2,34 @@
 
 Tous les scripts sont inclus dans `template.html` et fonctionnent sans modification tant que les `id` correspondent.
 
-## 1. QUADRAN — section scrollée épinglée (l'animation signature)
+## 1. Scène scrollée épinglée — le patron générique (l'animation signature)
 
-**Principe** : la section fait 760vh de haut (`section.quad`), son contenu est `position:sticky`. Le scroll dans la section est converti en étapes discrètes qui révèlent les cases du cadran une par une.
+**Principe** : une section haute (`section.quad`, 760vh, renommable) dont le contenu est `position:sticky`. Le scroll est converti en étapes discrètes qui révèlent les éléments un par un. Le cadran 2×2 n'est qu'**une variante de mise en page** : la même mécanique sert une frise de process, une pile de cartes, une timeline, un graphe…
 
-**Structure** (dans `template.html`, section `#s2`) :
-- `.stick` : grille 2 colonnes (planche de cadran à gauche, textes à droite), `height:calc(100vh - 64px)`.
-- `.grid` : 2×2 cases `.box` (`b1` haut-gauche, `b2` bas-gauche, `b3` bas-droite, `b4` haut-droite — la case 4 est la « cible », style or).
-- `.txts > .txt` : une pile de slides superposés (`grid-area:1/1`), un par étape ; seule `.txt.act` est visible.
-- `.prog b` : barres de progression (une par étape).
-- Axes : `.yl` (vertical) et `.xl` (horizontal) — personnaliser les libellés.
+**Contrat du patron** (3 éléments seulement, la mise en page est libre) :
+- `.box` — les éléments visuels marqués au fil du scroll (cases, cartes, nœuds…) ; classes `on` (atteint) / `act` (courant).
+- `.txts > .txt` — les slides de texte superposés (`grid-area:1/1`), un par temps de narration ; seule `.txt.act` est visible. `.prog b` = barres de progression.
+- un nombre d'étapes `total`, par défaut `nb .box + 2` (1 repère d'ouverture + les éléments + 1 étape finale).
 
-**Script** : étape courante = `floor(progression × nb_étapes)` où progression = position de la section dans le viewport. À chaque étape `s` :
-- case `i` visible si `s >= i+1`, active si `s === i+1` ;
-- slide `i` actif si `i === min(s, nb_cases)` ;
-- label `#ql` mis à jour depuis le tableau `L`.
+**Configuration par attributs** (script générique déjà dans `template.html`) :
+
+```html
+<section class="quad" id="scene" data-steps="6"
+         data-labels="Ouverture|Étape 1|Étape 2|Étape 3|Étape 4|Conclusion">
+```
+
+- `data-steps` : nombre total d'étapes de scroll (sinon déduit du nombre de `.box`).
+- `data-labels` : libellés du label courant `#ql`, séparés par `|` (optionnel).
+
+**Variantes de mise en page** (le JS ne change jamais) :
+- **Cadran 2×2** : `.grid` en `1fr 1fr/1fr 1fr`, `.stick` en 2 colonnes, la case cible en or.
+- **Frise horizontale** : `.grid{display:flex;gap:18px}` — les éléments s'allument de gauche à droite.
+- **Timeline verticale** : `.grid{display:grid;grid-auto-rows:auto;gap:18px}`.
+- **Graphe** : cases = nœuds positionnés librement ; activer les liens SVG (`.fl`) avec des classes d'étape.
 
 **Règles d'adaptation** :
-- 4 cases par défaut. Pour 3 cases, supprimer `.b4` et `.box b4` + son slide, et ajuster `setStep(Math.floor(p*(nb_cases+2)))` ainsi que le tableau `L` (1 repère + nb_cases + ouverture(s)).
-- `L` doit contenir exactement `nb_étapes` libellés.
+- Le nombre de `.txt` doit être ≥ nb `.box` (il peut y avoir des étapes sans case : intro, pièges, conclusion — le dernier slide actif reste affiché).
+- `data-steps` contrôle le rythme : plus grand = scroll plus long par étape.
 - Garder `scroll-behavior:smooth` sur `html` et `scroll-padding-top:calc(64px + env(safe-area-inset-top))`.
 
 ## 2. Fil d'Ariane dynamique (barre fixe en bas)

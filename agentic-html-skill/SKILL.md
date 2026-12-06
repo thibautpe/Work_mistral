@@ -1,6 +1,6 @@
 ---
 name: agentic-html-pages
-description: Générer de nouvelles pages HTML de présentation (« slides web ») dans le style Agentic engineering — charte sombre/or, typographie Big Shoulders, fil d'Ariane dynamique, section QUADRAN scrollée, listes de phases, schémas. À utiliser dès qu'une page ou un slide HTML doit respecter ce design system.
+description: Générer de nouvelles pages HTML de présentation (« slides web ») dans le style Agentic engineering — charte sombre/or, typographie Big Shoulders, fil d'Ariane dynamique, scènes scrollées épinglées (cadran, frise, timeline…), listes de phases, schémas. À utiliser dès qu'une page ou un slide HTML doit respecter ce design system.
 ---
 
 # Générateur de pages HTML « Agentic engineering »
@@ -11,7 +11,7 @@ Dès qu'il faut créer une nouvelle page HTML autonome (une présentation, un ch
 
 ## Démarrage rapide
 
-1. **Copier** `assets/template.html` — c'est la base complète et fonctionnelle : charte, nav, fil d'Ariane, section QUADRAN, listes de phases, factory.
+1. **Copier** `assets/template.html` — c'est la base complète et fonctionnelle : charte, nav, fil d'Ariane, scène scrollée épinglée, listes de phases, factory.
 2. **Renommer** : `TITRE DU SITE`, les libellés de la nav et du fil d'Ariane (tableaux `ids` / `lbl` dans le script FIL D'ARIANE).
 3. **Remplir** les sections en suivant `references/composants.md` (un snippet prêt à copier par composant).
 4. **Vérifier** la charte dans `references/charte.md` (couleurs, typographies, tailles) et les comportements dans `references/animations.md`.
@@ -23,7 +23,7 @@ Dès qu'il faut créer une nouvelle page HTML autonome (une présentation, un ch
 - **Fond sombre, accent or** : ne jamais introduire d'autres couleurs d'accent.
 - **Tout est ancré** : chaque chapitre et sous-chapitre a un `id` référencé par le fil d'Ariane.
 - **Titres en majuscules** via `text-transform`, jamais tapés en majuscules dans le HTML (hors labels mono).
-- **Responsive** : points de rupture 900px et 860px ; le QUADRAN passe en colonne sous 860px.
+- **Responsive** : points de rupture 900px et 860px ; les scènes scrollées passent en colonne sous 860px.
 - Numéroter les chapitres (01, 02, …) dans les kickers `.m g` et la nav, sans doublons.
 - Terminer une liste de phase par un point or : `<h3>Titre<b>.</b></h3>`.
 
@@ -32,7 +32,7 @@ Dès qu'il faut créer une nouvelle page HTML autonome (une présentation, un ch
 ```
 nav (sticky) → main#top
   section#chapitre-1 (.s)   → head + composants
-  section.quad#chapitre-2   → QUADRAN scrollé
+  section.quad#chapitre-2   → scène scrollée épinglée (cadran, frise, timeline…)
   section#chapitre-3 (.s)   → méthode / factory / phases
 footer
 fil d'Ariane (.bc, fixed bottom) + scripts (FIL D'ARIANE, QUADRAN)

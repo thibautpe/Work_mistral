@@ -104,7 +104,9 @@ Le `.usine` dessine tout seul toit en dents de scie + cheminée (CSS `::before`/
 
 Le JS existant gère l'état `on`/`cur` au clic (remplissage progressif gauche → droite).
 
-## QUADRAN — voir `animations.md` (section scrollée, structure complète dans `template.html`).
+## Scène scrollée épinglée — voir `animations.md`
+
+Patron générique : le scroll révèle des éléments un par un, quelle que soit la mise en page (cadran 2×2, frise, timeline, pile de cartes, graphe). La structure complète et un exemple fonctionnel sont dans `template.html`.
 
 ## Timeline de livraison (flow horizontal validé par l'humain)
 
