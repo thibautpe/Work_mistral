@@ -783,14 +783,15 @@ PR #12 → issue #45, description avec captures avant/après
     <p class="def"><b class="g">Sandbox d'agents.</b> En mode autonome, limitez ce que l'agent peut faire : permissions par outil (lecture large, écriture cadrée), pas de réseau sortant superflu, jamais de credentials de prod. La sandbox est ce qui rend le parallélisme insouciant.</p>
     <p class="def"><b class="g">Orchestrer des sous-agents.</b> Un agent « chef » peut distribuer des sous-tâches à des sub-agents à contexte séparé (tests, doc, relecture) puis consolider. Efficace pour un gros lot ; inutile pour des petits lots déjà parallélisés par worktree.</p>
     <p class="def"><b class="g">Lire un run annoté.</b> La trace de droite se lit comme un workflow miniature : <b>déclencheur</b> (votre prompt de run), <b>distribution</b> (le chef spawn un sub-agent par lot, chacun dans son worktree), <b>contrôle</b> (les tests de la DoD), <b>relance</b> (échec → correction avec le message d'erreur complet → re-test, dans la limite de 3 itérations), <b>relecture</b> (un sub-agent au contexte séparé, qui ne voit que le diff), <b>sortie</b> (2 PR + un journal). Entre la distribution et la consolidation, vous n'êtes intervenu nulle part : c'est exactement le signe d'un run bien préparé. Et quand un échec devient une règle, le run suivant ne reproduira plus l'erreur — c'est ainsi que la boucle workflow se resserre à chaque itération.</p>
+    <p class="def"><b class="g">Déclarer ses sub-agents en markdown.</b> Le sub-agent relecteur du run annoté n'est pas un prompt jetable : c'est un fichier versionné. Le frontmatter YAML déclare l'identité et le périmètre — nom, description (c'est elle que l'orchestrateur lit pour déléguer), liste d'outils autorisés (le relecteur ne peut pas écrire : lecture, grep, lancer les tests), modèle. Le corps du fichier est sa méthode : lire <b>docs/definition-du-fini.md</b> — le contrat écrit en E04 —, vérifier item par item, traquer les assertions édulcorées, rendre un verdict GO ou NO-GO. Emplacements : <span data-tool="claude"><b>.claude/agents/relecteur.md</b></span><span data-tool="copilot"><b>.github/agents/relecteur.agent.md</b></span> — même logique, deux conventions. Un fichier plutôt qu'un prompt : relisible par l'équipe, revu en PR, amélioré à chaque journal de run — et chargé par le workflow à chaque exécution, sans que vous ayez à le recopier.</p>
     <p class="def"><b class="g">Préparer un run.</b> Checklist avant lancement : critères dans le prompt ou l'issue, dépendances installées, worktree créé, ports alloués, definition of done rappelée. Un run raté est presque toujours un run mal préparé. Un run est un workflow agentic miniature : déclencheur (le prompt), entrées (les critères), exécution (l'agent), contrôle (la preuve), sortie (la PR).</p>
     <p class="def"><b class="g">Analyser un run.</b> Après coup, à froid : ce qui a passé, ce qui a dérivé, ce que vous avez repris à la main. Chaque reprise manuelle est une règle ou un hook manquant — écrivez-le immédiatement (voir le journal à droite).</p>
     <p class="def"><b class="g">Organiser ses runs dans la semaine.</b> Rythme réaliste : le matin, cadrage et préparation (humain) ; la journée, runs en parallèle (agents) ; le soir, analyse, fusion, règles (humain). Vous passez de « celui qui code » à « celui qui fait tourner l'usine ».</p>
     <p class="def"><b class="g">La progression par paliers.</b> On ne passe pas du copilote à l'autonome en un clic, on monte des paliers : <b>augmentation</b> (l'agent exécute sous supervision, PRs revues systématiquement — gain de 30 à 50 % sur les tâches répétitives), <b>autonomie supervisée</b> (l'agent propose des implémentations complètes, vous devenez reviewer et architecte — les équipes qui l'ont franchi rapportent des vélocités multipliées par deux à trois), <b>autonomie en boucle</b> (les agents tournent en continu sur des périmètres définis, vous définissez les objectifs et arbitrez). Définissez dès maintenant les critères de passage d'un palier au suivant : sauter des étapes sous la pression des résultats est le chemin le plus sûr vers l'échec.</p>
     <div class="lnk">
      <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git worktree — plusieurs répertoires, un dépôt <span>git-scm.com</span></a>
-     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" data-tool="claude">Sub-agents, permissions et mode autonome <span>docs.anthropic.com</span></a>
-     <a href="https://docs.github.com/copilot" target="_blank" rel="noopener" data-tool="copilot">Copilot CLI — agents et permissions <span>docs.github.com</span></a>
+     <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener" data-tool="claude">Sub-agents Claude Code — le format .claude/agents/*.md <span>docs.anthropic.com</span></a>
+     <a href="https://docs.github.com/copilot" target="_blank" rel="noopener" data-tool="copilot">Custom agents Copilot CLI — le format .agent.md <span>docs.github.com</span></a>
     </div>
    </div>
    <div>
@@ -838,6 +839,24 @@ journal/run-2026-12-06.md : timings, échec lot 13, règle à écrire
 
 <span class="c"># votre intervention : le prompt de 07:32, la relecture, la fusion.</span>
 <span class="c"># tout le reste a tourné seul — vérifié et relancé par le workflow.</span></pre></div>
+    <div class="code"><span class="cl">définition du sub-agent · relecteur.md</span><pre><span data-tool="claude">.claude/agents/relecteur.md</span><span data-tool="copilot">.github/agents/relecteur.agent.md</span>
+---
+name: relecteur
+description: Relit une PR de lot contre la definition of done.
+<span data-tool="claude">tools: Read, Grep, Bash(npm test:*)
+model: sonnet</span><span data-tool="copilot">tools: ["read", "grep", "execute"]
+strict-tools-list: true</span>
+---
+Tu es relecteur de lot. Tu ne vois QUE le diff de la PR.
+
+Méthode :
+1. Lis docs/definition-du-fini.md — c'est le contrat.
+2. Item par item : vérifiable par commande ? Lance-la, cite la sortie.
+3. Relis le diff : assertion édulcorée (skip, expect affaibli) = NO-GO.
+4. Une remarque max par point, avec fichier et ligne.
+
+Interdits : modifier un fichier, refactoring non demandé, « ça a l'air bon ».
+Sortie : verdict item par item, puis GO ou NO-GO justifié.</pre></div>
     <div class="code"><span class="cl">journal/run-2026-12-06.md · analyse de run</span><pre><span class="k">Lot 12</span> : 4/4 tests, PR prête. <span class="c">→ fusion directe</span>
 <span class="k">Lot 13</span> : a modifié /migrations sans raison.
         <span class="c">→ règle ajoutée <span data-tool="claude">à CLAUDE.md</span><span data-tool="copilot">aux instructions Copilot</span> :</span>
