@@ -400,7 +400,7 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
  <div class="wk" style="margin-top:18px">
   <div class="wh"><span>Étape</span><span>Pilier de progression</span><span>Livrable</span><span></span></div>
   <details open><summary><span class="n">E01</span><span class="t">Les fondamentaux</span><span class="l">Poste prêt · première session d'agent</span><span class="pm">+</span></summary>
-   <ul class="ls" style="grid-template-rows:repeat(7,auto)"><li><em>01.01</em>Modèle, produit et harnais</li><li><em>01.02</em>Comment un modèle génère du texte</li><li><em>01.03</em>La tokenisation</li><li><em>01.04</em>Tokens, coûts et limites</li><li><em>01.05</em>La fenêtre de contexte</li><li><em>01.06</em>La mémoire du modèle</li><li><em>01.07</em>Le non-déterminisme du modèle</li><li><em>01.08</em>Limites et hallucinations</li><li><em>01.09</em>Comment un modèle utilise des outils</li><li><em>01.10</em>La boucle d'un agent</li><li><em>01.11</em>Les limites d'un agent seul</li><li><em>01.12</em>Vibe coding ou agentic engineering</li><li><em>01.13</em>Le cycle complet de développement</li><li><em>01.14</em>Installer et lancer une première session</li><li><em>01.15</em>Mode plan, permissions et coûts</li><li><em>01.16</em>Les règles du projet</li><li><em>01.17</em>Les skills</li><li><em>01.18</em>Commandes et hooks</li><li><em>01.19</em>Les sub-agents</li><li><em>01.20</em>Outils externes et mémoire</li><li><em>01.21</em>Harnais tout fait ou harnais maison</li></ul></details>
+   <ul class="ls" style="grid-template-rows:repeat(7,auto)"><li><em>01.01</em>Modèle, produit et harnais</li><li><em>01.02</em>Comment un modèle génère du texte</li><li><em>01.03</em>La tokenisation</li><li><em>01.04</em>Tokens, coûts et limites</li><li><em>01.05</em>La fenêtre de contexte</li><li><em>01.06</em>La mémoire du modèle</li><li><em>01.07</em>Le non-déterminisme du modèle</li><li><em>01.08</em>Limites et hallucinations</li><li><em>01.09</em>Comment un modèle utilise des outils</li><li><em>01.10</em>La boucle d'un agent</li><li><em>01.11</em>Les limites d'un agent seul</li><li><em>01.12</em>Vibe coding ou agentic engineering</li><li><em>01.13</em>Le cycle complet de développement</li><li><em>01.14</em>Installer et lancer une première session</li><li><em>01.15</em>Mode plan, permissions et coûts</li><li><em>01.16</em>Les règles du projet</li><li><em>01.17</em>Les skills</li><li><em>01.18</em>Commandes et hooks</li><li><em>01.19</em>Les sub-agents</li><li><em>01.20</em>Outils externes et mémoire</li><li><em>01.21</em>Harnais tout fait ou harnais maison</li><li><em>01.22</em>Appel, assistant, workflow, agent</li></ul></details>
   <details open><summary><span class="n">E02</span><span class="t">Cadrer</span><span class="l">PRD · backlog découpé en lots</span><span class="pm">+</span></summary>
    <ul class="ls" style="grid-template-rows:repeat(3,auto)"><li><em>02.01</em>La méthode Zero to Prod</li><li><em>02.02</em>Écrire le PRD avec l'agent</li><li><em>02.03</em>Décrire un changement</li><li><em>02.04</em>Le chiffrage</li><li><em>02.05</em>Fonctionnalité, lot, tâche</li><li><em>02.06</em>Du PRD aux lots</li><li><em>02.07</em>Où vivent les lots et les tickets</li></ul></details>
   <details open><summary><span class="n">E03</span><span class="t">Fonder</span><span class="l">Fondation validée</span><span class="pm">+</span></summary>
@@ -452,6 +452,7 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
     <p class="def"><b class="g">La boucle d'un agent.</b> Proposer → exécuter → observer → recommencer. Le modèle propose une action, le harnais l'exécute, le résultat repart dans le contexte, et on recommence jusqu'à l'objectif, une permission refusée ou un budget épuisé. C'est cette boucle — pas l'intelligence du modèle — qui définit un agent.</p>
     <p class="def"><b class="g">Agent ou workflow ?</b> Un <b>workflow</b> est une suite d'étapes déterministes, décidées à l'avance ; un <b>agent</b> est une boucle libre qui décide lui-même de la prochaine action. L'agentic engineering combine les deux : des agents créatifs <i>à l'intérieur</i> de workflows fiables. La CI, un hook, une tâche cron, un cycle de lot — autant de workflows qui encadrent des agents.</p>
     <p class="def"><b class="g">Harnais tout fait ou harnais maison.</b> Claude Code et Copilot CLI sont des harnais tout faits : vous les <i>configurez</i> (règles, agents md, hooks), vous ne les écrivez pas. Ils changent de statut quand l'agent n'est plus un collègue développeur mais une <b>fonctionnalité de votre produit</b> — un chatbot ancré dans vos données, un traitement automatique de tickets : là, on construit son propre harnais avec un framework. LangChain et LangGraph (Python/JS), Spring AI ou LangChain4j (Java), Google ADK : mêmes briques — modèle, outils, mémoire, orchestration, garde-fous. Règle de choix : application Spring → Spring AI ; Java pur ou Quarkus → LangChain4j ; orchestration multi-agents en graphes → LangGraph ou ADK. Et dans tous les cas, ce programme reste valable : cadrage, DoD et garde-fous sont indépendants du framework.</p>
+    <p class="def"><b class="g">Appel, assistant, workflow, agent.</b> Quatre réalités que le mot « IA » recouvre, par autonomie croissante. L'<b>appel LLM</b> : une fonction pure, une entrée, une sortie — extraire des données structurées d'un PDF via LiteLLM est un appel, pas un agent : pas de boucle, pas d'outils, pas de décision. L'<b>assistant</b> : conversationnel, mais l'humain pilote chaque tour — c'est lui, la boucle. Le <b>workflow</b> : des étapes déterministes dont l'une appelle le modèle — votre appli est alors un <i>client</i> du modèle, pas son harnais. L'<b>agent</b> : boucle, outils, décision — le modèle choisit la prochaine action jusqu'à l'objectif, et c'est l'appli qui devient son harnais. Le test tient en une question : <b>qui décide de la prochaine action ?</b> Si c'est toujours votre code, c'est un workflow ; si c'est le modèle dans une boucle, c'est un agent. Une mission formulée en langage naturel ne fait pas l'autonomie — c'est la boucle qui la fait.</p>
     <p class="def"><b class="g">Les limites d'un agent seul.</b> Sans outils, il ne peut que discuter. Sans règles, il devine vos conventions. Sans tests, il s'auto-évalue sur ses impressions. Sans contexte géré, il oublie le début de la session. Toute la discipline de ce programme consiste à lever ces quatre limites.</p>
     <p class="def"><b class="g">Vibe coding ou agentic engineering ?</b> Vibe coding : accepter la sortie du modèle sans la vérifier — acceptable pour un prototype jetable. Agentic engineering : cadrer avant, vérifier après, systématiser par des règles et des artefacts. La différence n'est pas l'outil, c'est le contrôle.</p>
     <p class="def"><b class="g">Le cycle complet de développement.</b> Cadrer (PRD, lots) → construire et livrer (fondation, lots, CI, prod) → exploiter (observabilité, maintenance) — et la prod nourrit le cadrage. Les chapitres de ce cours suivent ce cycle ; chaque étape produit un livrable vérifiable.</p>
@@ -557,6 +558,31 @@ gh extension install github/gh-copilot
 <rect class="nd" x="390" y="222" width="46" height="22" rx="11"/><text class="s" x="413" y="237">git</text>
 <rect class="nd" x="446" y="222" width="52" height="22" rx="11"/><text class="s" x="472" y="237">tests</text>
 <rect class="nd" x="508" y="222" width="52" height="22" rx="11"/><text class="s" x="534" y="237">web · MCP</text>
+</svg></div>
+  <div class="gw" style="margin-top:28px"><svg class="gr" viewBox="0 0 660 170" role="img" aria-label="Échelle d'autonomie : appel, assistant, workflow, agent">
+<text class="s" x="16" y="14" style="text-anchor:start">DE L'APPEL À L'AGENT · QUI DÉCIDE DE LA PROCHAINE ACTION ?</text>
+<rect class="nd" x="16" y="30" width="140" height="86" rx="6"/>
+<text x="86" y="62">appel llm</text>
+<text class="s" x="86" y="86">une entrée</text>
+<text class="s" x="86" y="102">une sortie</text>
+<path class="fl" d="M160 73 H186"/><polygon class="sp" points="186,68 198,73 186,78"/>
+<rect class="nd" x="198" y="30" width="140" height="86" rx="6"/>
+<text x="268" y="62">assistant</text>
+<text class="s" x="268" y="86">l'humain pilote</text>
+<text class="s" x="268" y="102">chaque tour</text>
+<path class="fl" d="M342 73 H368"/><polygon class="sp" points="368,68 380,73 368,78"/>
+<rect class="nd" x="380" y="30" width="140" height="86" rx="6"/>
+<text x="450" y="62">workflow</text>
+<text class="s" x="450" y="86">étapes fixes</text>
+<text class="s" x="450" y="102">+ étape llm</text>
+<path class="fl" d="M524 73 H550"/><polygon class="sp" points="550,68 562,73 550,78"/>
+<rect class="go" x="562" y="30" width="82" height="86" rx="6"/>
+<text x="603" y="62">agent</text>
+<text class="s" x="603" y="86">boucle</text>
+<text class="s" x="603" y="102">décision</text>
+<path class="fl" d="M16 148 H640"/><polygon class="sp" points="640,143 652,148 640,153"/>
+<text class="s" x="16" y="164" style="text-anchor:start">AUTONOMIE CROISSANTE</text>
+<text class="s" x="644" y="164" style="text-anchor:end">l'appli : client → harnais</text>
 </svg></div>
  </div>
 
