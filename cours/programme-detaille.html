@@ -371,7 +371,7 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
 
 <body data-tool="claude">
 <nav><div class="wrap"><a class="logo" href="#top">Agentic engineering</a>
-<ul><li><a href="#fondations">01 Fondations</a></li><li><a href="#construire">02 Construire</a></li><li><a href="#prod">03 Livrer en prod</a></li><li><a href="#exploiter">04 Exploiter</a></li></ul><div class="tsw" role="group" aria-label="Outil utilisé dans les exemples"><button data-t="claude" class="on" aria-pressed="true">Claude Code</button><button data-t="copilot" aria-pressed="false">Copilot CLI</button></div>
+<ul><li><a href="#fondations">01 Fondations</a></li><li><a href="#construire">02 Construire</a></li><li><a href="#prod">03 Livrer en prod</a></li><li><a href="#exploiter">04 Exploiter</a></li><li><a href="#autonomie">05 Autonomie</a></li></ul><div class="tsw" role="group" aria-label="Outil utilisé dans les exemples"><button data-t="claude" class="on" aria-pressed="true">Claude Code</button><button data-t="copilot" aria-pressed="false">Copilot CLI</button></div>
 </div></nav>
 
 <div class="bc" id="bc" role="navigation" aria-label="Progression du cours">
@@ -382,6 +382,7 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
    <a href="#construire" data-l="Construire" aria-label="Construire"></a>
    <a href="#prod" data-l="Livrer en prod" aria-label="Livrer en prod"></a>
    <a href="#exploiter" data-l="Exploiter et maintenir" aria-label="Exploiter et maintenir"></a>
+   <a href="#autonomie" data-l="Autonomie" aria-label="Autonomie"></a>
   </span>
  </div>
  <span class="bd sd bsub" id="bsd"></span>
@@ -395,7 +396,7 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
   <h1>Le programme, <span class="g">notion par notion.</span></h1>
   <p class="lead">Chaque étape du parcours est décomposée : les notions expliquées, un exemple technique à manipuler, et des ressources officielles pour aller plus loin. Lisez dans l'ordre : chaque étape s'appuie sur la précédente. Fil conducteur : chaque étape construit un <i>workflow agentic</i> — l'humain cadre, l'agent exécute, le workflow vérifie et relance.</p><p class="m">Les exemples techniques existent en deux versions — basculez avec le sélecteur en haut de page.</p></div>
 
- <span class="m g">Vue d'ensemble · 10 étapes, 10 livrables</span>
+ <span class="m g">Vue d'ensemble · 13 étapes, 13 livrables</span>
  <div class="wk" style="margin-top:18px">
   <div class="wh"><span>Étape</span><span>Pilier de progression</span><span>Livrable</span><span></span></div>
   <details open><summary><span class="n">E01</span><span class="t">Les fondamentaux</span><span class="l">Poste prêt · première session d'agent</span><span class="pm">+</span></summary>
@@ -418,6 +419,12 @@ body[data-tool="copilot"] [data-tool="claude"]{display:none!important}
    <ul class="ls" style="grid-template-rows:repeat(3,auto)"><li><em>07.01</em>Observer la prod</li><li><em>07.02</em>Lire les logs</li><li><em>07.03</em>Suivre les erreurs</li><li><em>07.04</em>Les alertes</li><li><em>07.06</em>Surveiller les coûts</li><li><em>07.08</em>Les agents de maintenance</li><li><em>07.09</em>Les tâches planifiées</li></ul></details>
   <details open><summary><span class="n">E10</span><span class="t">Maintenir</span><span class="l">Incidents · hotfix</span><span class="pm">+</span></summary>
    <ul class="ls" style="grid-template-rows:repeat(1,auto)"><li><em>07.05</em>Le hotfix</li><li><em>07.07</em>De la prod au backlog</li></ul></details>
+  <details open><summary><span class="n">E11</span><span class="t">Trouver un toit</span><span class="l">Un serveur qui fait tourner les agents</span><span class="pm">+</span></summary>
+   <ul class="ls" style="grid-template-rows:repeat(5,auto)"><li><em>08.01</em>Du poste au serveur</li><li><em>08.02</em>Le conteneur jetable</li><li><em>08.03</em>Le timer plutôt que l'humain</li><li><em>08.04</em>L'identité de l'agent</li><li><em>08.05</em>Les machines possibles</li></ul></details>
+  <details open><summary><span class="n">E12</span><span class="t">Orchestrer sans la forge</span><span class="l">Une boucle de tâches hors GitHub/GitLab</span><span class="pm">+</span></summary>
+   <ul class="ls" style="grid-template-rows:repeat(6,auto)"><li><em>08.06</em>La file de tâches</li><li><em>08.07</em>Le superviseur</li><li><em>08.08</em>Les déclencheurs</li><li><em>08.09</em>Agents qui surveillent des agents</li><li><em>08.10</em>Boucler sans forge</li><li><em>08.11</em>La sortie reste une proposition</li></ul></details>
+  <details open><summary><span class="n">E13</span><span class="t">Tenir en autonomie</span><span class="l">Garde-fous · budget · extincteur</span><span class="pm">+</span></summary>
+   <ul class="ls" style="grid-template-rows:repeat(6,auto)"><li><em>08.12</em>Le budget d'abord</li><li><em>08.13</em>Les permissions réduites</li><li><em>08.14</em>Observer la flotte</li><li><em>08.15</em>Les échecs répétés</li><li><em>08.16</em>L'extincteur</li><li><em>08.17</em>Commencer petit</li></ul></details>
  </div>
 </div></section>
 
@@ -1120,6 +1127,133 @@ git switch main &amp;&amp; git merge --no-ff hotfix/timeout-paiement</pre></div>
  </div>
 </div></section>
 
+<!-- ============ CHAPITRE 05 : AUTONOMIE ============ -->
+<section class="s" id="autonomie"><div class="wrap">
+ <div class="head"><span class="m g">Chapitre 05 — Autonomie · E11–E13</span>
+  <h2>Prendre vie. <span class="g">Au-delà du poste.</span></h2>
+  <p class="lead">Un agent n'a pas besoin de votre IDE, ni de votre écran, ni de GitHub.com ou GitLab.com pour travailler : un serveur, un conteneur et un timer suffisent. Ce chapitre rassemble les pistes pour faire tourner vos agents en autonomie sur votre propre infrastructure.</p><p class="m">Dans ce chapitre : E11 trouve un toit à vos agents (serveur, conteneur, timer), E12 remplace la forge par une file de tâches et un superviseur, E13 pose les garde-fous qui rendent l'autonomie tenable.</p></div>
+
+ <div class="et" id="e11">
+  <div class="dh"><span class="m g">Étape 11 · Le socle d'exécution — livrable : un serveur qui fait tourner vos agents</span>
+   <h3>Trouver un toit<b>.</b></h3></div>
+  <div class="duo">
+   <div>
+    <p class="def"><b class="g">Du poste au serveur.</b> La même boucle qu'au poste (E01) tourne sans écran : le harnais en mode non interactif (<span data-tool="claude"><b>claude -p</b></span><span data-tool="copilot"><b>copilot -p</b></span>) s'exécute sur un serveur de quelques euros. Ce qui change : plus personne pour confirmer une permission — le périmètre (outils, dossiers, réseau) doit être écrit <i>d'avance</i>, dans le fichier d'agent (E05) et la configuration du service.</p>
+    <p class="def"><b class="g">Le conteneur jetable.</b> Un run = un conteneur : utilisateur non root, réseau filtré (seule l'API du modèle sort), volume limité au dépôt, secrets injectés au lancement et jamais écrits. Le conteneur est la version matérielle de la sandbox (E05) : s'il dérive, <i>--rm</i> l'efface avec lui.</p>
+    <p class="def"><b class="g">Le timer plutôt que l'humain.</b> cron ou un timer systemd déclenche les runs. Deux règles : le prompt vit dans un fichier <i>versionné du dépôt</i>, jamais dans la crontab ; la sortie part dans le dépôt (rapport, branche, ticket) et dans le journal. Un timer, c'est le workflow minimal d'E09 rendu permanent : déclencheur, exécution encadrée, sortie relue.</p>
+    <p class="def"><b class="g">L'identité de l'agent.</b> Un utilisateur système par agent : home propre, clé API dédiée avec plafond de dépense, worktrees à lui. Objectif : dans <b>git log</b>, on doit toujours pouvoir dire quel agent a écrit quoi — la traçabilité commence au compte Unix.</p>
+    <p class="def"><b class="g">Les machines possibles.</b> Un VPS à quelques euros pour commencer ; le NAS d'équipe pour partager ; un Raspberry Pi pour les tâches légères (veille, rapports, tri) ; un runner auto-hébergé derrière une forge maison (Gitea, Forgejo) si vous gardez l'ergonomie des pipelines. La forge ne définit pas l'autonomie : l'infrastructure, si.</p>
+    <p class="def"><b class="g">Ce qu'un serveur ne remplace pas.</b> La méthode. Sans fondation (E03), sans DoD (E04), sans journal (E08), un agent en autonomie produit du bruit — plus vite. On ne déplace au serveur que ce qui tourne déjà bien au poste : c'est le palier « autonomie en boucle » de E05, pas un raccourci.</p>
+    <div class="lnk">
+     <a href="https://docs.anthropic.com/en/docs/claude-code/cli-reference" target="_blank" rel="noopener" data-tool="claude">Claude Code en ligne de commande — le mode non interactif <span>docs.anthropic.com</span></a>
+     <a href="https://docs.github.com/copilot" target="_blank" rel="noopener" data-tool="copilot">Copilot CLI — référence en ligne de commande <span>docs.github.com</span></a>
+     <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html" target="_blank" rel="noopener">systemd.timer — planifier des services <span>freedesktop.org</span></a>
+    </div>
+   </div>
+   <div>
+    <div class="code"><span class="cl">le dépôt du serveur · un toit minimal</span><pre>/srv/agents/panier/          <span class="c"># un dépôt git, lisible par l'agent</span>
+  prompt-lot.txt             <span class="c"># le prompt versionné, relu en PR</span>
+  definition-du-fini.md      <span class="c"># le contrat (E04)</span>
+  journal/2026-12-07.md      <span class="c"># chaque run écrit ici</span></pre></div>
+    <div class="code"><span class="cl">systemd · le timer qui remplace le réflexe clavier</span><pre><span class="c"># /etc/systemd/system/agent-lot.service</span>
+[<span class="k">Service</span>]
+User=agent-panier
+WorkingDirectory=/srv/agents/panier
+Environment=MAX_TURNS=30 MAX_TOKENS=200000
+ExecStart=/usr/local/bin/run-lot.sh
+
+<span class="c"># /etc/systemd/system/agent-lot.timer</span>
+[<span class="k">Timer</span>]
+OnCalendar=*-*-* 07:15
+Persistent=true
+
+<span class="c"># systemctl enable --now agent-lot.timer</span></pre></div>
+    <div class="code"><span class="cl">terminal · un run, un conteneur jetable</span><pre>docker run --rm --name run-lot-14 \
+  --user 1000:1000 --network agent-net \
+  -v /srv/agents/panier:/work -w /work \
+  agent-box <span data-tool="claude">claude -p "$(cat prompt-lot.txt)"</span><span data-tool="copilot">copilot -p "$(cat prompt-lot.txt)"</span>
+<span class="c"># l'agent ne connaît que /work ; s'il dérive, --rm l'efface</span></pre></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="et" id="e12">
+  <div class="dh"><span class="m g">Étape 12 · La boucle sans forge — livrable : une file de tâches orchestrée hors GitHub/GitLab</span>
+   <h3>Orchestrer sans la forge<b>.</b></h3></div>
+  <div class="duo">
+   <div>
+    <p class="def"><b class="g">La file de tâches.</b> Là où GitHub Issues tenait le backlog (E02), une file suffit : une table SQLite, un fichier JSON de lots, Redis ou NATS si vous voulez du distribué. Chaque entrée porte le lot, sa priorité et son statut (prêt, en cours, à relire, escaladé) — et le statut est la mémoire du workflow.</p>
+    <p class="def"><b class="g">Le superviseur.</b> C'est l'orchestrateur de E05 déplacé sur le serveur — et c'est un <b>script, pas un agent</b> : prendre la prochaine tâche, préparer le worktree, lancer l'agent en mode non interactif, vérifier la DoD, relancer (3 itérations max), escalader. La partie déterministe du workflow reste déterministe : c'est elle qui rend le reste fiable.</p>
+    <p class="def"><b class="g">Les déclencheurs.</b> Timer (chaque nuit), webhook (un formulaire, un email entrant, un capteur), hook git de votre forge maison, seuil d'alerte (la prod appelle l'agent — E10). Chaque déclencheur est une entrée de workflow, avec le même contrat : entrées écrites, exécution encadrée, sortie relue.</p>
+    <p class="def"><b class="g">Agents qui surveillent des agents.</b> Un relecteur nocturne relit les runs du jour et propose des règles (E08) ; un agent de garde détecte les échecs répétés et ouvre un ticket local. Ce qu'aucun agent ne fait : fusionner, déployer, supprimer — ces portes restent humaines.</p>
+    <p class="def"><b class="g">Boucler sans forge.</b> Un dépôt git nu sur le serveur suffit ; Gitea ou Forgejo si vous voulez l'ergonomie des PR auto-hébergées ; la « CI » peut être un simple script de vérification lancé par le superviseur. La forge apporte du confort, pas de la capacité : la boucle workflow vit dans vos scripts.</p>
+    <p class="def"><b class="g">La sortie reste une proposition.</b> La règle d'or ne change pas avec l'infrastructure : l'agent autonome écrit des branches, des rapports, des tickets — la fusion et le déploiement restent des portes explicites. L'autonomie en boucle (E05) signifie « personne devant l'écran », pas « personne au contrôle ».</p>
+   </div>
+   <div>
+    <div class="code"><span class="cl">superviseur · la boucle sans forge</span><pre><span class="c"># /usr/local/bin/superviseur.sh — un script, pas un agent</span>
+while true; do
+  lot=$(sqlite3 lots.db "select id from lots
+         where statut='pret' order by prio limit 1")
+  [ -z "$lot" ] &amp;&amp; { sleep 300; continue; }
+  git worktree add wt-$lot -b lot/$lot
+  <span data-tool="claude">claude -p "Implémente le lot $lot. DoD : ./check.sh"</span><span data-tool="copilot">copilot -p "Implémente le lot $lot. DoD : ./check.sh"</span>
+  if ./check.sh; then
+    sqlite3 lots.db "update lots
+      set statut='a_relire' where id=$lot"
+  else
+    sqlite3 lots.db "update lots
+      set statut='escalade' where id=$lot"
+  fi
+done</pre></div>
+    <div class="code"><span class="cl">déclencheurs · quatre portes d'entrée</span><pre>timer      : systemd timer, chaque nuit à 07:15
+webhook    : curl -d @lot.json http://localhost:8080/lots
+git        : hook post-receive de votre forge maison
+prod       : seuil d'alerte franchi → un lot entre en file</pre></div>
+    <div class="code"><span class="cl">agent de garde · les agents surveillent les agents</span><pre>45 8 * * * /usr/local/bin/agent garde \
+  "Relis journal/*.md d'hier. Trois échecs du même lot ?
+   Retire-le de la file et ouvre ticket-du-jour.md.
+   Un échec devenu règle ? Propose-la. Ne modifie rien."</pre></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="et" id="e13">
+  <div class="dh"><span class="m g">Étape 13 · Les garde-fous — livrable : une autonomie observée, budgetée, réversible</span>
+   <h3>Tenir en autonomie<b>.</b></h3></div>
+  <div class="duo">
+   <div>
+    <p class="def"><b class="g">Le budget d'abord.</b> Plafond de tours et de tokens par run (variables du service), plafond quotidien par agent, alerte avant dépassement. Un agent headless sans budget boucle sans fin — et paie à la sortie. Le budget est la première permission.</p>
+    <p class="def"><b class="g">Les permissions réduites.</b> En mode non interactif, impossible de confirmer : la liste d'outils du fichier d'agent (E05) devient la seule barrière. Lecture large du dépôt, écriture limitée à sa branche et au journal, réseau limité à l'API du modèle, secrets de prod jamais dans le contexte (E06).</p>
+    <p class="def"><b class="g">Observer la flotte.</b> Un journal central des runs — début, fin, statut, tokens, reprises — tenu par le superviseur lui-même, sur le modèle du journal de run (E05) et du dashboard (E09). Ce qui n'est pas observé n'est pas exploité : une flotte d'agents ne fait pas exception.</p>
+    <p class="def"><b class="g">Les échecs répétés.</b> Après N échecs du même lot, le superviseur le retire de la file et ouvre un ticket avec le diagnostic complet. C'est la boucle de correction ≤ 3 (E04) remontée au niveau de la flotte — un agent qui tourne en rond brûle du budget, pas seulement du contexte.</p>
+    <p class="def"><b class="g">L'extincteur.</b> Une commande unique qui arrête timers, services et conteneurs, et une liste tenue à jour des agents actifs. Toute autonomie doit être réversible en une action : c'est précisément ce qui vous autorise à en donner.</p>
+    <p class="def"><b class="g">Commencer petit.</b> Une tâche planifiée, un seul lot, une semaine. Si le journal reste lisible et les escalades rares, ajoutez un lot. Les paliers d'autonomie (E05) s'appliquent au serveur comme au poste : on saute des étapes sous la pression des résultats, on le paie en incidents.</p>
+   </div>
+   <div>
+    <div class="code"><span class="cl">budget · les plafonds explicites</span><pre><span class="c"># variables du service (voir l'unit systemd de E11)</span>
+Environment=MAX_TURNS=30
+Environment=MAX_TOKENS=200000
+<span class="c"># l'agent s'arrête à la limite ; le superviseur note ESCALADE</span>
+<span class="c"># plafond quotidien : la clé API de l'agent a sa propre limite</span></pre></div>
+    <div class="code"><span class="cl">permissions · ce que l'agent nocturne peut faire</span><pre><span class="k">peut :</span>                        <span class="k">ne peut pas :</span>
+  lire le dépôt                pousser sur main
+  écrire sa branche            toucher à la prod
+  lancer tests et lint         installer des paquets
+  écrire journal/*.md          lire les secrets de prod</pre></div>
+    <div class="code"><span class="cl">journal central · le superviseur tient la comptabilité</span><pre>journal/2026-12-07.md
+  07:15  lot 14  OK        4/4 tests   31 000 tok   12 min
+  07:41  lot 15  RETRY 1/3 (test rouge)  18 000 tok
+  08:02  lot 15  OK        5/5 tests   44 000 tok   47 min
+  08:10  lot 16  ESCALADE  critère ambigu → ticket-du-jour.md</pre></div>
+    <div class="code"><span class="cl">extincteur · une commande, tout s'arrête</span><pre>systemctl stop 'agent-lot.timer' 'agent-garde.timer'
+systemctl stop 'agent-lot.service' 'agent-garde.service'
+docker ps -q --filter name=run-lot | xargs -r docker stop
+<span class="c"># les worktrees restent : le travail en cours est conservé</span></pre></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
 </main>
 <footer><div class="wrap"><span>Agentic engineering</span><span>Support de cours · le programme en détail</span></div></footer>
 
@@ -1136,10 +1270,10 @@ set(saved==='copilot'?'copilot':'claude');
 })();
 </script>
 <script>
-/* FIL D'ARIANE : 4 chapitres, sous-points = les 10 étapes */
-(function(){var ids=['fondations','construire','prod','exploiter'];
-var lbl=['Fondations et cadrage','Construire','Livrer en prod','Exploiter et maintenir'];
-var SUBS={fondations:[['e01','E01 · Les fondamentaux'],['e02','E02 · Cadrer']],construire:[['e03','E03 · Fonder'],['e04','E04 · Livrer lot par lot'],['e05','E05 · Agents en parallèle']],prod:[['e06','E06 · Mettre en prod'],['e07','E07 · Legacy'],['e08','E08 · Sa propre méthode']],exploiter:[['e09','E09 · Exploiter'],['e10','E10 · Maintenir']]};
+/* FIL D'ARIANE : 5 chapitres, sous-points = les 13 étapes */
+(function(){var ids=['fondations','construire','prod','exploiter','autonomie'];
+var lbl=['Fondations et cadrage','Construire','Livrer en prod','Exploiter et maintenir','Autonomie'];
+var SUBS={fondations:[['e01','E01 · Les fondamentaux'],['e02','E02 · Cadrer']],construire:[['e03','E03 · Fonder'],['e04','E04 · Livrer lot par lot'],['e05','E05 · Agents en parallèle']],prod:[['e06','E06 · Mettre en prod'],['e07','E07 · Legacy'],['e08','E08 · Sa propre méthode']],exploiter:[['e09','E09 · Exploiter'],['e10','E10 · Maintenir']],autonomie:[['e11','E11 · Trouver un toit'],['e12','E12 · Orchestrer sans la forge'],['e13','E13 · Tenir en autonomie']]};
 var out=document.getElementById('bcl'),dots=document.querySelectorAll('#bc .bd a'),sd=document.getElementById('bsd');
 var stops=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
 var cur=-1,subEls=[];
