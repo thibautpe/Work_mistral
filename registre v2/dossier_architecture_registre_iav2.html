@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier d'Architecture — Registre IA (Hypothèse Microsoft 365)</title>
+<script>
+try {
+  var _t = localStorage.getItem("registre-ia-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = _t;
+} catch (e) {}
+</script>
+<style>:root{color-scheme:light;--bg:#f5f6f9;--sf:#fff;--sf2:#eceff6;--ink:#10182b;--mut:#5a6479;--line:#dfe3ec;--acc:#3347e6;--acc-d:#2336c4;--soft:#e8ebfd;--ok:#17744a;--ok-bg:#e4f4ec;--warn:#9a5b00;--warn-bg:#fdf1dc;--purple:#6a3fc0;--purple-bg:#efe8fb}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1322;--sf:#151c30;--sf2:#1c2540;--ink:#e9edf8;--mut:#98a2bb;--line:#26304d;--acc:#7b8cff;--acc-d:#a0acff;--soft:#1d2652;--ok:#4cc38a;--ok-bg:#12291f;--warn:#e8a74a;--warn-bg:#2e2412;--purple:#b99cf0;--purple-bg:#241c3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit}code{font:12.5px ui-monospace,Consolas,monospace;background:var(--sf2);padding:1px 6px;border-radius:5px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.band{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1080px;margin:auto;padding:10px 28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.01em}.logo i{color:var(--acc);font-style:normal}
+.logo .portal{margin-left:10px;font-size:12px;font-weight:500;color:var(--mut)}
+.toc{display:flex;flex-wrap:wrap;gap:2px}.toc a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 11px;border-radius:8px}.toc a:hover{background:var(--sf2);color:var(--ink)}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--sf);border-radius:9px;padding:6px 13px;font-size:13px;cursor:pointer}.btn:hover{border-color:var(--acc);color:var(--acc)}
+.hero{max-width:1080px;margin:auto;padding:72px 28px 40px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);margin-bottom:18px}
+.hero .eyebrow:before{content:"";width:22px;height:2px;background:var(--acc)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--mut)}
+.hero p{max-width:62ch;color:var(--mut);font-size:17px;margin:20px 0 0}
+.env-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);background:var(--sf);border-radius:10px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:3px}.dot.dev{background:var(--purple)}.dot.rec{background:var(--warn)}.dot.prod{background:var(--ok)}
+main{max-width:1080px;margin:auto;padding:0 28px 40px}
+.sec{margin-top:76px}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 40px;align-items:end;padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.sec-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.02em}.sec-head h2 em{font-style:normal;color:var(--mut)}.sec-head p{margin:0;color:var(--mut)}
+.sec-sub{margin:44px 0 18px}.sec-sub h3{margin:0 0 6px;font-size:21px;letter-spacing:-.015em}.sec-sub p{margin:0;color:var(--mut);max-width:70ch}
+.arch-board{display:grid;gap:0}
+.arch-layer{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:20px}
+.layer-title{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:14px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.b-acc{background:var(--soft);color:var(--acc-d)}.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-purple{background:var(--purple-bg);color:var(--purple)}
+.nodes-3,.nodes-2,.grid-2,.grid-3{display:grid;gap:14px}.nodes-3,.grid-3{grid-template-columns:repeat(3,1fr)}.nodes-2,.grid-2{grid-template-columns:repeat(2,1fr)}
+.node{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.node h4{margin:0 0 6px;font-size:14.5px}.node p{margin:0;color:var(--mut);font-size:14px}
+.node.accent{border-color:var(--acc);background:var(--soft)}.dev-box{border-left:3px solid var(--purple)}.m365-box{border-left:3px solid var(--ok)}
+.flow-arrow{text-align:center;font-size:12.5px;color:var(--mut);padding:10px 0;position:relative}.flow-arrow:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--line);z-index:0}.flow-arrow span{position:relative;z-index:1;background:var(--bg);padding:2px 12px}
+.tbl-wrap{overflow-x:auto;background:var(--sf);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mut);background:var(--sf2);padding:11px 16px}td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h3{margin:0 0 10px;font-size:16.5px;letter-spacing:-.01em}.card ul,.card ol{margin:0;padding-left:18px}.card li{margin:7px 0}.card li::marker{color:var(--acc)}
+.scope-in{border-top:3px solid var(--ok)}.scope-out{border-top:3px solid var(--warn)}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step-card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:18px}.step-card h3{margin:8px 0 6px;font-size:16px}.step-card p{margin:0;color:var(--mut);font-size:14px}
+.step-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px}
+.env-tag{display:block;margin-top:10px;font-size:12.5px;color:var(--mut)}
+footer{max-width:1080px;margin:40px auto 0;padding:26px 28px 48px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+@media(max-width:860px){.sec-head,.nodes-3,.nodes-2,.grid-2,.grid-3,.roadmap{grid-template-columns:1fr}.hero{padding-top:44px}}
+@media print{.band{display:none}.card,.step-card,.node,.arch-layer{break-inside:avoid}body{background:#fff}}
+.fig{margin:0 0 22px;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto}.fig svg{display:block;min-width:980px;width:100%;height:auto}.fig figcaption{font-size:13px;color:var(--mut);padding:8px 6px 0}
+.fig text{fill:var(--ink);font:13px "Segoe UI",system-ui,sans-serif}.fig .m{fill:var(--mut);font-size:11.5px}.fig .b{font-weight:600;font-size:14px}.fig .lb{font-size:11.5px;font-weight:600;fill:var(--acc-d);paint-order:stroke;stroke:var(--sf);stroke-width:4px}
+.fig .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}.fig .wa{stroke:var(--warn);stroke-width:2}.fig .ok{stroke:var(--ok);stroke-width:2}.fig .pu{stroke:var(--purple);stroke-width:2}.fig .ad{fill:var(--soft);stroke:var(--acc);stroke-width:1.2}.fig .env{fill:none;stroke:var(--line);stroke-dasharray:5 4}
+.fig .ln{fill:none;stroke:var(--mut);stroke-width:1.5;marker-end:url(#ar)}.fig .dsh{stroke-dasharray:5 4;stroke:var(--warn)}.fig .mk{fill:var(--mut)}
+.fig .cn{font:11.5px ui-monospace,Consolas,monospace;fill:var(--ink)}.fig .sm{font-size:11px;fill:var(--mut)}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="top">
+    <div class="logo">REGISTRE<i>.</i>IA <span class="portal">Dossier d'Architecture</span></div>
+    <nav class="toc" aria-label="Navigation du document">
+      <a href="#archi">Architecture & Flux</a>
+      <a href="#envts">Environnements</a>
+      <a href="#prerequis">Prérequis</a>
+      <a href="#solution">Solution détaillée</a>
+      <a href="#perimetre">Périmètre</a>
+      <a href="#demarche">Démarche</a>
+    </nav>
+    <div class="actions">
+      <button class="btn" id="bTheme" type="button" title="Basculer le thème">☾</button>
+      <button class="btn" onclick="window.print()" type="button">Imprimer / PDF</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <span class="eyebrow">Hypothèse Cible Microsoft 365 / SharePoint Online</span>
+  <h1>Architecture du <em>Registre des Systèmes d'IA</em></h1>
+  <p>Spécification de l'architecture logique, des flux de données, de la gestion des habilitations et du déploiement progressif sur trois environnements : VM DEV (JSON), Recette M365 et Production M365.</p>
+  <div class="env-pills">
+    <span class="pill"><i class="dot dev"></i>DEV : VM Locale (POC JSON)</span>
+    <span class="pill"><i class="dot rec"></i>REC : Site SharePoint M365 dédié</span>
+    <span class="pill"><i class="dot prod"></i>PROD : Site SharePoint M365 dédié</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. ARCHITECTURE & FLUX -->
+  <section id="archi" class="sec">
+    <div class="sec-head">
+      <h2>1. Architecture logique, <em>briques & flux</em></h2>
+      <p>Une interface web légère (HTML/CSS/JS) découplée du stockage grâce à un adaptateur capable de basculer entre le fichier JSON local (DEV) et l'API REST SharePoint (REC/PROD).</p>
+    </div>
+
+    
+    <figure class="fig"><svg viewBox="0 0 1100 640" role="img" aria-label="Schéma : utilisateurs, portails, adaptateur et API REST, listes SharePoint avec leurs colonnes et droits CRUD"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="mk" d="M0 0L8 4L0 8z"/></marker></defs><path class="ln " d="M170 98L220 125"/><path class="ln " d="M170 198L220 195"/><path class="ln " d="M170 445H220"/><path class="ln " d="M400 160H440"/><path class="ln " d="M400 445H440"/><path class="ln " d="M660 106H770"/><path class="ln " d="M660 306H770"/><path class="ln " d="M660 490H770"/><path class="ln dsh" d="M925 192V212"/><rect class="bx " x="20" y="70" width="150" height="56" rx="12"/><text class="b" x="36" y="94">Collaborateurs</text><text class="m" x="36" y="114">Lecteurs</text><rect class="bx " x="20" y="170" width="150" height="56" rx="12"/><text class="b" x="36" y="194">Porteurs</text><text class="m" x="36" y="214">Demandeurs</text><rect class="bx pu" x="20" y="417" width="150" height="56" rx="12"/><text class="b" x="36" y="441">Admins IA</text><text class="m" x="36" y="461">Gouvernance</text><rect class="bx " x="220" y="70" width="180" height="180" rx="12"/><text class="b" x="236" y="94">Portail consultation</text><text class="m" x="236" y="114">Catalogue, recherche, KPI</text><text class="m" x="236" y="132">Fiche détaillée</text><text class="m" x="236" y="150">Formulaire de demande</text><text class="m" x="236" y="168">Édition de ses demandes</text><rect class="bx pu" x="220" y="380" width="180" height="130" rx="12"/><text class="b" x="236" y="404">Portail administration</text><text class="m" x="236" y="424">Accès restreint (403)</text><text class="m" x="236" y="442">Qualification, statuts</text><text class="m" x="236" y="460">Promotion des demandes</text><text class="m" x="236" y="478">Contrôle de conflit</text><rect class="bx ad" x="440" y="20" width="220" height="540" rx="12"/><text class="b" x="456" y="44">data-adapter.js</text><text class="sm" x="456" y="62">Méthode · CRUD · verbe REST</text><text class="cn" x="456" y="92">getContext()</text><text class="sm" x="456" y="105">R · GET</text><text class="cn" x="456" y="122">canEdit()</text><text class="sm" x="456" y="135">R · GET</text><text class="cn" x="456" y="152">getAll() · getById()</text><text class="sm" x="456" y="165">R · GET</text><text class="cn" x="456" y="182">create()</text><text class="sm" x="456" y="195">C · POST</text><text class="cn" x="456" y="212">update()</text><text class="sm" x="456" y="225">U · MERGE</text><text class="cn" x="456" y="242">remove()</text><text class="sm" x="456" y="255">D · recycle()</text><text class="cn" x="456" y="272">promote()</text><text class="sm" x="456" y="285">C·U · séquence</text><text class="cn" x="456" y="302">lockRequest()</text><text class="sm" x="456" y="315">U · breakrole</text><text class="b" x="456" y="356">En-têtes REST</text><text class="sm" x="456" y="380">Accept: odata=verbose</text><text class="sm" x="456" y="398">X-RequestDigest (écritures)</text><text class="sm" x="456" y="416">If-Match: ETag (MERGE, suppression)</text><text class="sm" x="456" y="434">Authentification de session M365</text><rect class="bx wa" x="770" y="20" width="310" height="172" rx="12"/><text class="b" x="786" y="44">Liste Demandes</text><text class="sm" x="786" y="62">Porteurs C·R·U (siennes) · Admins CRUD</text><text class="cn" x="786" y="86">Title</text><text class="m" x="960" y="86">Texte</text><text class="cn" x="786" y="102">Description</text><text class="m" x="960" y="102">Texte long</text><text class="cn" x="786" y="118">Service</text><text class="m" x="960" y="118">Choix</text><text class="cn" x="786" y="134">Type</text><text class="m" x="960" y="134">Choix</text><text class="cn" x="786" y="150">Statut</text><text class="m" x="960" y="150">Choix</text><text class="cn" x="786" y="166">DemandeRef, SysId</text><text class="m" x="960" y="166">Texte (unique)</text><text class="cn" x="786" y="182">Created By</text><text class="m" x="960" y="182">Utilisateur</text><rect class="bx ok" x="770" y="212" width="310" height="198" rx="12"/><text class="b" x="786" y="236">Liste Registre</text><text class="sm" x="786" y="254">Lecteurs R · Admins CRUD</text><text class="cn" x="786" y="278">Title</text><text class="m" x="960" y="278">Texte</text><text class="cn" x="786" y="294">Statut</text><text class="m" x="960" y="294">Choix</text><text class="cn" x="786" y="310">Risque</text><text class="m" x="960" y="310">Choix</text><text class="cn" x="786" y="326">Type</text><text class="m" x="960" y="326">Choix</text><text class="cn" x="786" y="342">Service</text><text class="m" x="960" y="342">Choix</text><text class="cn" x="786" y="358">Revue</text><text class="m" x="960" y="358">Date</text><text class="cn" x="786" y="374">SysId, DemandeRef</text><text class="m" x="960" y="374">Texte (unique)</text><text class="cn" x="786" y="390">tags, stack, historique</text><text class="m" x="960" y="390">JSON (texte)</text><rect class="bx pu" x="770" y="420" width="310" height="150" rx="12"/><text class="b" x="786" y="444">Liste Gouvernance</text><text class="sm" x="786" y="462">Admins CRUD uniquement</text><text class="cn" x="786" y="486">Title</text><text class="m" x="960" y="486">Texte</text><text class="cn" x="786" y="502">SysId</text><text class="m" x="960" y="502">Texte (unique)</text><text class="cn" x="786" y="518">QualifAIAct</text><text class="m" x="960" y="518">Choix</text><text class="cn" x="786" y="534">journal</text><text class="m" x="960" y="534">JSON (texte)</text><text class="cn" x="786" y="550">Notes</text><text class="m" x="960" y="550">Texte long</text><text class="lb" x="420" y="150" text-anchor="middle">1 · 2</text><text class="lb" x="420" y="435" text-anchor="middle">3 · 3b</text><text class="lb" x="715" y="86" text-anchor="middle">GET · POST · MERGE</text><text class="lb" x="715" y="120" text-anchor="middle">flux 2 · 3b</text><text class="lb" x="715" y="286" text-anchor="middle">GET · POST · MERGE</text><text class="lb" x="715" y="322" text-anchor="middle">flux 1 · 3</text><text class="lb" x="715" y="470" text-anchor="middle">GET · POST · MERGE</text><text class="lb" x="715" y="506" text-anchor="middle">flux 3</text><text class="lb" x="935" y="206">3b promotion</text><rect class="env" x="20" y="584" width="1060" height="40" rx="10"/><text class="m" x="550" y="609" text-anchor="middle">DEV : l’adaptateur lit et écrit registre-ia.json (localStorage)   ·   REC / PROD : il appelle l’API REST SharePoint ci-dessus</text></svg><figcaption>Flux 1 à 3b : voir le tableau des flux. Colonnes par liste, droits CRUD par rôle, méthodes de l’adaptateur et verbes REST correspondants ; la sécurité repose sur les droits de chaque liste.</figcaption></figure>
+    <div class="arch-board">
+      <!-- Couche 1 : Utilisateurs -->
+      <div class="arch-layer">
+        <div class="layer-title">
+          <span>Couche 1 — Utilisateurs & Habilitations (Entra ID / Groupes SharePoint)</span>
+          <span class="badge b-acc">SSO Microsoft 365</span>
+        </div>
+        <div class="nodes-3">
+          <div class="node">
+            <h4>Collaborateurs / Lecteurs <span class="badge b-ok">Lecture</span></h4>
+            <p>Consultation du catalogue, tableaux de bord, points d'attention et doctrine IA.</p>
+          </div>
+          <div class="node">
+            <h4>Demandeurs / Porteurs <span class="badge b-warn">Création + Édition limitée</span></h4>
+            <p>Dépôt d'une demande dans la liste <code>Demandes</code> et modification de leurs propres demandes, tant qu'un admin ne les a pas promues. Aucun accès en écriture au <code>Registre</code>.</p>
+          </div>
+          <div class="node">
+            <h4>Administrateurs IA <span class="badge b-purple">CRUD Complet</span></h4>
+            <p>Qualification, changement de statut, gouvernance, journal d'audit et exports CSV/JSON.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>▼ Flux (1) Lecture · Flux (2) Demande & Édition auteur · Flux (3) Administration (HTTPS)</span>
+      </div>
+
+      <!-- Couche 2 : Présentation & Adaptateur -->
+      <div class="arch-layer">
+        <div class="layer-title">
+          <span>Couche 2 — Application Client (Navigateur Web — HTML5 / JS Vanilla)</span>
+          <span class="badge b-acc">Custom Scripts activés sur site dédié</span>
+        </div>
+        <div class="nodes-2" style="margin-bottom:12px;">
+          <div class="node">
+            <h4><code>portail_consultation_registre_ia.html</code></h4>
+            <p>Accessible à toute l'organisation. Recherche multicritères, KPI, fiche détaillée, formulaire de demande et édition conditionnelle.</p>
+          </div>
+          <div class="node">
+            <h4><code>portail_administration_registre_ia.html</code></h4>
+            <p>Accès restreint via permissions SharePoint au groupe Admin (erreur <code>403</code> sinon). Édition complète et contrôle de conflit.</p>
+          </div>
+        </div>
+        <div class="node accent">
+          <h4>Adaptateur de données — <code>data-adapter.js</code> <span class="badge b-acc">Abstraction CRUD</span></h4>
+          <p>Isole l'interface du moteur de stockage : expose des méthodes unifiées (<code>getAll</code>, <code>create</code>, <code>update</code>) et bascule selon l'environnement entre lecture/écriture JSON (DEV) et appels REST SharePoint (REC / PROD).</p>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>▼ Flux (4a) Mode DEV (Local) &nbsp;|&nbsp; Flux (4b) Mode REC / PROD (API REST SharePoint)</span>
+      </div>
+
+      <!-- Couche 3 : Persistance -->
+      <div class="arch-layer">
+        <div class="layer-title">
+          <span>Couche 3 — Persistance & Services selon l'environnement</span>
+        </div>
+        <div class="nodes-2">
+          <div class="node dev-box">
+            <h4>Environnement DEV (VM Locale) <span class="badge b-purple">POC JSON</span></h4>
+            <p>Serveur HTTP local léger servant les pages HTML/JS et lisant <code>registre-ia.json</code> + <code>regles-ia.json</code> (persistance session via <code>localStorage</code> et export fichier).</p>
+          </div>
+          <div class="node m365-box">
+            <h4>Environnements REC & PROD (Site SharePoint M365) <span class="badge b-ok">Cible</span></h4>
+            <p><strong>Bibliothèque <code>SiteAssets</code> :</strong> héberge les fichiers HTML, JS et JSON de règles.<br>
+            <strong>Liste <code>Demandes</code> :</strong> saisie des porteurs, sans valeur de confiance.<br>
+            <strong>Liste <code>Registre</code> :</strong> 1 ligne = 1 système IA, lecture pour tous, écriture Admins IA, versioning activé.<br>
+            <strong>Liste <code>Gouvernance</code> :</strong> journal d'audit, qualification AI Act, notes, réservée aux Admins IA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:18px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Flux</th>
+            <th>Source → Destination</th>
+            <th>Protocole / Mécanisme</th>
+            <th>Règle de sécurité appliquée</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>Flux (1)</strong></td><td>Lecteur → Portail Consultation → Liste <code>Registre</code></td><td>HTTPS / REST <code>GET /items</code></td><td>Lecture ouverte à tous les collaborateurs ; <code>Gouvernance</code> non lisible.</td></tr><tr><td><strong>Flux (2)</strong></td><td>Porteur → Portail Consultation → Liste <code>Demandes</code></td><td>HTTPS / REST <code>POST</code> &amp; <code>MERGE</code> + <code>X-RequestDigest</code></td><td>Création libre ; modification limitée à ses propres éléments (réglage natif de la liste) jusqu'à la promotion.</td></tr><tr><td><strong>Flux (3)</strong></td><td>Admin IA → Portail Admin → <code>Registre</code> + <code>Gouvernance</code></td><td>HTTPS / REST <code>POST</code> &amp; <code>MERGE</code> + <code>If-Match</code> (ETag)</td><td>Écriture réservée au groupe Admins IA ; contrôle de conflit atomique côté serveur.</td></tr><tr><td><strong>Flux (3b)</strong></td><td>Admin IA : <code>Demandes</code> → <code>Registre</code> (promotion)</td><td>Séquence REST pilotée par le portail Admin</td><td>Revendication par ETag, création de la fiche, clôture de la demande ; reprise via <code>DemandeRef</code>.</td></tr><tr><td><strong>Flux (4a)</strong></td><td>Adaptateur JS → fichiers locaux (VM DEV)</td><td><code>fetch('registre-ia.json')</code> + <code>localStorage</code></td><td>Isolé sur la VM de développement, sans impact M365.</td></tr><tr><td><strong>Flux (4b)</strong></td><td>Adaptateur JS → API REST SharePoint (REC / PROD)</td><td>HTTPS, authentification de session M365</td><td>Droits natifs SharePoint appliqués à chaque appel.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. ENVIRONNEMENTS -->
+  <section id="envts" class="sec">
+    <div class="sec-head">
+      <h2>2. Topologie des <em>3 environnements</em></h2>
+      <p>Séparation stricte entre le maquettage rapide sur VM, la validation sur un site M365 de recette et l'exploitation en production.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Critère</th>
+            <th>DEV (VM Locale)</th>
+            <th>REC (Site M365 dédié)</th>
+            <th>PROD (Site M365 dédié)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hébergement</strong></td>
+            <td>VM de développement (serveur HTTP léger)</td>
+            <td>Collection de sites <code>/sites/RegistreIA-REC</code></td>
+            <td>Collection de sites <code>/sites/RegistreIA</code></td>
+          </tr>
+          <tr>
+            <td><strong>Source de données</strong></td>
+            <td>Fichiers <code>registre-ia.json</code> & <code>regles-ia.json</code></td>
+            <td>Liste SharePoint <code>RegistreIA</code> (jeu de test)</td>
+            <td>Liste SharePoint <code>RegistreIA</code> (données officielles)</td>
+          </tr>
+          <tr>
+            <td><strong>Custom Scripts</strong></td>
+            <td>Non applicable</td>
+            <td>Activé uniquement sur le site REC</td>
+            <td>Activé uniquement sur le site PROD</td>
+          </tr>
+          <tr>
+            <td><strong>Utilisateurs</strong></td>
+            <td>Développeurs / Équipe projet</td>
+            <td>Équipe projet + Testeurs métiers + Admins pilote</td>
+            <td>Tous les collaborateurs + Admins IA</td>
+          </tr>
+          <tr>
+            <td><strong>Finalité</strong></td>
+            <td>Développement UI, évolution du schéma JSON, tests locaux</td>
+            <td>Recette fonctionnelle, tests de droits, validation multi-admins</td>
+            <td>Service en production pour l'organisation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. PRÉREQUIS -->
+  <section id="prerequis" class="sec">
+    <div class="sec-head">
+      <h2>3. <em>Prérequis</em> techniques et organisationnels</h2>
+      <p>Actions indispensables avant le déploiement en recette et en production.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Prérequis Microsoft 365 / SharePoint (REC & PROD)</h3>
+        <ul>
+          <li><strong>Deux sites SharePoint dédiés :</strong> création des collections <code>REC</code> et <code>PROD</code> isolées des autres sites intranet.</li>
+          <li><strong>Activation des Custom Scripts :</strong> autorisation par l'admin SharePoint au niveau de chaque site dédié (<code>Set-SPOSite -DenyAddAndCustomizePages 0</code>) pour exécuter les pages HTML/JS.</li>
+          <li><strong>Groupes d'habilitations :</strong> <em>Lecteurs Registre IA</em> (toute l'organisation), <em>Porteurs Registre IA</em> (dépôt de demandes) et <em>Admins Registre IA</em> (périmètre restreint, niveau de permission incluant « Gérer les listes »).</li>
+          <li><strong>Listes <code>Demandes</code>, <code>Registre</code> et <code>Gouvernance</code> :</strong> colonnes typées (<code>SysId</code> et <code>DemandeRef</code> indexées, valeurs uniques), versioning activé sur <code>Registre</code>, rupture de l'héritage des droits sur chaque liste et réglage « créer et modifier uniquement ses propres éléments » sur <code>Demandes</code>.</li>
+          <li><strong>Niveau de permission des porteurs :</strong> niveau personnalisé « Ajouter et modifier » (sans suppression) sur <code>Demandes</code>, pour qu'un porteur ne puisse pas supprimer ses éléments.</li>
+          <li><strong>Isolation de la page Admin :</strong> permissions uniques sur <code>portail_administration_registre_ia.html</code> réservées aux <em>Admins Registre IA</em>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Prérequis Développement & Gouvernance (DEV)</h3>
+        <ul>
+          <li><strong>Serveur web local sur la VM :</strong> serveur HTTP simple (Python, Node ou Apache) pour exécuter <code>fetch()</code> sans blocage navigateur lié au protocole <code>file://</code>.</li>
+          <li><strong>Référentiel des statuts modifiables :</strong> validation métier de la liste des statuts autorisant l'édition par le demandeur (ex. uniquement <code>idee</code>).</li>
+          <li><strong>Schéma de données figé :</strong> correspondance exacte entre les attributs de <code>registre-ia.json</code> et les noms internes des colonnes SharePoint.</li>
+          <li><strong>Désignation des administrateurs :</strong> liste nominative des membres du groupe <em>Admins Registre IA</em> pour REC et PROD.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DESCRIPTION DE LA SOLUTION -->
+  <section id="solution" class="sec">
+    <div class="sec-head">
+      <h2>4. Description détaillée de <em>la solution</em></h2>
+      <p>Mécanismes clés garantissant la simplicité du POC tout en assurant la sécurité et l'intégrité des données.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Persistance hybride JSON / SharePoint</h3>
+        <ul>
+          <li>Chaque fiche système IA correspond à <strong>1 ligne dans la liste <code>RegistreIA</code></strong>.</li>
+          <li>Les champs structurés de filtrage (<code>Statut</code>, <code>Risque</code>, <code>Type</code>, <code>Service</code>, <code>Revue</code>) sont des colonnes SharePoint natives.</li>
+          <li>Les tableaux et historiques (<code>journal</code>, <code>historique</code>, <code>tags</code>, <code>stack</code>) sont sérialisés en JSON dans des colonnes texte multilignes.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Droits & Édition conditionnelle</h3>
+        <ul>
+          <li><strong>Sécurité native SharePoint :</strong> seuls les membres du groupe Admins IA peuvent écrire dans <code>Registre</code> et <code>Gouvernance</code> et ouvrir la page Admin.</li>
+          <li><strong>Édition par l'auteur :</strong> réglage natif de la liste <code>Demandes</code> (créer et modifier uniquement ses propres éléments). Le contrôle côté JS n'est qu'un confort d'affichage : rien de ce que contient <code>Demandes</code> n'est considéré comme fiable.</li>
+          <li>À la promotion par un admin, la demande est clôturée et la fiche vit dans <code>Registre</code>, hors de portée du demandeur.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Concurrence 2 Admins simultanés</h3>
+        <ul>
+          <li><strong>Écriture granulaire :</strong> mise à jour ciblée sur l'ID de la fiche modifiée (<code>MERGE</code>), sans écraser l'ensemble du registre.</li>
+          <li><strong>Contrôle optimiste :</strong> mémorisation de <code>Modified</code> à l'ouverture de la fiche et vérification avant sauvegarde.</li>
+          <li>En cas de modification concurrente détectée, l'enregistrement est bloqué avec invitation à recharger la fiche pour éviter toute perte de saisie.</li>
+        </ul>
+      </div>
+    </div>
+  
+    <div class="sec-sub">
+      <h3>Modèle à trois listes et promotion des demandes</h3>
+      <p>La sécurité repose uniquement sur les droits des listes. Comme les admins ont accès aux trois listes, c'est leur portail qui promeut une demande en fiche, sans Power Automate.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Liste</th><th>Lecture</th><th>Écriture</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td><strong><code>Demandes</code></strong></td><td>Porteurs : leurs éléments. Admins : tout.</td><td>Porteurs : création et édition de leurs éléments jusqu'à la promotion. Admins IA.</td><td>Saisie initiale ; le statut n'y a aucune valeur de confiance.</td></tr>
+          <tr><td><strong><code>Registre</code></strong></td><td>Tous les collaborateurs</td><td>Admins IA uniquement</td><td>Fiches officielles (statut, risque, type, service, revue) et colonne <code>DemandeRef</code>.</td></tr>
+          <tr><td><strong><code>Gouvernance</code></strong></td><td>Admins IA uniquement</td><td>Admins IA uniquement</td><td>Journal d'audit, qualification AI Act, notes internes ; même <code>SysId</code> que la fiche.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="card">
+        <h3>Promotion d'une demande (portail Admin)</h3>
+        <ol>
+          <li>L'admin ouvre la demande et clique sur « Promouvoir ».</li>
+          <li>Le portail revendique la demande (statut « en cours de traitement ») avec <code>If-Match</code> : si deux admins agissent en même temps, un seul réussit.</li>
+          <li>Il crée la fiche dans <code>Registre</code> avec un <code>SysId</code> généré et le <code>DemandeRef</code>, puis l'entrée associée dans <code>Gouvernance</code> (même <code>SysId</code>).</li>
+          <li>Il marque la demande « promue » (ou la supprime) et retire les droits d'édition du porteur si elle est conservée.</li>
+          <li>En cas d'échec en cours de route, la reprise cherche d'abord une fiche portant ce <code>DemandeRef</code> pour éviter tout doublon ; les valeurs uniques de SharePoint refusent de toute façon un second <code>POST</code>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Points d'attention et limites assumées</h3>
+        <ul>
+          <li><strong>Niveau de permission des admins :</strong> il doit inclure « Gérer les listes », sinon le réglage « ses propres éléments » peut leur masquer les demandes d'autrui. À valider en recette.</li>
+          <li><strong>Pas de transaction :</strong> la promotion est une suite d'appels pilotée par le navigateur ; la revendication par ETag et la reprise sur <code>DemandeRef</code> compensent.</li>
+          <li><strong>Admins de confiance :</strong> ils peuvent tout écrire côté client, y compris le journal ; l'historique des versions SharePoint reste la piste d'audit de référence.</li>
+          <li><strong>Pas de notification automatique :</strong> le porteur retrouve sa fiche via le portail de consultation.</li>
+        </ul>
+      </div>
+    </div>
+  
+    <div class="sec-sub">
+      <h3>Modèle de données : listes et colonnes</h3>
+      <p>Proposition de schéma à valider avec le métier. Les noms internes des colonnes doivent être figés et identiques aux attributs de <code>registre-ia.json</code>.</p>
+    </div>
+    <div class="grid-3" style="grid-template-columns:1fr"><div class="card"><h3>Liste <code>Demandes</code></h3><div class="tbl-wrap"><table><thead><tr><th>Colonne</th><th>Type</th><th>Rôle</th></tr></thead><tbody><tr><td><code>Title</code></td><td>Texte</td><td>Nom du système IA proposé</td></tr><tr><td><code>Description</code></td><td>Texte multiligne</td><td>Finalité et cas d'usage</td></tr><tr><td><code>Service</code></td><td>Choix</td><td>Service porteur</td></tr><tr><td><code>Type</code></td><td>Choix</td><td>Typologie du système</td></tr><tr><td><code>Statut</code></td><td>Choix</td><td><code>nouvelle</code>, <code>en_traitement</code>, <code>promue</code></td></tr><tr><td><code>DemandeRef</code></td><td>Texte (GUID), valeur unique</td><td>Clé de la demande, générée à la création</td></tr><tr><td><code>SysId</code></td><td>Texte</td><td>Renseigné à la promotion : retrouve la fiche créée</td></tr><tr><td><code>Created By</code></td><td>Utilisateur (natif)</td><td>Porteur, base de « ses propres éléments »</td></tr></tbody></table></div></div><div class="card"><h3>Liste <code>Registre</code></h3><div class="tbl-wrap"><table><thead><tr><th>Colonne</th><th>Type</th><th>Rôle</th></tr></thead><tbody><tr><td><code>Title</code></td><td>Texte</td><td>Nom du système IA</td></tr><tr><td><code>Statut</code></td><td>Choix</td><td><code>idee</code>, <code>dev</code>, <code>pilote</code>, <code>prod</code></td></tr><tr><td><code>Risque</code></td><td>Choix</td><td>Niveau de risque retenu</td></tr><tr><td><code>Type</code></td><td>Choix</td><td>Typologie du système</td></tr><tr><td><code>Service</code></td><td>Choix</td><td>Service porteur</td></tr><tr><td><code>Revue</code></td><td>Date</td><td>Prochaine revue</td></tr><tr><td><code>SysId</code></td><td>Texte, valeur unique indexée</td><td>Clé métier de la fiche (ex. <code>IA-0042</code>), générée à la création</td></tr><tr><td><code>DemandeRef</code></td><td>Texte, valeur unique indexée</td><td>Lien vers la demande d'origine ; vide si la fiche est créée directement</td></tr><tr><td><code>tags</code>, <code>stack</code>, <code>historique</code></td><td>Texte multiligne (JSON)</td><td>Tableaux sérialisés</td></tr></tbody></table></div></div><div class="card"><h3>Liste <code>Gouvernance</code></h3><div class="tbl-wrap"><table><thead><tr><th>Colonne</th><th>Type</th><th>Rôle</th></tr></thead><tbody><tr><td><code>Title</code></td><td>Texte</td><td>Intitulé de la fiche (lisibilité)</td></tr><tr><td><code>SysId</code></td><td>Texte, valeur unique indexée</td><td>Clé de jointure avec la fiche du <code>Registre</code></td></tr><tr><td><code>QualifAIAct</code></td><td>Choix</td><td>Qualification AI Act</td></tr><tr><td><code>journal</code></td><td>Texte multiligne (JSON)</td><td>Journal d'audit applicatif</td></tr><tr><td><code>Notes</code></td><td>Texte multiligne</td><td>Notes internes des admins</td></tr></tbody></table></div></div></div>
+
+    
+    <div class="sec-sub">
+      <h3>Clés de jointure entre les trois listes</h3>
+      <p>Le rapprochement se fait par des clés métier, jamais par l'ID natif de SharePoint, qui n'est unique que dans sa liste et change à chaque import (REC vers PROD).</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Les deux clés</h3>
+        <ul>
+          <li><code>DemandeRef</code> : GUID généré à la création de la demande ; présent dans <code>Demandes</code> et recopié dans <code>Registre</code>.</li>
+          <li><code>SysId</code> : identifiant métier de la fiche, généré à la promotion ; présent dans <code>Registre</code> et <code>Gouvernance</code> (1 fiche = 1 entrée de gouvernance).</li>
+          <li>Colonnes indexées avec « Appliquer des valeurs uniques » : la promotion est idempotente, car un second <code>POST</code> est refusé. Le comportement des valeurs vides sur <code>DemandeRef</code> est à valider en recette.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Reconstitution côté adaptateur</h3>
+        <ul>
+          <li><strong>Lecteurs :</strong> lecture de <code>Registre</code> seul, sans jointure ; le JSON <code>systemes[]</code> est identique à celui du mode DEV.</li>
+          <li><strong>Admins :</strong> lecture de <code>Registre</code> et <code>Gouvernance</code> en parallèle, regroupées par <code>SysId</code> (une <code>Map</code>), plus <code>Demandes</code> pour la boîte de réception.</li>
+          <li>Colonnes de recherche (lookup) écartées : elles reposent sur l'ID natif.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-sub">
+      <h3>Droits CRUD par rôle</h3>
+      <p>Appliqués par SharePoint à chaque appel REST : le portail ne fait qu'afficher ou masquer les actions en conséquence.</p>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Liste</th><th>Action</th><th>Lecteurs</th><th>Porteurs</th><th>Admins IA</th></tr></thead><tbody><tr><td><code>Demandes</code></td><td>Créer</td><td>—</td><td>✔</td><td>✔</td></tr><tr><td></td><td>Lire</td><td>—</td><td>Ses demandes</td><td>Toutes</td></tr><tr><td></td><td>Modifier</td><td>—</td><td>Les siennes, avant promotion</td><td>✔</td></tr><tr><td></td><td>Supprimer</td><td>—</td><td>—</td><td>✔</td></tr><tr><td><code>Registre</code></td><td>Créer</td><td>—</td><td>—</td><td>✔</td></tr><tr><td></td><td>Lire</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td></td><td>Modifier</td><td>—</td><td>—</td><td>✔</td></tr><tr><td></td><td>Supprimer</td><td>—</td><td>—</td><td>✔</td></tr><tr><td><code>Gouvernance</code></td><td>Créer · Lire · Modifier · Supprimer</td><td>—</td><td>—</td><td>✔</td></tr></tbody></table></div>
+
+    <div class="sec-sub">
+      <h3>API utilisées par l'adaptateur de données</h3>
+      <p>Chaque méthode de <code>data-adapter.js</code> a son équivalent REST en REC / PROD ; en DEV, elle lit et écrit <code>registre-ia.json</code> et <code>localStorage</code>. Les appels portent <code>Accept: application/json;odata=verbose</code> et utilisent l'authentification de session M365.</p>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Méthode adaptateur</th><th>Appel REST SharePoint (REC / PROD)</th><th>CRUD</th><th>Qui</th></tr></thead><tbody><tr><td><code>getContext()</code></td><td><code>POST /_api/contextinfo</code> (digest) ; <code>GET /_api/web/currentuser</code></td><td>R</td><td>Tous</td></tr><tr><td><code>canEdit(liste)</code></td><td><code>GET …/lists/getbytitle('Registre')/EffectiveBasePermissions</code></td><td>R</td><td>Tous</td></tr><tr><td><code>getAll(liste)</code></td><td><code>GET /_api/web/lists/getbytitle('Registre')/items?$select=…&amp;$top=100</code>, pagination via <code>__next</code></td><td>R</td><td>Selon les droits</td></tr><tr><td><code>getById(liste, id)</code></td><td><code>GET …/items(id)</code> ; mémorise l'ETag renvoyé</td><td>R</td><td>Selon les droits</td></tr><tr><td><code>create(liste, data)</code></td><td><code>POST …/items</code> + <code>X-RequestDigest</code></td><td>C</td><td>Porteur (<code>Demandes</code>), Admin</td></tr><tr><td><code>update(liste, id, data, etag)</code></td><td><code>POST …/items(id)</code> + <code>X-HTTP-Method: MERGE</code> + <code>If-Match: etag</code></td><td>U</td><td>Porteur (siennes), Admin</td></tr><tr><td><code>remove(liste, id)</code></td><td><code>POST …/items(id)/recycle()</code> (ou <code>X-HTTP-Method: DELETE</code>) + <code>If-Match</code></td><td>D</td><td>Admin</td></tr><tr><td><code>promote(demandeId)</code></td><td>Séquence : <code>MERGE</code> Demandes (<code>If-Match</code>) → <code>GET Registre?$filter=DemandeRef eq 'guid'</code> → <code>POST</code> Registre → <code>POST</code> Gouvernance → <code>MERGE</code> Demandes (<code>promue</code>)</td><td>C · U</td><td>Admin</td></tr><tr><td><code>lockRequest(id)</code></td><td><code>POST …/items(id)/breakroleinheritance(copyRoleAssignments=false,clearSubscopes=true)</code> si la demande est conservée</td><td>U (droits)</td><td>Admin</td></tr></tbody></table></div>
+  </section>
+
+  <!-- 5. PÉRIMÈTRE -->
+  <section id="perimetre" class="sec">
+    <div class="sec-head">
+      <h2>5. Périmètre fonctionnel & <em>hors périmètre</em></h2>
+      <p>Clarification des capacités livrées et des exclusions volontaires pour tenir le budget POC.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card scope-in">
+        <h3>Ce que la solution permet (Inclus)</h3>
+        <ul>
+          <li><strong>Consultation temps réel :</strong> catalogue, recherche avancée, tableaux de bord dynamiques, points d'attention et page doctrine.</li>
+          <li><strong>Dépôt de demandes :</strong> formulaire de création accessible aux collaborateurs avec mise à jour possible tant que la demande est au stade initial.</li>
+          <li><strong>Administration multi-admins :</strong> gestion du cycle de vie complet, qualification AI Act, journalisation d'audit et détection des conflits d'édition.</li>
+          <li><strong>Traçabilité & Réversibilité :</strong> historique des versions natif SharePoint et exports complets en <strong>JSON</strong> et <strong>CSV</strong> (compatibles avec la VM DEV).</li>
+        </ul>
+      </div>
+
+      <div class="card scope-out">
+        <h3>Ce qui est hors périmètre</h3>
+        <ul>
+          <li><strong>Développement SPFx lourd :</strong> pas de packaging <code>.sppkg</code> ni de déploiement dans l'App Catalog global du tenant.</li>
+          <li><strong>Infrastructure serveur externe :</strong> aucun serveur Apache, PHP ou base SQL dédié provisionné en REC/PROD en dehors de Microsoft 365.</li>
+          <li><strong>Exécution des modèles d'IA :</strong> l'outil cartographie et gouverne les systèmes IA mais n'héberge ni n'exécute aucun modèle.</li>
+          <li><strong>GED / Archivage probant :</strong> pas de stockage massif de pièces jointes binaires (référencement par liens URL uniquement).</li>
+        <li><strong>Automatisation Power Automate :</strong> aucun flux ; la promotion est faite par le portail Admin et il n'y a pas de notification automatique.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DÉMARCHE -->
+  <section id="demarche" class="sec">
+    <div class="sec-head">
+      <h2>6. Démarche de <em>mise en œuvre</em></h2>
+      <p>Progression en 4 phases de la VM de développement jusqu'à la mise en production sur Microsoft 365.</p>
+    </div>
+
+    <div class="roadmap">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <span class="env-tag">Environnement DEV (VM)</span>
+        <h3>Finalisation POC & Adaptateur</h3>
+        <p>Stabiliser les écrans HTML/JS sur la VM avec <code>registre-ia.json</code> et centraliser tous les accès aux données dans <code>data-adapter.js</code>.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <span class="env-tag">Environnement REC (M365)</span>
+        <h3>Provisionnement Site & Droits</h3>
+        <p>Créer le site <code>RegistreIA-REC</code>, activer les Custom Scripts, créer les trois groupes, les listes <code>Demandes</code>, <code>Registre</code>, <code>Gouvernance</code> et leurs permissions.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <span class="env-tag">Basculer en mode SharePoint</span>
+        <h3>Branchement API & Recette</h3>
+        <p>Déployer les fichiers dans <code>SiteAssets</code>, connecter l'API REST et dérouler les tests : <code>403</code>, édition auteur, promotion, double promotion simultanée, conflit entre 2 admins.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <span class="env-tag">Environnement PROD (M365)</span>
+        <h3>Déploiement & Ouverture</h3>
+        <p>Répliquer la configuration validée sur le site <code>RegistreIA</code> de production, importer le référentiel initial validé et ouvrir l'accès aux collaborateurs.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>Registre des Systèmes d'IA</b> — Dossier d'Architecture Technique (Hypothèse Microsoft 365 / SharePoint Online).
+</footer>
+
+<script>
+(function() {
+  const b = document.getElementById("bTheme");
+  const K = "registre-ia-theme";
+  const R = document.documentElement;
+  const apply = t => {
+    R.dataset.theme = t;
+    b.textContent = t === "dark" ? "☀" : "☾";
+    b.title = t === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
+  };
+  apply(R.dataset.theme === "dark" ? "dark" : "light");
+  b.onclick = () => {
+    const t = R.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(K, t); } catch (e) {}
+    apply(t);
+  };
+})();
+</script>
+</body>
+</html>

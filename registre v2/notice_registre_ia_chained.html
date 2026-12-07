@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice & Démonstration de saisie — Registre IA</title>
+<script>
+try {
+  var _t = localStorage.getItem("registre-ia-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = _t;
+} catch (e) {}
+</script>
+<style>
+:root {
+  --acc: #00a3ab;
+  --acc-dark: #008288;
+  --acc-soft: rgba(0, 163, 171, 0.14);
+  --bg-page: #eef1f2;
+  --paper: #ffffff;
+  --bg2: #f0f2f3;
+  --bg4: #f6f8f8;
+  --ink: #111111;
+  --mut: #5b6266;
+  --line: #d9dee1;
+  --soft: #e3f6f7;
+  --code-bg: #f1f4f5;
+  --ok: #1c7c3f;
+  --ok-bg: #eaf6ee;
+  --warn: #b86e00;
+  --warn-bg: #fff6e5;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --acc: #00a3ab;
+  --acc-dark: #25c5cd;
+  --acc-soft: rgba(0, 163, 171, 0.22);
+  --bg-page: #0f1316;
+  --paper: #171c20;
+  --bg2: #22292f;
+  --bg4: #1c2227;
+  --ink: #e8ecee;
+  --mut: #9aa4aa;
+  --line: #2c353b;
+  --soft: #12363a;
+  --code-bg: #232a30;
+  --ok: #3fb56c;
+  --ok-bg: #152b1e;
+  --warn: #e0952b;
+  --warn-bg: #332712;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--ink);
+  font: 13.5px/1.48 "Gilroy", "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 14px auto;
+  background: var(--paper);
+  padding: 13mm 15mm 10mm;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+h1 { font-weight: 300; font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+h1 em { font-style: normal; color: var(--acc); font-weight: 600; }
+h2 { font-size: 16px; margin: 20px 0 8px; color: var(--acc); }
+.lead { color: var(--mut); margin: 4px 0 0; }
+.logo { font-weight: 800; letter-spacing: 0.03em; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.logo i { color: var(--acc); font-style: normal; }
+.logo span.tag-page { font-size: 11px; font-weight: 600; color: var(--mut); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 6px 0; }
+th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+tr:hover td { background: var(--acc-soft); }
+
+code {
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+ol, ul { margin: 4px 0; padding-left: 20px; }
+li { margin-bottom: 3px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--paper);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.box:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc);
+  box-shadow: 0 6px 18px rgba(0, 163, 171, 0.12);
+}
+.box h3 { margin: 0 0 4px; font-size: 14px; }
+.foot { margin-top: 14px; font-size: 11.5px; color: var(--mut); }
+
+svg text { font-family: inherit; fill: var(--ink); }
+@keyframes dashTravel { to { stroke-dashoffset: -18; } }
+svg line[marker-end] {
+  stroke-dasharray: 7 4;
+  animation: dashTravel 1.3s linear infinite;
+}
+
+/* ======================== PARTIE ANIMATION SAISIE (REPLAY) ======================== */
+.demo-shell {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg4);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.demo-controls { display: flex; gap: 6px; align-items: center; }
+.btn-demo {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 600 12px/1 inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-demo:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
+.btn-demo.pri { background: var(--acc); color: #fff; border-color: var(--acc); }
+.btn-demo.pri:hover { background: var(--acc-dark); color: #fff; }
+
+.step-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.step-pill {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg4);
+  color: var(--mut);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.step-pill.active {
+  background: var(--soft);
+  border-color: var(--acc);
+  color: var(--acc-dark);
+  font-weight: 700;
+}
+.step-pill.done {
+  background: var(--ok-bg);
+  border-color: transparent;
+  color: var(--ok);
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--line);
+  width: 100%;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--acc);
+  transition: width 0.35s ease;
+}
+
+.narrator {
+  padding: 10px 14px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.narrator-badge {
+  background: var(--acc);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.narrator-text { color: var(--ink); font-weight: 500; }
+
+.demo-stage {
+  position: relative;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+  min-height: 365px;
+}
+
+.mock-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.mock-card.focus-ring {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--acc-soft);
+}
+.mock-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.f-group { margin-bottom: 8px; }
+.f-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 3px;
+}
+.f-input {
+  border: 1px solid var(--line);
+  background: var(--bg4);
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+.f-input.typing {
+  border-color: var(--acc);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--acc-soft);
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--acc);
+  animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+.chip-tag {
+  background: var(--soft);
+  color: var(--acc-dark);
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.badge-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.st-idee { background: var(--bg2); color: var(--mut); }
+.st-dev { background: #f3edfc; color: #6f42c1; }
+.st-prod { background: var(--ok-bg); color: var(--ok); }
+
+.comp-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg2);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.comp-fill {
+  height: 100%;
+  background: var(--warn);
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.journal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 11.5px;
+}
+.journal-list li {
+  padding: 5px 7px;
+  border-left: 2px solid var(--acc);
+  background: var(--bg4);
+  margin-bottom: 5px;
+  border-radius: 0 6px 6px 0;
+  animation: popIn 0.3s ease;
+}
+
+.pub-banner {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 600;
+  display: none;
+  animation: popIn 0.3s ease;
+}
+.pub-banner.show { display: block; }
+
+.ghost-cursor {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 15;
+  transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+}
+.ghost-cursor.click { transform: scale(0.82); }
+
+.notice-ctrl {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+.notice-ctrl button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: 600 12px/1 inherit;
+  cursor: pointer;
+}
+.notice-ctrl button:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .notice-ctrl, .demo-controls, .ghost-cursor { display: none !important; }
+  .page { margin: 0 !important; box-shadow: none !important; break-after: page; width: auto; background: #fff !important; }
+  .page:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="notice-ctrl" aria-label="Options d'affichage">
+  <button id="bTheme" type="button" title="Basculer mode clair / sombre">☾</button>
+  <button id="bPrint" type="button" title="Imprimer ou exporter en PDF">Imprimer</button>
+</div>
+
+<!-- PAGE 1 : NOTICE + FLUX -->
+<section class="page">
+  <div class="logo">
+    <span>REGISTRE<i>.</i>IA</span>
+    <span class="tag-page">Notice & Guide interactif</span>
+  </div>
+  <h1>Notice de la <em>solution</em></h1>
+  <p class="lead">Un portail d’administration pour tenir le registre des systèmes d’IA, un portail de consultation pour le lire et l’analyser.</p>
+
+  <h2>1. Les deux pages</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>portail_administration_registre_ia.html — Portail admin</h3>
+      <p>Saisie et suivi des systèmes (statut, risque, AIPD, doctrine, historique). Publie le registre dans un dossier partagé.</p>
+    </div>
+    <div class="box">
+      <h3>portail_consultation_registre_ia.html — Portail de consultation</h3>
+      <p>Lecture seule : tableau de bord dynamique, catalogue, points d’attention, doctrine. Relit le registre publié.</p>
+    </div>
+  </div>
+
+  <h2>2. Flux entre les deux pages</h2>
+  <svg viewBox="0 0 700 225" width="100%" role="img" aria-label="Flux : le portail admin publie des fichiers dans le dossier de publication, lus par le portail de consultation">
+    <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#00a3ab"/></marker></defs>
+    <rect x="8" y="55" width="170" height="90" rx="12" fill="var(--soft)" stroke="#00a3ab"/>
+    <text x="93" y="80" text-anchor="middle" font-weight="700" font-size="11.5">portail_administration_</text>
+    <text x="93" y="96" text-anchor="middle" font-weight="700" font-size="11.5">registre_ia.html</text>
+    <text x="93" y="114" text-anchor="middle" font-size="12">Portail admin</text>
+    <text x="93" y="131" text-anchor="middle" font-size="11" fill="#5b6266">saisie · publication</text>
+
+    <rect x="258" y="25" width="190" height="150" rx="12" fill="var(--paper)" stroke="#5b6266" stroke-dasharray="5 4"/>
+    <text x="353" y="48" text-anchor="middle" font-weight="700" font-size="13">Dossier de publication</text>
+    <text x="353" y="76" text-anchor="middle" font-size="12">registre-ia.json</text>
+    <text x="353" y="96" text-anchor="middle" font-size="12">registre-ia.js</text>
+    <text x="353" y="116" text-anchor="middle" font-size="12">backups/registre-ia-…json</text>
+    <text x="353" y="146" text-anchor="middle" font-size="12">regles-ia.json (optionnel)</text>
+
+    <rect x="528" y="55" width="164" height="90" rx="12" fill="var(--soft)" stroke="#00a3ab"/>
+    <text x="610" y="80" text-anchor="middle" font-weight="700" font-size="11.5">portail_consultation_</text>
+    <text x="610" y="96" text-anchor="middle" font-weight="700" font-size="11.5">registre_ia.html</text>
+    <text x="610" y="114" text-anchor="middle" font-size="12">Portail de consultation</text>
+    <text x="610" y="131" text-anchor="middle" font-size="11" fill="#5b6266">lecture seule</text>
+
+    <line x1="180" y1="100" x2="256" y2="100" stroke="#00a3ab" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="218" y="90" text-anchor="middle" font-size="11" fill="#00a3ab">① Publier</text>
+    <line x1="526" y1="100" x2="450" y2="100" stroke="#00a3ab" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="488" y="90" text-anchor="middle" font-size="11" fill="#00a3ab">② Lit</text>
+    <text x="350" y="205" text-anchor="middle" font-size="11.5" fill="#5b6266">Sens des données : admin → dossier → consultation. La consultation n’écrit jamais dans le registre.</text>
+  </svg>
+
+  <h2>3. Fonctionnement pas à pas</h2>
+  <ol>
+    <li>Dans le portail admin, saisir ou modifier les systèmes ; les données restent d’abord dans le navigateur.</li>
+    <li><b>Dossier de publication</b> : choisir une fois le dossier qui contient les deux pages.</li>
+    <li><b>Publier</b> : l’ancien <code>registre-ia.json</code> est sauvegardé dans <code>backups/</code>, puis <code>registre-ia.json</code> et <code>registre-ia.js</code> sont réécrits.</li>
+    <li>Le portail de consultation charge ces fichiers à l’ouverture ou au clic sur <b>Actualiser</b>.</li>
+  </ol>
+
+  <h2>4. Fonctions clés</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Portail admin</h3>
+      <ul>
+        <li>Complétude des fiches et champs requis selon le statut</li>
+        <li>Mises à jour groupées : date de revue, « marquer comme revu », statut, risque, propriétaire…</li>
+        <li>Contrôle des changements avant publication</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Portail de consultation</h3>
+      <ul>
+        <li>Tableau de bord dynamique (glisser-déposer), vues épinglées, lien de vue, export PDF</li>
+        <li>Relance des propriétaires par e-mail</li>
+        <li>Comparaison avec une version précédente</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">Page 1 / 3 — Notice générale de la solution Registre IA.</p>
+</section>
+
+<!-- PAGE 2 : PARTIE ANIMATION / REPLAY DE LA SAISIE -->
+<section class="page" id="demo-page">
+  <div class="logo">
+    <span>REGISTRE<i>.</i>IA</span>
+    <span class="tag-page">Démonstration animée</span>
+  </div>
+  <h1>Comment saisir et publier <em>une fiche IA</em></h1>
+  <p class="lead">Séquence continue enchaînant automatiquement les étapes 1 à 5 : création, identité, gouvernance, changement de statut et publication.</p>
+
+  <div class="demo-shell" id="demoShell">
+    <div class="demo-toolbar">
+      <div class="demo-controls">
+        <button type="button" class="btn-demo pri" id="btnReplay">↻ Replay (1 → 5)</button>
+        <button type="button" class="btn-demo" id="btnPause">❚❚ Pause</button>
+      </div>
+      <div class="step-pills" id="stepPills">
+        <span class="step-pill active" data-step="0">1. Nouveau</span>
+        <span class="step-pill" data-step="1">2. Identité</span>
+        <span class="step-pill" data-step="2">3. Gouvernance</span>
+        <span class="step-pill" data-step="3">4. Statut & Audit</span>
+        <span class="step-pill" data-step="4">5. Publication</span>
+      </div>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+
+    <div class="narrator">
+      <span class="narrator-badge" id="narStep">Étape 1 / 5</span>
+      <span class="narrator-text" id="narText">Initialisation de la séquence 1 → 5…</span>
+    </div>
+
+    <div class="demo-stage" id="demoStage">
+      <svg class="ghost-cursor" id="ghostCursor" viewBox="0 0 24 24" style="top:20px;left:20px;">
+        <path d="M4 2 L20 12 L12 14 L15 21 L12 22 L9 15 L4 19 Z" fill="#00a3ab" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+
+      <div class="mock-card" id="cardForm">
+        <div class="mock-head">
+          <span id="formHeader">Portail Admin — Liste des systèmes</span>
+          <span class="badge-st st-idee" id="badgeStatut">● Idée</span>
+        </div>
+
+        <div class="f-group">
+          <div class="f-label"><span>Nom du système *</span><span id="lblId" style="color:var(--acc)"></span></div>
+          <div class="f-input" id="inpNom"><span style="color:var(--mut)">Cliquez sur « Nouveau système »…</span></div>
+        </div>
+
+        <div class="f-group">
+          <div class="f-label"><span>Finalité métier</span></div>
+          <div class="f-input" id="inpFin">—</div>
+        </div>
+
+        <div class="cols" style="gap:8px;">
+          <div class="f-group">
+            <div class="f-label"><span>Propriétaire(s)</span></div>
+            <div class="f-input" id="inpProprio">—</div>
+          </div>
+          <div class="f-group">
+            <div class="f-label"><span>Niveau de risque</span></div>
+            <div class="f-input" id="inpRisque">Non évalué</div>
+          </div>
+        </div>
+
+        <div class="cols" style="gap:8px;">
+          <div class="f-group">
+            <div class="f-label"><span>Données perso / AIPD</span></div>
+            <div class="f-input" id="inpAipd">—</div>
+          </div>
+          <div class="f-group">
+            <div class="f-label"><span>Prochaine revue</span></div>
+            <div class="f-input" id="inpRevue">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="mock-card" id="cardComp">
+          <div class="mock-head">
+            <span>Complétude de la fiche</span>
+            <strong id="compPct" style="color:var(--warn)">15 %</strong>
+          </div>
+          <div class="comp-bar"><div class="comp-fill" id="compFill" style="width:15%"></div></div>
+          <p id="compHint" style="margin:6px 0 0;font-size:11.5px;color:var(--mut);">Requis pour Pilote/Prod : finalité, propriétaire, risque, revue.</p>
+        </div>
+
+        <div class="mock-card" id="cardJournal" style="flex:1;">
+          <div class="mock-head">
+            <span>Journal & Historique tracés</span>
+            <span style="font-size:11px;color:var(--mut);">Auto-horodaté</span>
+          </div>
+          <ul class="journal-list" id="journalList">
+            <li style="border-left-color:var(--line);color:var(--mut);">En attente de création…</li>
+          </ul>
+          <div class="pub-banner" id="pubBanner">
+            ✓ Publié : sauvegarde créée dans <code>backups/</code> et <code>registre-ia.json</code> mis à jour pour la consultation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:14px;">
+    <div class="box">
+      <h3>Ce qu'il faut retenir sur la saisie</h3>
+      <ul>
+        <li><strong>Traçabilité automatique :</strong> chaque modification alimente le journal avec le login et les valeurs avant/après.</li>
+        <li><strong>Contrôle de complétude :</strong> l'outil alerte si un système passe en <em>Pilote</em> ou <em>Production</em> sans propriétaire, risque ou date de revue.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Ce qu'il faut retenir sur la publication</h3>
+      <ul>
+        <li><strong>Travail en brouillon local :</strong> tant que vous n'avez pas cliqué sur <em>Publier</em>, la consultation n'est pas impactée.</li>
+        <li><strong>Sécurité anti-écrasement :</strong> un comparatif s'affiche avant publication et une archive horodatée est conservée dans <code>backups/</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">Page 2 / 3 — Les étapes 1 à 5 s'enchaînent automatiquement ; cliquez sur « Replay (1 → 5) » pour rejouer la séquence complète.</p>
+</section>
+
+<!-- PAGE 3 : FICHIERS LUS ET CRÉÉS -->
+<section class="page">
+  <div class="logo">
+    <span>REGISTRE<i>.</i>IA</span>
+    <span class="tag-page">Référentiel technique</span>
+  </div>
+  <h1>Fichiers <em>lus et créés</em></h1>
+  <p class="lead">Pour chaque page : ce qu’elle lit, ce qu’elle écrit, et ce qu’elle garde dans le navigateur.</p>
+
+  <h2>portail_administration_registre_ia.html — Portail admin</h2>
+  <table>
+    <tr><th style="width:90px">Action</th><th>Fichier / stockage</th><th>Détail</th></tr>
+    <tr><td>Lit</td><td><code>registre-ia.json</code> (Importer JSON)</td><td>Reprise d’un registre exporté ou publié.</td></tr>
+    <tr><td>Écrit</td><td><code>registre-ia.json</code></td><td>Registre publié (schéma <code>registre-ia/v1</code>) : systèmes, référentiels, dates, auteur.</td></tr>
+    <tr><td>Écrit</td><td><code>registre-ia.js</code></td><td>Même contenu en <code>window.REGISTRE_IA=…</code>, pour l’ouverture en local.</td></tr>
+    <tr><td>Écrit</td><td><code>backups/registre-ia-AAAAMMJJ-….json</code></td><td>Sauvegarde horodatée de la version précédente, à chaque publication.</td></tr>
+    <tr><td>Écrit</td><td><code>registre-ia-AAAA-MM-JJ.json / .csv</code></td><td>Exports manuels (téléchargements), sans publication.</td></tr>
+    <tr><td>Navigateur</td><td><code>registre-ia-v1</code>, <code>registre-ia-meta</code>, <code>registre-ia-freq</code>, <code>registre-ia-theme</code>, IndexedDB <code>registre-ia-pub</code></td><td>Données de travail, métadonnées, thème, dossier de publication mémorisé.</td></tr>
+  </table>
+
+  <h2>portail_consultation_registre_ia.html — Portail de consultation</h2>
+  <table>
+    <tr><th style="width:90px">Action</th><th>Fichier / stockage</th><th>Détail</th></tr>
+    <tr><td>Lit</td><td><code>registre-ia.json</code></td><td>Source principale, dans le même dossier (ou <code>?src=</code>). Repli : <code>registre-ia.js</code>, puis fichier mémorisé, puis copie locale.</td></tr>
+    <tr><td>Lit</td><td><code>regles-ia.json</code></td><td>Règles partagées des points d’attention (ou <code>?regles=</code>). Optionnel.</td></tr>
+    <tr><td>Lit</td><td>Fichier JSON choisi à la demande</td><td>« Comparer avec une version » (ex. un fichier de <code>backups/</code>) : lecture seule.</td></tr>
+    <tr><td>Écrit</td><td><code>registre-ia-requete.csv</code></td><td>Export CSV du résultat de la recherche du catalogue.</td></tr>
+    <tr><td>Écrit</td><td><code>regles-ia.json</code></td><td>Export des règles personnelles, à déposer dans le dossier pour les partager.</td></tr>
+    <tr><td>Navigateur</td><td><code>consultation-ia-cache</code>, <code>consultation-ia-regles</code>, <code>consultation-ia-pins</code>, IndexedDB <code>consultation-ia</code>, <code>registre-ia-theme</code></td><td>Dernière copie, règles et vues épinglées personnelles, dernier fichier ouvert, thème partagé.</td></tr>
+  </table>
+
+  <h2>Aide intégrée</h2>
+  <p>Chaque page propose un bouton <b>? Aide</b> dans la barre du haut : un volet latéral résume les fonctions de la page et renvoie vers cette notice.</p>
+  <p class="foot">Page 3 / 3 — Imprimer depuis le navigateur (format A4) pour obtenir la notice complète.</p>
+</section>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const bTheme = document.getElementById("bTheme");
+  const THEME_KEY = "registre-ia-theme";
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    bTheme.textContent = t === "dark" ? "☀" : "☾";
+    bTheme.title = t === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
+  }
+  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  bTheme.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  document.getElementById("bPrint").addEventListener("click", () => window.print());
+
+  const $ = id => document.getElementById(id);
+  const cursor = $("ghostCursor");
+  let timers = [];
+  let paused = false;
+  let currentStepIdx = 0;
+  let sequenceId = 0;
+
+  function clearTimers() {
+    timers.forEach(t => clearTimeout(t));
+    timers = [];
+  }
+
+  function moveCursorTo(el, doClick = true) {
+    if (!el) return;
+    const stage = $("demoStage").getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    const x = Math.max(10, Math.min(stage.width - 24, rect.left - stage.left + rect.width * 0.45));
+    const y = Math.max(10, Math.min(stage.height - 24, rect.top - stage.top + rect.height * 0.55));
+    cursor.style.left = x + "px";
+    cursor.style.top = y + "px";
+    if (doClick) {
+      const t = setTimeout(() => {
+        cursor.classList.add("click");
+        setTimeout(() => cursor.classList.remove("click"), 160);
+      }, 420);
+      timers.push(t);
+    }
+  }
+
+  function typeText(el, text, speed = 22, seqToken = sequenceId) {
+    el.classList.add("typing");
+    el.innerHTML = '<span class="cursor-blink"></span>';
+    let i = 0;
+    function tick() {
+      if (seqToken !== sequenceId) return;
+      if (paused) {
+        timers.push(setTimeout(tick, 100));
+        return;
+      }
+      if (i <= text.length) {
+        el.innerHTML = text.slice(0, i) + (i < text.length ? '<span class="cursor-blink"></span>' : "");
+        i++;
+        timers.push(setTimeout(tick, speed));
+      } else {
+        el.classList.remove("typing");
+      }
+    }
+    tick();
+  }
+
+  function setStepUI(idx, narratorText, pct) {
+    currentStepIdx = idx;
+    $("narStep").textContent = `Étape ${idx + 1} / 5`;
+    $("narText").textContent = narratorText;
+    $("progFill").style.width = pct + "%";
+    document.querySelectorAll("#stepPills .step-pill").forEach((p, i) => {
+      p.classList.toggle("active", i === idx);
+      p.classList.toggle("done", i < idx);
+    });
+  }
+
+  function setCompleteness(pct, colorVar, hint) {
+    $("compPct").textContent = pct + " %";
+    $("compPct").style.color = colorVar;
+    $("compFill").style.width = pct + "%";
+    $("compFill").style.backgroundColor = colorVar;
+    $("compHint").textContent = hint;
+  }
+
+  function resetDemoState() {
+    ["cardForm", "cardComp", "cardJournal"].forEach(id => $(id).classList.remove("focus-ring"));
+    ["inpNom", "inpFin", "inpProprio", "inpRisque", "inpAipd", "inpRevue"].forEach(id => $(id).classList.remove("typing"));
+    $("formHeader").textContent = "Portail Admin — Liste des systèmes";
+    $("lblId").textContent = "";
+    $("badgeStatut").className = "badge-st st-idee";
+    $("badgeStatut").textContent = "● Idée";
+    $("inpNom").innerHTML = '<span style="color:var(--mut)">Ouverture du formulaire « Nouveau système »…</span>';
+    $("inpFin").textContent = "—";
+    $("inpProprio").textContent = "—";
+    $("inpRisque").textContent = "Non évalué";
+    $("inpAipd").textContent = "—";
+    $("inpRevue").textContent = "—";
+    setCompleteness(15, "var(--warn)", "Fiche vierge : renseignez l'identité et la gouvernance.");
+    $("journalList").innerHTML = '<li style="border-left-color:var(--line);color:var(--mut);">En attente de création…</li>';
+    $("pubBanner").classList.remove("show");
+  }
+
+  function hydrateBefore(stepIdx) {
+    resetDemoState();
+    if (stepIdx >= 1) {
+      $("formHeader").textContent = "Fiche système — Création";
+      $("lblId").textContent = "ID : IA-0031";
+      $("journalList").innerHTML = `<li><strong>Aujourd'hui — ufl00142</strong><br>Création de la fiche au statut <code>Idée</code></li>`;
+    }
+    if (stepIdx >= 2) {
+      $("inpNom").textContent = "Assistant Synthèse Marchés Publics";
+      $("inpFin").textContent = "Aider les acheteurs à analyser les CCTP et résumer les clauses clés.";
+      setCompleteness(45, "var(--warn)", "Identité renseignée. Manque : propriétaire, risque, AIPD, revue.");
+    }
+    if (stepIdx >= 3) {
+      $("inpProprio").innerHTML = '<span class="chip-tag">Sophie Bernard ×</span> <span class="chip-tag">Direction Achats ×</span>';
+      $("inpRisque").innerHTML = '<span style="color:var(--warn);font-weight:600;">● Limité (transparence)</span>';
+      $("inpAipd").textContent = "Données perso : Non · AIPD : Non requise";
+      $("inpRevue").textContent = "15/06/2027 (dans 6 mois)";
+      setCompleteness(100, "var(--ok)", "Fiche complète à 100 % : prête pour le passage en pilote ou production.");
+    }
+    if (stepIdx >= 4) {
+      $("badgeStatut").className = "badge-st st-dev";
+      $("badgeStatut").textContent = "● En développement";
+      $("journalList").innerHTML =
+        `<li><strong>Aujourd'hui — ufl00142</strong><br>Statut : <code>Idée</code> → <code>En développement</code> (Validation comité IA)</li>` +
+        $("journalList").innerHTML;
+    }
+  }
+
+  const steps = [
+    // Étape 1 (index 0)
+    (seqToken) => {
+      resetDemoState();
+      setStepUI(0, "1. Nouveau système : attribution de l'identifiant IA-0031 au statut Idée.", 20);
+      $("cardForm").classList.add("focus-ring");
+      moveCursorTo($("inpNom"));
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        $("formHeader").textContent = "Fiche système — Création";
+        $("lblId").textContent = "ID : IA-0031";
+        $("journalList").innerHTML = `<li><strong>Aujourd'hui — ufl00142</strong><br>Création de la fiche au statut <code>Idée</code></li>`;
+      }, 450));
+    },
+    // Étape 2 (index 1)
+    (seqToken) => {
+      setStepUI(1, "2. Identité : saisie du nom et de la finalité métier.", 40);
+      $("cardForm").classList.add("focus-ring");
+      moveCursorTo($("inpNom"));
+      typeText($("inpNom"), "Assistant Synthèse Marchés Publics", 22, seqToken);
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        moveCursorTo($("inpFin"));
+        typeText($("inpFin"), "Aider les acheteurs à analyser les CCTP et résumer les clauses clés.", 16, seqToken);
+        setCompleteness(45, "var(--warn)", "Identité renseignée. Manque : propriétaire, risque, AIPD, revue.");
+      }, 950));
+    },
+    // Étape 3 (index 2)
+    (seqToken) => {
+      setStepUI(2, "3. Gouvernance : ajout des propriétaires, risque Limité, AIPD et date de revue.", 65);
+      $("cardForm").classList.remove("focus-ring");
+      $("cardComp").classList.add("focus-ring");
+      moveCursorTo($("inpProprio"));
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        $("inpProprio").innerHTML = '<span class="chip-tag">Sophie Bernard ×</span> <span class="chip-tag">Direction Achats ×</span>';
+        $("inpRisque").innerHTML = '<span style="color:var(--warn);font-weight:600;">● Limité (transparence)</span>';
+      }, 400));
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        moveCursorTo($("inpAipd"));
+        $("inpAipd").textContent = "Données perso : Non · AIPD : Non requise";
+        $("inpRevue").textContent = "15/06/2027 (dans 6 mois)";
+        setCompleteness(100, "var(--ok)", "Fiche complète à 100 % : prête pour le passage en pilote ou production.");
+      }, 1150));
+    },
+    // Étape 4 (index 3)
+    (seqToken) => {
+      setStepUI(3, "4. Statut & Audit : passage en En développement et trace dans le journal.", 85);
+      $("cardComp").classList.remove("focus-ring");
+      $("cardJournal").classList.add("focus-ring");
+      moveCursorTo($("badgeStatut"));
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        $("badgeStatut").className = "badge-st st-dev";
+        $("badgeStatut").textContent = "● En développement";
+        $("journalList").innerHTML =
+          `<li><strong>Aujourd'hui — ufl00142</strong><br>Statut : <code>Idée</code> → <code>En développement</code> (Validation comité IA)</li>` +
+          $("journalList").innerHTML;
+      }, 500));
+    },
+    // Étape 5 (index 4)
+    (seqToken) => {
+      setStepUI(4, "5. Publication : archivage dans backups/ et mise à jour de registre-ia.json.", 100);
+      moveCursorTo($("pubBanner"));
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        $("pubBanner").classList.add("show");
+        $("cardJournal").classList.remove("focus-ring");
+      }, 450));
+    }
+  ];
+
+  // Durées calibrées pour que chaque étape s'achève proprement avant d'enchaîner la suivante
+  const stepDurations = [2200, 3100, 2900, 2400, 3200];
+
+  function chainSteps(startIdx = 0) {
+    clearTimers();
+    sequenceId += 1;
+    const seqToken = sequenceId;
+    paused = false;
+    $("btnPause").textContent = "❚❚ Pause";
+
+    hydrateBefore(startIdx);
+    steps[startIdx](seqToken);
+
+    let offset = stepDurations[startIdx];
+    for (let i = startIdx + 1; i < steps.length; i++) {
+      const idx = i;
+      const when = offset;
+      timers.push(setTimeout(() => {
+        if (seqToken !== sequenceId || paused) return;
+        steps[idx](seqToken);
+      }, when));
+      offset += stepDurations[idx];
+    }
+  }
+
+  $("btnReplay").addEventListener("click", () => chainSteps(0));
+
+  $("btnPause").addEventListener("click", () => {
+    paused = !paused;
+    $("btnPause").textContent = paused ? "▶ Reprendre" : "❚❚ Pause";
+    if (!paused) {
+      chainSteps(currentStepIdx);
+    } else {
+      clearTimers();
+    }
+  });
+
+  document.querySelectorAll("#stepPills .step-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      chainSteps(Number(pill.dataset.step));
+    });
+  });
+
+  chainSteps(0);
+})();
+</script>
+</body>
+</html>

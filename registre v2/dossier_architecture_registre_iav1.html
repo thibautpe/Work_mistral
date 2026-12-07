@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier d'Architecture — Registre IA (Hypothèse Microsoft 365)</title>
+<script>
+try {
+  var _t = localStorage.getItem("registre-ia-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = _t;
+} catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg2: #f0f2f3;
+  --bg3: #efefef;
+  --bg4: #f6f8f8;
+  --ink: #111111;
+  --mut: #5b6266;
+  --line: #e2e5e7;
+  --acc: #00a3ab;
+  --acc-dark: #008288;
+  --soft: #e3f6f7;
+  --ok: #1c7c3f;
+  --ok-bg: #eaf6ee;
+  --warn: #b86e00;
+  --warn-bg: #fff6e5;
+  --danger: #c0392b;
+  --danger-bg: #fdeceb;
+  --purple: #6f42c1;
+  --purple-bg: #f3edfc;
+  --foot: #222222;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14181b;
+  --bg2: #252c31;
+  --bg3: #1f262a;
+  --bg4: #1b2125;
+  --ink: #e8ecee;
+  --mut: #9aa4aa;
+  --line: #2f373c;
+  --acc: #00a3ab;
+  --acc-dark: #25c5cd;
+  --soft: #12363a;
+  --ok: #3fb56c;
+  --ok-bg: #152b1e;
+  --warn: #e0952b;
+  --warn-bg: #332712;
+  --danger: #ff7a6b;
+  --danger-bg: #361b18;
+  --purple: #b48ae6;
+  --purple-bg: #261e36;
+  --foot: #0b0d0f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 15px/1.6 "Gilroy", "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+button { font: inherit; color: inherit; }
+
+/* Header sticky */
+.band {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 20;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 28px;
+}
+.logo {
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: 0.03em;
+}
+.logo i { color: var(--acc); font-style: normal; }
+.logo .portal {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 11px;
+}
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--bg3);
+  border-radius: 12px;
+  padding: 4px;
+}
+.toc a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.toc a:hover {
+  background: var(--bg);
+  color: var(--acc);
+}
+.actions { display: flex; gap: 8px; }
+.btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--acc); color: var(--acc); }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 42px 20px 32px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--bg4) 0%, var(--bg) 100%);
+}
+.hero .eyebrow {
+  display: inline-block;
+  background: var(--soft);
+  color: var(--acc-dark);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-weight: 300;
+  font-size: clamp(26px, 4vw, 40px);
+  margin: 0;
+  line-height: 1.2;
+}
+.hero h1 em { font-style: normal; color: var(--acc); font-weight: 600; }
+.hero p {
+  color: var(--mut);
+  max-width: 760px;
+  margin: 12px auto 0;
+  font-size: 15px;
+}
+.env-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.dev { background: var(--purple); }
+.dot.rec { background: var(--warn); }
+.dot.prod { background: var(--ok); }
+
+/* Layout */
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 28px 70px;
+}
+section.sec {
+  margin-top: 44px;
+  scroll-margin-top: 80px;
+}
+.sec-head {
+  margin-bottom: 18px;
+}
+.sec-head h2 {
+  font-weight: 300;
+  font-size: 27px;
+  margin: 0 0 4px;
+}
+.sec-head h2 em { font-style: normal; color: var(--acc); font-weight: 600; }
+.sec-head p { margin: 0; color: var(--mut); font-size: 14.5px; }
+
+/* Cards & Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: var(--bg);
+}
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink);
+}
+.card li { margin-bottom: 6px; font-size: 14px; }
+.card li span.mut { color: var(--mut); }
+
+/* Architecture Visual Diagram */
+.arch-board {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg4);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.arch-layer {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  padding: 16px 18px;
+}
+.layer-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nodes-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.nodes-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.node {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  background: var(--bg4);
+}
+.node.accent {
+  border-color: var(--acc);
+  background: var(--soft);
+}
+.node.dev-box {
+  border-left: 4px solid var(--purple);
+}
+.node.m365-box {
+  border-left: 4px solid var(--acc);
+}
+.node h4 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.node p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.b-ok { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.b-warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.b-purple { color: var(--purple); background: var(--purple-bg); border-color: transparent; }
+.b-acc { color: var(--acc-dark); background: var(--soft); border-color: transparent; }
+
+.flow-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: var(--acc-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.flow-arrow span {
+  background: var(--bg);
+  border: 1px dashed var(--acc);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+/* Tables */
+.tbl-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th, td {
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  background: var(--bg4);
+  font-weight: 600;
+  color: var(--mut);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr:last-child td { border-bottom: 0; }
+code {
+  background: var(--bg2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Scope cards (In / Out) */
+.scope-in { border-top: 4px solid var(--ok); }
+.scope-out { border-top: 4px solid var(--danger); }
+
+/* Roadmap Steps */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+.step-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  background: var(--bg);
+  position: relative;
+}
+.step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.step-card h3 { margin: 0 0 6px; font-size: 16px; }
+.step-card .env-tag {
+  font-size: 12px;
+  color: var(--acc-dark);
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+.step-card p { margin: 0; font-size: 13.5px; color: var(--mut); }
+
+footer {
+  background: var(--foot);
+  color: #fff;
+  padding: 24px 28px;
+  font-size: 13px;
+  text-align: center;
+}
+footer b { color: var(--acc); }
+
+@media (max-width: 640px) {
+  .top, main { padding-left: 16px; padding-right: 16px; }
+}
+@media print {
+  .band, .actions { display: none !important; }
+  body { background: #fff; color: #111; }
+  .card, .arch-board, .tbl-wrap, .step-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="top">
+    <div class="logo">REGISTRE<i>.</i>IA <span class="portal">Dossier d'Architecture</span></div>
+    <nav class="toc" aria-label="Navigation du document">
+      <a href="#archi">Architecture & Flux</a>
+      <a href="#envts">Environnements</a>
+      <a href="#prerequis">Prérequis</a>
+      <a href="#solution">Solution détaillée</a>
+      <a href="#perimetre">Périmètre</a>
+      <a href="#demarche">Démarche</a>
+    </nav>
+    <div class="actions">
+      <button class="btn" id="bTheme" type="button" title="Basculer le thème">☾</button>
+      <button class="btn" onclick="window.print()" type="button">Imprimer / PDF</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <span class="eyebrow">Hypothèse Cible Microsoft 365 / SharePoint Online</span>
+  <h1>Architecture du <em>Registre des Systèmes d'IA</em></h1>
+  <p>Spécification de l'architecture logique, des flux de données, de la gestion des habilitations et du déploiement progressif sur trois environnements : VM DEV (JSON), Recette M365 et Production M365.</p>
+  <div class="env-pills">
+    <span class="pill"><i class="dot dev"></i>DEV : VM Locale (POC JSON)</span>
+    <span class="pill"><i class="dot rec"></i>REC : Site SharePoint M365 dédié</span>
+    <span class="pill"><i class="dot prod"></i>PROD : Site SharePoint M365 dédié</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. ARCHITECTURE & FLUX -->
+  <section id="archi" class="sec">
+    <div class="sec-head">
+      <h2>1. Architecture logique, <em>briques & flux</em></h2>
+      <p>Une interface web légère (HTML/CSS/JS) découplée du stockage grâce à un adaptateur capable de basculer entre le fichier JSON local (DEV) et l'API REST SharePoint (REC/PROD).</p>
+    </div>
+
+    <div class="arch-board">
+      <!-- Couche 1 : Utilisateurs -->
+      <div class="arch-layer">
+        <div class="layer-title">
+          <span>Couche 1 — Utilisateurs & Habilitations (Entra ID / Groupes SharePoint)</span>
+          <span class="badge b-acc">SSO Microsoft 365</span>
+        </div>
+        <div class="nodes-3">
+          <div class="node">
+            <h4>Collaborateurs / Lecteurs <span class="badge b-ok">Lecture</span></h4>
+            <p>Consultation du catalogue, tableaux de bord, points d'attention et doctrine IA.</p>
+          </div>
+          <div class="node">
+            <h4>Demandeurs / Porteurs <span class="badge b-warn">Création + Édition limitée</span></h4>
+            <p>Création d'une fiche (<code>idee</code>) et modification de sa propre demande tant que le statut le permet.</p>
+          </div>
+          <div class="node">
+            <h4>Administrateurs IA <span class="badge b-purple">CRUD Complet</span></h4>
+            <p>Qualification, changement de statut, gouvernance, journal d'audit et exports CSV/JSON.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>▼ Flux (1) Lecture · Flux (2) Demande & Édition auteur · Flux (3) Administration (HTTPS)</span>
+      </div>
+
+      <!-- Couche 2 : Présentation & Adaptateur -->
+      <div class="arch-layer">
+        <div class="layer-title">
+          <span>Couche 2 — Application Client (Navigateur Web — HTML5 / JS Vanilla)</span>
+          <span class="badge b-acc">Custom Scripts activés sur site dédié</span>
+        </div>
+        <div class="nodes-2" style="margin-bottom:12px;">
+          <div class="node">
+            <h4><code>portail_consultation_registre_ia.html</code></h4>
+            <p>Accessible à toute l'organisation. Recherche multicritères, KPI, fiche détaillée, formulaire de demande et édition conditionnelle.</p>
+          </div>
+          <div class="node">
+            <h4><code>portail_administration_registre_ia.html</code></h4>
+            <p>Accès restreint via permissions SharePoint au groupe Admin (erreur <code>403</code> sinon). Édition complète et contrôle de conflit.</p>
+          </div>
+        </div>
+        <div class="node accent">
+          <h4>Adaptateur de données — <code>data-adapter.js</code> <span class="badge b-acc">Abstraction CRUD</span></h4>
+          <p>Isole l'interface du moteur de stockage : expose des méthodes unifiées (<code>getAll</code>, <code>create</code>, <code>update</code>) et bascule selon l'environnement entre lecture/écriture JSON (DEV) et appels REST SharePoint (REC / PROD).</p>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>▼ Flux (4a) Mode DEV (Local) &nbsp;|&nbsp; Flux (4b) Mode REC / PROD (API REST SharePoint)</span>
+      </div>
+
+      <!-- Couche 3 : Persistance -->
+      <div class="arch-layer">
+        <div class="layer-title">
+          <span>Couche 3 — Persistance & Services selon l'environnement</span>
+        </div>
+        <div class="nodes-2">
+          <div class="node dev-box">
+            <h4>Environnement DEV (VM Locale) <span class="badge b-purple">POC JSON</span></h4>
+            <p>Serveur HTTP local léger servant les pages HTML/JS et lisant <code>registre-ia.json</code> + <code>regles-ia.json</code> (persistance session via <code>localStorage</code> et export fichier).</p>
+          </div>
+          <div class="node m365-box">
+            <h4>Environnements REC & PROD (Site SharePoint M365) <span class="badge b-ok">Cible</span></h4>
+            <p><strong>Bibliothèque <code>SiteAssets</code> :</strong> héberge les fichiers HTML, JS et JSON de règles.<br>
+            <strong>Liste <code>RegistreIA</code> :</strong> 1 ligne = 1 système IA, versioning activé, sécurité par rôle.<br>
+            <strong>[Optionnel] Power Automate :</strong> contrôle serveur strict auteur/statut & notifications.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:18px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Flux</th>
+            <th>Source → Destination</th>
+            <th>Protocole / Mécanisme</th>
+            <th>Règle de sécurité appliquée</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Flux (1)</strong></td>
+            <td>Lecteur → Portail Consultation → Liste <code>RegistreIA</code></td>
+            <td>HTTPS / REST <code>GET /items</code></td>
+            <td>Autorisation <em>Lecture</em> accordée à l'ensemble des collaborateurs.</td>
+          </tr>
+          <tr>
+            <td><strong>Flux (2)</strong></td>
+            <td>Demandeur → Portail Consultation → Liste <code>RegistreIA</code></td>
+            <td>HTTPS / REST <code>POST</code> & <code>MERGE</code> + <code>X-RequestDigest</code></td>
+            <td>Création autorisée ; modification limitée aux éléments créés par l'utilisateur <strong>et</strong> au statut compatible (ex. <code>idee</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Flux (3)</strong></td>
+            <td>Admin IA → Portail Admin → Liste <code>RegistreIA</code></td>
+            <td>HTTPS / REST <code>POST</code> & <code>MERGE</code></td>
+            <td>Fichier HTML admin restreint au groupe <em>Admins IA</em> ; droit <em>Modification</em> global sur la liste.</td>
+          </tr>
+          <tr>
+            <td><strong>Flux (4a)</strong></td>
+            <td>Adaptateur JS → Fichiers locaux (VM DEV)</td>
+            <td><code>fetch('registre-ia.json')</code> + <code>localStorage</code></td>
+            <td>Isolé sur la VM de développement (aucun impact M365).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. ENVIRONNEMENTS -->
+  <section id="envts" class="sec">
+    <div class="sec-head">
+      <h2>2. Topologie des <em>3 environnements</em></h2>
+      <p>Séparation stricte entre le maquettage rapide sur VM, la validation sur un site M365 de recette et l'exploitation en production.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Critère</th>
+            <th>DEV (VM Locale)</th>
+            <th>REC (Site M365 dédié)</th>
+            <th>PROD (Site M365 dédié)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hébergement</strong></td>
+            <td>VM de développement (serveur HTTP léger)</td>
+            <td>Collection de sites <code>/sites/RegistreIA-REC</code></td>
+            <td>Collection de sites <code>/sites/RegistreIA</code></td>
+          </tr>
+          <tr>
+            <td><strong>Source de données</strong></td>
+            <td>Fichiers <code>registre-ia.json</code> & <code>regles-ia.json</code></td>
+            <td>Liste SharePoint <code>RegistreIA</code> (jeu de test)</td>
+            <td>Liste SharePoint <code>RegistreIA</code> (données officielles)</td>
+          </tr>
+          <tr>
+            <td><strong>Custom Scripts</strong></td>
+            <td>Non applicable</td>
+            <td>Activé uniquement sur le site REC</td>
+            <td>Activé uniquement sur le site PROD</td>
+          </tr>
+          <tr>
+            <td><strong>Utilisateurs</strong></td>
+            <td>Développeurs / Équipe projet</td>
+            <td>Équipe projet + Testeurs métiers + Admins pilote</td>
+            <td>Tous les collaborateurs + Admins IA</td>
+          </tr>
+          <tr>
+            <td><strong>Finalité</strong></td>
+            <td>Développement UI, évolution du schéma JSON, tests locaux</td>
+            <td>Recette fonctionnelle, tests de droits, validation multi-admins</td>
+            <td>Service en production pour l'organisation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. PRÉREQUIS -->
+  <section id="prerequis" class="sec">
+    <div class="sec-head">
+      <h2>3. <em>Prérequis</em> techniques et organisationnels</h2>
+      <p>Actions indispensables avant le déploiement en recette et en production.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Prérequis Microsoft 365 / SharePoint (REC & PROD)</h3>
+        <ul>
+          <li><strong>Deux sites SharePoint dédiés :</strong> création des collections <code>REC</code> et <code>PROD</code> isolées des autres sites intranet.</li>
+          <li><strong>Activation des Custom Scripts :</strong> autorisation par l'admin SharePoint au niveau de chaque site dédié (<code>Set-SPOSite -DenyAddAndCustomizePages 0</code>) pour exécuter les pages HTML/JS.</li>
+          <li><strong>Groupes d'habilitations :</strong> création des groupes <em>Lecteurs Registre IA</em> (toute l'organisation) et <em>Admins Registre IA</em> (périmètre restreint).</li>
+          <li><strong>Liste <code>RegistreIA</code> :</strong> création des colonnes typées, activation de l'historique des versions (versioning) et rupture de l'héritage des droits.</li>
+          <li><strong>Isolation de la page Admin :</strong> permissions uniques sur <code>portail_administration_registre_ia.html</code> réservées aux <em>Admins Registre IA</em>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Prérequis Développement & Gouvernance (DEV)</h3>
+        <ul>
+          <li><strong>Serveur web local sur la VM :</strong> serveur HTTP simple (Python, Node ou Apache) pour exécuter <code>fetch()</code> sans blocage navigateur lié au protocole <code>file://</code>.</li>
+          <li><strong>Référentiel des statuts modifiables :</strong> validation métier de la liste des statuts autorisant l'édition par le demandeur (ex. uniquement <code>idee</code>).</li>
+          <li><strong>Schéma de données figé :</strong> correspondance exacte entre les attributs de <code>registre-ia.json</code> et les noms internes des colonnes SharePoint.</li>
+          <li><strong>Désignation des administrateurs :</strong> liste nominative des membres du groupe <em>Admins Registre IA</em> pour REC et PROD.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DESCRIPTION DE LA SOLUTION -->
+  <section id="solution" class="sec">
+    <div class="sec-head">
+      <h2>4. Description détaillée de <em>la solution</em></h2>
+      <p>Mécanismes clés garantissant la simplicité du POC tout en assurant la sécurité et l'intégrité des données.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Persistance hybride JSON / SharePoint</h3>
+        <ul>
+          <li>Chaque fiche système IA correspond à <strong>1 ligne dans la liste <code>RegistreIA</code></strong>.</li>
+          <li>Les champs structurés de filtrage (<code>Statut</code>, <code>Risque</code>, <code>Type</code>, <code>Service</code>, <code>Revue</code>) sont des colonnes SharePoint natives.</li>
+          <li>Les tableaux et historiques (<code>journal</code>, <code>historique</code>, <code>tags</code>, <code>stack</code>) sont sérialisés en JSON dans des colonnes texte multilignes.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Droits & Édition conditionnelle</h3>
+        <ul>
+          <li><strong>Sécurité native SharePoint :</strong> seuls les membres du groupe Admin ont le droit de modifier toutes les lignes de la liste et d'ouvrir la page Admin.</li>
+          <li><strong>Édition par l'auteur :</strong> activée sur la liste pour les éléments créés par l'utilisateur, couplée côté JS (et/ou Power Automate) au contrôle <code>Author == CurrentUser</code> <strong>et</strong> <code>Statut == "idee"</code>.</li>
+          <li>Dès la prise en charge par un admin (passage en <code>dev</code>, <code>pilote</code>, <code>prod</code>), la fiche devient en lecture seule pour le demandeur.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Concurrence 2 Admins simultanés</h3>
+        <ul>
+          <li><strong>Écriture granulaire :</strong> mise à jour ciblée sur l'ID de la fiche modifiée (<code>MERGE</code>), sans écraser l'ensemble du registre.</li>
+          <li><strong>Contrôle optimiste :</strong> mémorisation de <code>Modified</code> à l'ouverture de la fiche et vérification avant sauvegarde.</li>
+          <li>En cas de modification concurrente détectée, l'enregistrement est bloqué avec invitation à recharger la fiche pour éviter toute perte de saisie.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PÉRIMÈTRE -->
+  <section id="perimetre" class="sec">
+    <div class="sec-head">
+      <h2>5. Périmètre fonctionnel & <em>hors périmètre</em></h2>
+      <p>Clarification des capacités livrées et des exclusions volontaires pour tenir le budget POC.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card scope-in">
+        <h3>Ce que la solution permet (Inclus)</h3>
+        <ul>
+          <li><strong>Consultation temps réel :</strong> catalogue, recherche avancée, tableaux de bord dynamiques, points d'attention et page doctrine.</li>
+          <li><strong>Dépôt de demandes :</strong> formulaire de création accessible aux collaborateurs avec mise à jour possible tant que la demande est au stade initial.</li>
+          <li><strong>Administration multi-admins :</strong> gestion du cycle de vie complet, qualification AI Act, journalisation d'audit et détection des conflits d'édition.</li>
+          <li><strong>Traçabilité & Réversibilité :</strong> historique des versions natif SharePoint et exports complets en <strong>JSON</strong> et <strong>CSV</strong> (compatibles avec la VM DEV).</li>
+        </ul>
+      </div>
+
+      <div class="card scope-out">
+        <h3>Ce qui est hors périmètre</h3>
+        <ul>
+          <li><strong>Développement SPFx lourd :</strong> pas de packaging <code>.sppkg</code> ni de déploiement dans l'App Catalog global du tenant.</li>
+          <li><strong>Infrastructure serveur externe :</strong> aucun serveur Apache, PHP ou base SQL dédié provisionné en REC/PROD en dehors de Microsoft 365.</li>
+          <li><strong>Exécution des modèles d'IA :</strong> l'outil cartographie et gouverne les systèmes IA mais n'héberge ni n'exécute aucun modèle.</li>
+          <li><strong>GED / Archivage probant :</strong> pas de stockage massif de pièces jointes binaires (référencement par liens URL uniquement).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DÉMARCHE -->
+  <section id="demarche" class="sec">
+    <div class="sec-head">
+      <h2>6. Démarche de <em>mise en œuvre</em></h2>
+      <p>Progression en 4 phases de la VM de développement jusqu'à la mise en production sur Microsoft 365.</p>
+    </div>
+
+    <div class="roadmap">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <span class="env-tag">Environnement DEV (VM)</span>
+        <h3>Finalisation POC & Adaptateur</h3>
+        <p>Stabiliser les écrans HTML/JS sur la VM avec <code>registre-ia.json</code> et centraliser tous les accès aux données dans <code>data-adapter.js</code>.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <span class="env-tag">Environnement REC (M365)</span>
+        <h3>Provisionnement Site & Droits</h3>
+        <p>Créer le site <code>RegistreIA-REC</code>, activer les Custom Scripts sur ce site, créer les groupes (Lecteurs / Admins), la liste <code>RegistreIA</code> et les permissions.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <span class="env-tag">Basculer en mode SharePoint</span>
+        <h3>Branchement API & Recette</h3>
+        <p>Déployer les fichiers dans <code>SiteAssets</code>, connecter l'API REST SharePoint et dérouler les tests (droits <code>403</code>, édition auteur/statut, conflit 2 admins).</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <span class="env-tag">Environnement PROD (M365)</span>
+        <h3>Déploiement & Ouverture</h3>
+        <p>Répliquer la configuration validée sur le site <code>RegistreIA</code> de production, importer le référentiel initial validé et ouvrir l'accès aux collaborateurs.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>Registre des Systèmes d'IA</b> — Dossier d'Architecture Technique (Hypothèse Microsoft 365 / SharePoint Online).
+</footer>
+
+<script>
+(function() {
+  const b = document.getElementById("bTheme");
+  const K = "registre-ia-theme";
+  const R = document.documentElement;
+  const apply = t => {
+    R.dataset.theme = t;
+    b.textContent = t === "dark" ? "☀" : "☾";
+    b.title = t === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
+  };
+  apply(R.dataset.theme === "dark" ? "dark" : "light");
+  b.onclick = () => {
+    const t = R.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(K, t); } catch (e) {}
+    apply(t);
+  };
+})();
+</script>
+</body>
+</html>

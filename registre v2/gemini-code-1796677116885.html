@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-POC Registre IA — SharePoint</title>
+<style>
+  :root { --bg:#f6f8f8; --card:#fff; --ink:#111; --mut:#5b6266; --line:#dfe4e7; --acc:#00a3ab; --soft:#e3f6f7; --err:#c0392b; --ok:#1c7c3f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14.5px/1.5 "Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; }
+  .pill { background:var(--soft); color:#00777d; padding:4px 12px; border-radius:999px; font-size:12.5px; font-weight:600; }
+  .pill.admin { background:#e8f6ee; color:var(--ok); }
+  main { max-width:1040px; margin:24px auto; padding:0 20px 60px; display:grid; gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  h2 { margin:0 0 12px; font-size:17px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  label { display:block; font-size:12.5px; font-weight:600; color:var(--mut); margin-bottom:4px; }
+  input, select, textarea { width:100%; border:1px solid var(--line); border-radius:8px; padding:7px 10px; font:inherit; color:var(--ink); background:#fff; }
+  textarea { min-height:64px; }
+  button { border:1px solid var(--acc); background:var(--acc); color:#fff; border-radius:8px; padding:7px 14px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  button:hover { filter:brightness(0.95); }
+  button.sec { background:#fff; color:var(--ink); border-color:var(--line); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-size:12px; text-transform:uppercase; }
+  .msg { padding:10px 14px; border-radius:10px; font-size:13.5px; display:none; }
+  .msg.ok { display:block; background:#e8f6ee; color:var(--ok); }
+  .msg.err { display:block; background:#fdeceb; color:var(--err); }
+  .sub { font-size:12px; color:var(--mut); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>Mini-POC Registre IA</strong> <span class="sub">— Liste <code>RegistreIA_POC</code></span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <span class="pill" id="who">Utilisateur : chargement…</span>
+    <span class="pill" id="roleBadge">Rôle : lecture / demande</span>
+    <button class="sec" id="btnRefresh" type="button">Actualiser</button>
+  </div>
+</header>
+
+<main>
+  <div id="msg" class="msg"></div>
+
+  <section class="card">
+    <h2>1. Créer une nouvelle demande (Statut initial : <code>idee</code>)</h2>
+    <form id="formCreate" class="grid">
+      <div><label>Nom du système *</label><input id="c_nom" required placeholder="Ex. Assistant dossier"></div>
+      <div><label>Service</label><input id="c_service" placeholder="Ex. RH, DSI"></div>
+      <div><label>Risque pressenti</label>
+        <select id="c_risque">
+          <option value="minimal">Minimal</option>
+          <option value="limite" selected>Limité</option>
+          <option value="eleve">Élevé</option>
+        </select>
+      </div>
+      <div><label>Propriétaire</label><input id="c_proprio" placeholder="Ex. Nom Prénom"></div>
+      <div style="grid-column:1/-1"><label>Description</label><textarea id="c_desc" placeholder="Finalité et contexte de la demande…"></textarea></div>
+      <div style="grid-column:1/-1"><button type="submit">Soumettre la demande</button></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>2. Liste des fiches</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code / Nom</th>
+          <th>Statut</th>
+          <th>Risque</th>
+          <th>Service / Propriétaire</th>
+          <th>Auteur & Maj</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="editBox" hidden>
+    <h2 id="editTitle">3. Édition de fiche</h2>
+    <form id="formEdit" class="grid">
+      <input type="hidden" id="e_id">
+      <input type="hidden" id="e_modified">
+      <div><label>Nom *</label><input id="e_nom" required></div>
+      <div><label>Service</label><input id="e_service"></div>
+      <div><label>Risque</label>
+        <select id="e_risque">
+          <option value="minimal">Minimal</option>
+          <option value="limite">Limité</option>
+          <option value="eleve">Élevé</option>
+        </select>
+      </div>
+      <div id="statutWrap">
+        <label>Statut (Admin uniquement)</label>
+        <select id="e_statut">
+          <option value="idee">idee</option>
+          <option value="dev">dev</option>
+          <option value="pilote">pilote</option>
+          <option value="prod">prod</option>
+          <option value="retire">retire</option>
+        </select>
+      </div>
+      <div style="grid-column:1/-1"><label>Description</label><textarea id="e_desc"></textarea></div>
+      <div style="grid-column:1/-1;display:flex;gap:8px;">
+        <button type="submit">Enregistrer</button>
+        <button type="button" class="sec" id="btnCancel">Annuler</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+const LIST_TITLE = "RegistreIA_POC";
+const ADMIN_GROUP = "Admins Registre IA";
+const STATUTS_MODIFIABLES_AUTEUR = ["idee"];
+
+let currentUser = null;
+let isAdmin = false;
+let items = [];
+
+const $ = s => document.querySelector(s);
+
+function notify(text, isErr = false) {
+  const el = $("#msg");
+  el.textContent = text;
+  el.className = "msg " + (isErr ? "err" : "ok");
+}
+
+function getSiteUrl() {
+  if (window._spPageContextInfo && _spPageContextInfo.webAbsoluteUrl) {
+    return _spPageContextInfo.webAbsoluteUrl;
+  }
+  const m = window.location.pathname.match(/^(\/sites\/[^/]+)/i);
+  return window.location.origin + (m ? m[1] : "");
+}
+
+async function getDigest(siteUrl) {
+  const res = await fetch(`${siteUrl}/_api/contextinfo`, {
+    method: "POST",
+    headers: { Accept: "application/json;odata=nometadata" }
+  });
+  if (!res.ok) throw new Error("Impossible d'obtenir le jeton FormDigest");
+  const j = await res.json();
+  return j.FormDigestValue;
+}
+
+async function initUserAndRole(siteUrl) {
+  const uRes = await fetch(`${siteUrl}/_api/web/currentuser?$select=Id,Title,Email,LoginName`, {
+    headers: { Accept: "application/json;odata=nometadata" }
+  });
+  currentUser = await uRes.json();
+  $("#who").textContent = `Utilisateur : ${currentUser.Title} (ID ${currentUser.Id})`;
+
+  const gRes = await fetch(`${siteUrl}/_api/web/currentuser/groups?$select=Title`, {
+    headers: { Accept: "application/json;odata=nometadata" }
+  });
+  const gData = await gRes.json();
+  isAdmin = (gData.value || []).some(g => g.Title === ADMIN_GROUP);
+
+  const badge = $("#roleBadge");
+  if (isAdmin) {
+    badge.textContent = `Rôle : Admin (${ADMIN_GROUP})`;
+    badge.classList.add("admin");
+  } else {
+    badge.textContent = "Rôle : Utilisateur (création + modif auteur si statut 'idee')";
+  }
+}
+
+async function loadItems() {
+  const siteUrl = getSiteUrl();
+  const url = `${siteUrl}/_api/web/lists/getbytitle('${LIST_TITLE}')/items` +
+    `?$select=Id,Title,CodeIA,Statut,Risque,Service,Proprietaire,Description,JournalJson,Modified,AuthorId,Author/Title` +
+    `&$expand=Author&$orderby=Id desc&$top=200`;
+
+  const res = await fetch(url, { headers: { Accept: "application/json;odata=nometadata" } });
+  if (!res.ok) {
+    notify(`Erreur lecture liste (${res.status}) : vérifiez que '${LIST_TITLE}' existe et que les Custom Scripts sont actifs.`, true);
+    return;
+  }
+  const data = await res.json();
+  items = data.value || [];
+  renderTable();
+}
+
+function canEditItem(it) {
+  if (isAdmin) return true;
+  const isAuthor = currentUser && it.AuthorId === currentUser.Id;
+  const statutOk = STATUTS_MODIFIABLES_AUTEUR.includes((it.Statut || "").toLowerCase());
+  return Boolean(isAuthor && statutOk);
+}
+
+function renderTable() {
+  $("#tbody").innerHTML = items.map(it => {
+    const editable = canEditItem(it);
+    const authorName = it.Author?.Title || `ID ${it.AuthorId || "?"}`;
+    return `
+      <tr>
+        <td><strong>${esc(it.Title)}</strong><div class="sub">${esc(it.CodeIA || `SP-${it.Id}`)}</div></td>
+        <td><code>${esc(it.Statut || "idee")}</code></td>
+        <td>${esc(it.Risque || "—")}</td>
+        <td>${esc(it.Service || "—")}<div class="sub">${esc(it.Proprietaire || "")}</div></td>
+        <td>${esc(authorName)}<div class="sub">${new Date(it.Modified).toLocaleString("fr-FR")}</div></td>
+        <td>
+          <button type="button" class="sec" onclick="startEdit(${it.Id})" ${editable ? "" : "disabled"}
+            title="${editable ? "Modifier la fiche" : "Modification réservée aux admins ou à l'auteur si statut 'idee'"}">
+            ${editable ? "Modifier" : "Verrouillé"}
+          </button>
+        </td>
+      </tr>`;
+  }).join("") || `<tr><td colspan="6" class="sub">Aucune fiche dans ${LIST_TITLE}.</td></tr>`;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+$("#formCreate").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const siteUrl = getSiteUrl();
+    const digest = await getDigest(siteUrl);
+    const code = "IA-" + String(Date.now()).slice(-4);
+    const journal = [{ date: new Date().toISOString(), par: currentUser.Title, action: "Création demande" }];
+
+    const res = await fetch(`${siteUrl}/_api/web/lists/getbytitle('${LIST_TITLE}')/items`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json;odata=nometadata",
+        "Content-Type": "application/json;odata=nometadata",
+        "X-RequestDigest": digest
+      },
+      body: JSON.stringify({
+        Title: $("#c_nom").value.trim(),
+        CodeIA: code,
+        Statut: "idee",
+        Risque: $("#c_risque").value,
+        Service: $("#c_service").value.trim(),
+        Proprietaire: $("#c_proprio").value.trim(),
+        Description: $("#c_desc").value.trim(),
+        JournalJson: JSON.stringify(journal)
+      })
+    });
+    if (!res.ok) throw new Error(`Échec création (${res.status})`);
+    e.target.reset();
+    notify(`Demande ${code} créée avec succès.`);
+    await loadItems();
+  } catch (err) {
+    notify(err.message, true);
+  }
+});
+
+window.startEdit = function(id) {
+  const it = items.find(x => x.Id === id);
+  if (!it || !canEditItem(it)) return;
+  $("#editBox").hidden = false;
+  $("#editTitle").textContent = `3. Édition de : ${it.Title} (${it.CodeIA || `SP-${it.Id}`})`;
+  $("#e_id").value = it.Id;
+  $("#e_modified").value = it.Modified;
+  $("#e_nom").value = it.Title || "";
+  $("#e_service").value = it.Service || "";
+  $("#e_risque").value = it.Risque || "limite";
+  $("#e_statut").value = it.Statut || "idee";
+  $("#e_desc").value = it.Description || "";
+  $("#statutWrap").hidden = !isAdmin;
+  $("#editBox").scrollIntoView({ behavior: "smooth" });
+};
+
+$("#btnCancel").addEventListener("click", () => { $("#editBox").hidden = true; });
+
+$("#formEdit").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const id = Number($("#e_id").value);
+    const loadedModified = $("#e_modified").value;
+    const it = items.find(x => x.Id === id);
+    if (!it || !canEditItem(it)) throw new Error("Action non autorisée.");
+
+    const siteUrl = getSiteUrl();
+
+    // Contrôle de conflit : relecture de la version courante sur SharePoint
+    const checkRes = await fetch(
+      `${siteUrl}/_api/web/lists/getbytitle('${LIST_TITLE}')/items(${id})?$select=Id,Modified,Statut,JournalJson`,
+      { headers: { Accept: "application/json;odata=nometadata" } }
+    );
+    const fresh = await checkRes.json();
+    if (fresh.Modified !== loadedModified) {
+      throw new Error("Conflit détecté : cette fiche a été modifiée par quelqu'un d'autre entre-temps. Cliquez sur Actualiser avant de réessayer.");
+    }
+    if (!isAdmin && !STATUTS_MODIFIABLES_AUTEUR.includes((fresh.Statut || "").toLowerCase())) {
+      throw new Error("Le statut de la fiche a changé : la modification par l'auteur n'est plus autorisée.");
+    }
+
+    let journal = [];
+    try { journal = JSON.parse(fresh.JournalJson || "[]"); } catch {}
+    journal.push({
+      date: new Date().toISOString(),
+      par: currentUser.Title,
+      action: isAdmin ? `MAJ Admin (statut: ${$("#e_statut").value})` : "MAJ Auteur (statut: idee)"
+    });
+
+    const digest = await getDigest(siteUrl);
+    const payload = {
+      Title: $("#e_nom").value.trim(),
+      Service: $("#e_service").value.trim(),
+      Risque: $("#e_risque").value,
+      Description: $("#e_desc").value.trim(),
+      JournalJson: JSON.stringify(journal)
+    };
+    if (isAdmin) payload.Statut = $("#e_statut").value;
+
+    const upRes = await fetch(`${siteUrl}/_api/web/lists/getbytitle('${LIST_TITLE}')/items(${id})`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json;odata=nometadata",
+        "Content-Type": "application/json;odata=nometadata",
+        "X-RequestDigest": digest,
+        "IF-MATCH": "*",
+        "X-HTTP-Method": "MERGE"
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!upRes.ok) throw new Error(`Échec mise à jour (${upRes.status})`);
+
+    $("#editBox").hidden = true;
+    notify("Fiche enregistrée.");
+    await loadItems();
+  } catch (err) {
+    notify(err.message, true);
+  }
+});
+
+$("#btnRefresh").addEventListener("click", loadItems);
+
+(async function boot() {
+  try {
+    const siteUrl = getSiteUrl();
+    await initUserAndRole(siteUrl);
+    await loadItems();
+  } catch (err) {
+    notify("Erreur d'initialisation : " + err.message, true);
+  }
+})();
+</script>
+</body>
+</html>

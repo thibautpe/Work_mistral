@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice — Registre IA</title>
+<script>
+try {
+  var _t = localStorage.getItem("registre-ia-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = _t;
+} catch (e) {}
+</script>
+<style>
+:root {
+  --acc: #00a3ab;
+  --acc-soft: rgba(0, 163, 171, 0.14);
+  --bg-page: #eef1f2;
+  --paper: #ffffff;
+  --ink: #111111;
+  --mut: #5b6266;
+  --line: #d9dee1;
+  --soft: #e3f6f7;
+  --code-bg: #f1f4f5;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --acc: #00a3ab;
+  --acc-soft: rgba(0, 163, 171, 0.22);
+  --bg-page: #0f1316;
+  --paper: #171c20;
+  --ink: #e8ecee;
+  --mut: #9aa4aa;
+  --line: #2c353b;
+  --soft: #12363a;
+  --code-bg: #232a30;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--ink);
+  font: 13px/1.45 "Gilroy", "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 14px auto;
+  background: var(--paper);
+  padding: 13mm 15mm 9mm;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+h1 {
+  font-weight: 300;
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+h1 em {
+  font-style: normal;
+  color: var(--acc);
+  font-weight: 600;
+}
+h2 {
+  font-size: 16px;
+  margin: 20px 0 6px;
+  color: var(--acc);
+}
+.lead {
+  color: var(--mut);
+  margin: 4px 0 0;
+}
+.logo {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+.logo i {
+  color: var(--acc);
+  font-style: normal;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+  margin: 6px 0;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+  transition: background-color 0.18s ease, border-color 0.25s ease;
+}
+th {
+  background: var(--soft);
+}
+tbody tr, tr {
+  transition: background-color 0.16s ease;
+}
+tr:hover td {
+  background: var(--acc-soft);
+}
+
+code {
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  transition: background-color 0.25s ease;
+}
+
+ol, ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+li {
+  margin-bottom: 2px;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--paper);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+.box:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc);
+  box-shadow: 0 6px 18px rgba(0, 163, 171, 0.12);
+}
+.box h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.foot {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--mut);
+}
+
+svg {
+  overflow: visible;
+}
+svg text {
+  font-family: inherit;
+  fill: var(--ink);
+}
+svg rect, svg line, svg path {
+  transition: stroke 0.2s ease, fill 0.2s ease, opacity 0.3s ease;
+}
+
+/* Animations inspirées du registre */
+@keyframes registreEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseFlow {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dashTravel {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.anim-ready .page {
+  animation: registreEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-ready .page:nth-of-type(2) {
+  animation-delay: 0.08s;
+}
+
+.anim-ready .anim-stagger {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.anim-ready .anim-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-ready svg line[marker-end] {
+  stroke-dasharray: 7 4;
+  animation: dashTravel 1.3s linear infinite, pulseFlow 2.4s ease-in-out infinite;
+}
+
+/* Contrôle discret flottant hors impression */
+.notice-ctrl {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+}
+.notice-ctrl button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: 600 12px/1 inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.notice-ctrl button:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+  background: var(--acc-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .anim-ready .anim-stagger {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .notice-ctrl {
+    display: none !important;
+  }
+  .page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    width: auto;
+    background: #fff !important;
+  }
+  .page:last-child {
+    break-after: auto;
+  }
+  .anim-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  svg line[marker-end] {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="notice-ctrl" aria-label="Options d'affichage">
+  <button id="bTheme" type="button" title="Basculer mode clair / sombre">☾</button>
+  <button id="bReplay" type="button" title="Rejouer l'animation">↻ Rejouer</button>
+  <button id="bPrint" type="button" title="Imprimer ou exporter en PDF">Imprimer</button>
+</div>
+<section class="page"><div class="logo">REGISTRE<i>.</i>IA</div><h1>Notice de la <em>solution</em></h1><p class="lead">Un portail d’administration pour tenir le registre des systèmes d’IA, un portail de consultation pour le lire et l’analyser. Aucun serveur : tout passe par des fichiers.</p>
+<h2>1. Les deux pages</h2><div class="cols"><div class="box"><h3>portail_administration_registre_ia.html — Portail admin</h3><p>Saisie et suivi des systèmes (statut, risque, AIPD, doctrine, historique). Publie le registre dans un dossier partagé.</p></div><div class="box"><h3>portail_consultation_registre_ia.html — Portail de consultation</h3><p>Lecture seule : tableau de bord dynamique, catalogue, points d’attention, doctrine. Relit le registre publié.</p></div></div>
+<h2>2. Flux entre les deux pages</h2>
+<svg viewBox="0 0 700 250" width="100%" role="img" aria-label="Flux : le portail admin publie des fichiers dans le dossier de publication, lus par le portail de consultation">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#00a3ab"/></marker></defs>
+<rect x="8" y="70" width="170" height="90" rx="12" fill="#e3f6f7" stroke="#00a3ab"/><text x="93" y="94" text-anchor="middle" font-weight="700" font-size="11.5">portail_administration_</text><text x="93" y="110" text-anchor="middle" font-weight="700" font-size="11.5">registre_ia.html</text><text x="93" y="128" text-anchor="middle" font-size="12">Portail admin</text><text x="93" y="145" text-anchor="middle" font-size="11" fill="#5b6266">saisie · publication</text>
+<rect x="258" y="40" width="190" height="150" rx="12" fill="#fff" stroke="#5b6266" stroke-dasharray="5 4"/><text x="353" y="62" text-anchor="middle" font-weight="700" font-size="13">Dossier de publication</text>
+<text x="353" y="90" text-anchor="middle" font-size="12">registre-ia.json</text><text x="353" y="110" text-anchor="middle" font-size="12">registre-ia.js</text><text x="353" y="130" text-anchor="middle" font-size="12">backups/registre-ia-…json</text><text x="353" y="160" text-anchor="middle" font-size="12">regles-ia.json (optionnel)</text>
+<rect x="528" y="70" width="164" height="90" rx="12" fill="#e3f6f7" stroke="#00a3ab"/><text x="610" y="94" text-anchor="middle" font-weight="700" font-size="11.5">portail_consultation_</text><text x="610" y="110" text-anchor="middle" font-weight="700" font-size="11.5">registre_ia.html</text><text x="610" y="128" text-anchor="middle" font-size="12">Portail de consultation</text><text x="610" y="145" text-anchor="middle" font-size="11" fill="#5b6266">lecture seule</text>
+<line x1="180" y1="115" x2="256" y2="115" stroke="#00a3ab" stroke-width="2.5" marker-end="url(#a)"/><text x="218" y="105" text-anchor="middle" font-size="11" fill="#00a3ab">① Publier</text>
+<line x1="526" y1="115" x2="450" y2="115" stroke="#00a3ab" stroke-width="2.5" marker-end="url(#a)"/><text x="488" y="105" text-anchor="middle" font-size="11" fill="#00a3ab">② Lit</text>
+<text x="350" y="228" text-anchor="middle" font-size="11.5" fill="#5b6266">Sens des données : admin → dossier → consultation. La consultation n’écrit jamais dans le registre.</text></svg>
+<h2>3. Fonctionnement pas à pas</h2><ol><li>Dans le portail admin, saisir ou modifier les systèmes ; les données restent d’abord dans le navigateur.</li><li><b>Dossier de publication</b> : choisir une fois le dossier qui contient les deux pages.</li><li><b>Publier</b> : l’ancien <code>registre-ia.json</code> est sauvegardé dans <code>backups/</code>, puis <code>registre-ia.json</code> et <code>registre-ia.js</code> sont réécrits. Une fenêtre de contrôle liste d’abord les systèmes ajoutés, modifiés et supprimés.</li><li>Le portail de consultation charge ces fichiers à l’ouverture ou au clic sur <b>Actualiser</b> ; la ligne « Fichier chargé » indique la source utilisée.</li><li>Les règles des points d’attention peuvent être partagées via <code>regles-ia.json</code> placé dans le même dossier.</li></ol>
+<h2>4. Fonctions clés</h2><div class="cols"><div class="box"><h3>Portail admin</h3><ul><li>Complétude des fiches et champs requis selon le statut</li><li>Mises à jour groupées : date de revue, « marquer comme revu » selon le risque, statut, risque, propriétaire…, avec annulation</li><li>Contrôle des changements avant publication</li></ul></div><div class="box"><h3>Portail de consultation</h3><ul><li>Tableau de bord dynamique (glisser-déposer), vues épinglées, lien de vue, export PDF</li><li>Relance des propriétaires par e-mail</li><li>Comparaison avec une version précédente</li></ul></div></div>
+<p class="foot">Page 1 / 2 — Le fichier <code>.js</code> existe pour les pages ouvertes en local (file://), où le navigateur interdit de lire un JSON voisin.</p></section>
+<section class="page"><div class="logo">REGISTRE<i>.</i>IA</div><h1>Fichiers <em>lus et créés</em></h1><p class="lead">Pour chaque page : ce qu’elle lit, ce qu’elle écrit, et ce qu’elle garde dans le navigateur.</p>
+<h2>portail_administration_registre_ia.html — Portail admin</h2><table><tr><th style="width:90px">Action</th><th>Fichier / stockage</th><th>Détail</th></tr>
+<tr><td>Lit</td><td><code>registre-ia.json</code> (Importer JSON)</td><td>Reprise d’un registre exporté ou publié.</td></tr>
+<tr><td>Écrit</td><td><code>registre-ia.json</code></td><td>Registre publié (schéma <code>registre-ia/v1</code>) : systèmes, référentiels, dates, auteur.</td></tr>
+<tr><td>Écrit</td><td><code>registre-ia.js</code></td><td>Même contenu en <code>window.REGISTRE_IA=…</code>, pour l’ouverture en local.</td></tr>
+<tr><td>Écrit</td><td><code>backups/registre-ia-AAAAMMJJ-….json</code></td><td>Sauvegarde horodatée de la version précédente, à chaque publication.</td></tr>
+<tr><td>Écrit</td><td><code>registre-ia-AAAA-MM-JJ.json / .csv</code></td><td>Exports manuels (téléchargements), sans publication.</td></tr>
+<tr><td>Navigateur</td><td><code>registre-ia-v1</code>, <code>registre-ia-meta</code>, <code>registre-ia-freq</code>, <code>registre-ia-theme</code>, IndexedDB <code>registre-ia-pub</code></td><td>Données de travail, métadonnées, thème, dossier de publication mémorisé.</td></tr></table>
+<h2>portail_consultation_registre_ia.html — Portail de consultation</h2><table><tr><th style="width:90px">Action</th><th>Fichier / stockage</th><th>Détail</th></tr>
+<tr><td>Lit</td><td><code>registre-ia.json</code></td><td>Source principale, dans le même dossier (ou <code>?src=</code>). Repli : <code>registre-ia.js</code>, puis fichier mémorisé, puis copie locale.</td></tr>
+<tr><td>Lit</td><td><code>regles-ia.json</code></td><td>Règles partagées des points d’attention (ou <code>?regles=</code>). Optionnel.</td></tr>
+<tr><td>Lit</td><td>Fichier JSON choisi à la demande</td><td>« Comparer avec une version » (ex. un fichier de <code>backups/</code>) : lecture seule.</td></tr>
+<tr><td>Écrit</td><td><code>registre-ia-requete.csv</code></td><td>Export CSV du résultat de la recherche du catalogue.</td></tr>
+<tr><td>Écrit</td><td><code>regles-ia.json</code></td><td>Export des règles personnelles, à déposer dans le dossier pour les partager.</td></tr>
+<tr><td>Navigateur</td><td><code>consultation-ia-cache</code>, <code>consultation-ia-regles</code>, <code>consultation-ia-pins</code>, IndexedDB <code>consultation-ia</code>, <code>registre-ia-theme</code></td><td>Dernière copie, règles et vues épinglées personnelles, dernier fichier ouvert, thème partagé.</td></tr></table>
+<h2>Aide intégrée</h2><p>Chaque page propose un bouton <b>? Aide</b> dans la barre du haut : un volet latéral résume les fonctions de la page et renvoie vers cette notice.</p>
+<p class="foot">Page 2 / 2 — Imprimer depuis le navigateur (format A4) pour obtenir ces deux pages.</p></section>
+<script>
+(function() {
+  const root = document.documentElement;
+  const bTheme = document.getElementById("bTheme");
+  const bReplay = document.getElementById("bReplay");
+  const bPrint = document.getElementById("bPrint");
+  const THEME_KEY = "registre-ia-theme";
+
+  function applyTheme(t) {
+    root.dataset.theme = t;
+    bTheme.textContent = t === "dark" ? "☀" : "☾";
+    bTheme.setAttribute("aria-label", t === "dark" ? "Passer en mode clair" : "Passer en mode sombre");
+  }
+  applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+
+  bTheme.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+
+  bPrint.addEventListener("click", () => window.print());
+
+  const targets = document.querySelectorAll(".page h1, .page .lead, .page h2, .page .cols, .page ol, .page ul, .page table, .page svg, .page .foot");
+  targets.forEach((el, idx) => {
+    el.classList.add("anim-stagger");
+    el.style.transitionDelay = Math.min(idx * 35, 350) + "ms";
+  });
+
+  root.classList.add("anim-ready");
+
+  function revealAll() {
+    targets.forEach(el => el.classList.add("is-visible"));
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    targets.forEach(el => io.observe(el));
+    requestAnimationFrame(() => {
+      targets.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.96) el.classList.add("is-visible");
+      });
+    });
+  } else {
+    revealAll();
+  }
+
+  bReplay.addEventListener("click", () => {
+    targets.forEach(el => {
+      el.classList.remove("is-visible");
+      el.style.transition = "none";
+    });
+    void root.offsetWidth;
+    targets.forEach((el, idx) => {
+      el.style.transition = "";
+      el.style.transitionDelay = Math.min(idx * 30, 300) + "ms";
+    });
+    requestAnimationFrame(() => {
+      targets.forEach(el => el.classList.add("is-visible"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
