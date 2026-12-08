@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registre IA – Variantes de navigation</title>
+<meta name="claude:search" content="Maquette d’un registre des systèmes d’intelligence artificielle avec quatre variantes de navigation : barre haute, barre latérale, dock flottant et vue scindée avec palette de commandes. Palette turquoise et vert, mode clair et sombre, liste de suivi et formulaire de création.">
+<style>
+:root{--bg:#f6f9f9;--card:#fff;--ink:#14212b;--mut:#5d6b76;--line:#e1e9ea;--a:#00b5b8;--a2:#5ddc94;--soft:#e3f7f7;--hdr:rgba(255,255,255,.88);--sh:0 8px 30px rgba(0,60,70,.08);--ok:#1f9d63;--okb:#e0f6ea;--wr:#b7791f;--wrb:#fdf1d8;--hi:#d9480f;--hib:#ffe8dc;--ko:#c0243b;--kob:#fde1e5;--info:#2563eb;--infob:#e4ecff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0e1519;--card:#16212a;--ink:#e8f1f3;--mut:#93a4ae;--line:#25343f;--a:#26d0d3;--soft:#12353a;--hdr:rgba(14,21,25,.88);--sh:0 8px 30px rgba(0,0,0,.4);--okb:#123a28;--ok:#5ddc94;--wrb:#3d3012;--wr:#f2c260;--hib:#40200f;--hi:#ff9a62;--kob:#401720;--ko:#ff7d92;--infob:#172a52;--info:#8fb0ff;color-scheme:dark}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100%;padding-top:env(safe-area-inset-top,0px);transition:background .25s,color .25s}
+.blob{position:fixed;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a));opacity:.15;z-index:0;pointer-events:none;width:420px;height:420px;right:-120px;top:-100px}
+#hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hdr);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 24px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:20px;white-space:nowrap}.logo i{color:var(--a);font-style:normal}.logo .sm{display:none}
+#nav{display:flex;gap:4px;margin:0 auto}
+#nav button{background:none;border:0;color:var(--ink);font:inherit;font-weight:500;padding:8px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+#nav button.on{color:var(--a);background:var(--soft)}#nav b{display:none;font-weight:400;font-size:19px}
+.hr{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--a);background:var(--a);color:#042a2c;font:inherit;font-weight:600;padding:9px 18px;border-radius:99px;cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,181,184,.35)}.btn.o{background:none;color:var(--ink);border-color:var(--line)}.btn.o:hover{border-color:var(--a);box-shadow:none}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+main{position:relative;z-index:1;max-width:1180px;margin:auto;padding:28px 20px 60px}
+h1{font-size:clamp(24px,4vw,32px);font-weight:500;margin:0 0 6px}h1 em{color:var(--a);font-style:normal}.sub{color:var(--mut);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:16px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}.kpi b{display:block;font-size:28px;font-weight:600}.kpi span{color:var(--mut);font-size:13px}
+.kpi.hero{background:linear-gradient(135deg,var(--a),#00969a);color:#fff;border:0}.kpi.hero span{color:#e0fbfb}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}
+.tools input{flex:1;min-width:200px;border-radius:99px}.tools select{width:auto;border-radius:99px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}.chip.on{background:var(--a);border-color:var(--a);color:#042a2c;font-weight:600}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:600;padding:10px 14px}
+td{padding:13px 14px;border-top:1px solid var(--line)}tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover,tbody tr.sel{background:var(--soft)}
+.nm{font-weight:600}.nm small{display:block;font-weight:400;color:var(--mut)}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{background:var(--okb);color:var(--ok)}.t-wr{background:var(--wrb);color:var(--wr)}.t-hi{background:var(--hib);color:var(--hi)}.t-ko{background:var(--kob);color:var(--ko)}.t-in{background:var(--infob);color:var(--info)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--a);font-size:12px;font-weight:700;margin-right:8px}
+.empty{display:none;text-align:center;color:var(--mut);padding:26px}.foot{color:var(--mut);font-size:13px;padding-top:12px}
+#cg{display:none;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cd{padding:18px;border:1px solid var(--line);border-top:4px solid var(--a);border-radius:20px;background:var(--card);box-shadow:var(--sh);cursor:pointer;transition:.2s}.cd:hover{transform:translateY(-3px);border-color:var(--a)}
+.cd h3{margin:0;font-size:16px}.cd p{margin:2px 0 12px;color:var(--mut);font-size:13px}.cd .l{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--mut)}
+/* form */
+#v-new h2{margin:0;font-size:20px;font-weight:600}#v-new h2 i{color:var(--a);font-style:normal}
+.fh{display:flex;justify-content:space-between;align-items:start;margin-bottom:16px}.x2{display:none}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}label sup{color:var(--ko)}textarea{min-height:70px;resize:vertical}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.risk label{margin:0;cursor:pointer}.risk input{display:none}
+.risk div{border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-weight:600;transition:.15s}.risk small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.risk input:checked+div{border-color:var(--a);background:var(--soft);box-shadow:0 0 0 3px var(--soft)}
+.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+#det{display:none}#det h2{margin:0}#det .kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}#det small{color:var(--mut);display:block;font-size:12px}
+#bd{position:fixed;inset:0;background:rgba(5,25,30,.45);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:99px;opacity:0;transition:.3s;z-index:120;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* sélecteur de variante */
+#vs{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:100;display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-size:12px}
+#vs button{border:0;background:none;color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-weight:600}#vs button.on{background:var(--a);color:#042a2c}
+/* palette */
+#pl{position:fixed;inset:0;z-index:110;display:none;justify-content:center;padding-top:14vh;background:rgba(5,25,30,.5)}#pl.on{display:flex}
+.pb{width:min(560px,92vw);height:fit-content;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:12px}
+.pb ul{list-style:none;margin:10px 0 0;padding:0;max-height:300px;overflow:auto}.pb li{padding:10px 14px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between}.pb li:first-child,.pb li:hover{background:var(--soft)}.pb li small{color:var(--mut)}
+/* A : barre haute */
+[data-v=a][data-s=new] #v-list,[data-v=a] #det{display:none}[data-v=a] #v-new{max-width:760px;margin:auto}
+[data-v=a] .x2{display:inline-flex}
+/* B : latérale + tiroir */
+[data-v=b]{padding-left:250px}
+[data-v=b] #hd{position:fixed;left:0;top:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;padding:calc(26px + env(safe-area-inset-top,0px)) 16px 22px;background:linear-gradient(170deg,var(--a),#007f86);border:0;backdrop-filter:none;gap:6px}
+[data-v=b] .logo{color:#fff;padding:0 10px}[data-v=b] .logo i{color:var(--a2)}
+[data-v=b] #nav{flex-direction:column;margin:18px 0 0;gap:6px}[data-v=b] #nav button{display:flex;gap:12px;align-items:center;color:#fff;text-align:left;padding:11px 14px;border-radius:14px}
+[data-v=b] #nav button.on{background:rgba(255,255,255,.22);color:#fff}[data-v=b] #nav b{display:inline}[data-v=b] .hr{margin-top:auto}[data-v=b] .hr .ic{background:rgba(255,255,255,.18);border:0;color:#fff}
+[data-v=b] #vs{top:14px}
+[data-v=b] #v-new,[data-v=c] #v-new{position:fixed;z-index:60;overflow:auto;opacity:0;pointer-events:none;transition:.3s}
+[data-v=b] #v-new{top:0;right:0;bottom:0;width:min(470px,100%);border-radius:24px 0 0 24px;transform:translateX(40px)}
+[data-v=b][data-s=new] #v-new,[data-v=c][data-s=new] #v-new{opacity:1;pointer-events:auto;transform:none}
+[data-v=b][data-s=new] #bd,[data-v=c][data-s=new] #bd{opacity:1;pointer-events:auto}
+/* C : dock + cartes + modale */
+[data-v=c] #hd{backdrop-filter:none}[data-v=c] main{padding-bottom:120px}[data-v=c] .tw,[data-v=c] .hr .btn{display:none}[data-v=c] #cg{display:grid}
+[data-v=c] #nav{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);margin:0;background:var(--hdr);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px;box-shadow:var(--sh);z-index:50}
+[data-v=c] #nav button{display:flex;flex-direction:column;align-items:center;font-size:12px;padding:6px 22px;gap:0}[data-v=c] #nav b{display:block}
+[data-v=c] #v-new{left:50%;top:50%;width:min(620px,94vw);max-height:86vh;transform:translate(-50%,-46%)}[data-v=c][data-s=new] #v-new{transform:translate(-50%,-50%)}
+/* D : split + rail sombre + palette */
+[data-v=d]{padding-left:78px}[data-v=d] #vs{top:14px}
+[data-v=d] #hd{position:fixed;left:0;top:0;bottom:0;width:78px;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 10px 20px;background:#1d2124;border:0;backdrop-filter:none;gap:10px;align-items:center}
+[data-v=d] .logo{color:#fff}[data-v=d] .logo .lg{display:none}[data-v=d] .logo .sm{display:inline}
+[data-v=d] #nav{flex-direction:column;margin:14px 0 0}[data-v=d] #nav button{width:48px;height:48px;padding:0;color:#cfd8dc;border-radius:14px}[data-v=d] #nav button.on{background:var(--a);color:#042a2c}
+[data-v=d] #nav b{display:block}[data-v=d] #nav span{display:none}[data-v=d] .hr{margin-top:auto;flex-direction:column}[data-v=d] .hr .btn{display:none}[data-v=d] .hr .ic{background:#2a3035;border:0;color:#fff}
+[data-v=d] main{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
+[data-v=d] #det,[data-v=d] #v-new{grid-column:2;grid-row:1;position:sticky;top:20px}[data-v=d] #det{display:block}
+[data-v=d][data-s=new] #det,[data-v=d][data-s=list] #v-new{display:none}[data-v=d] .xc{display:none}
+</style>
+</head>
+<body data-v="a" data-s="list">
+<div class="blob"></div>
+<header id="hd">
+  <div class="logo"><span class="lg">REGISTRE<i>.</i>IA</span><span class="sm">R<i>.</i></span></div>
+  <nav id="nav">
+    <button data-a="list"><b>▦</b><span>Suivi</span></button>
+    <button data-a="new"><b>＋</b><span>Nouveau</span></button>
+    <button data-a="k"><b>⌕</b><span>Rechercher</span></button>
+  </nav>
+  <div class="hr"><button class="btn" data-a="new">+ Déclarer un système</button><button class="ic" id="th" aria-label="Changer de thème">☾</button></div>
+</header>
+<div id="vs" title="Variantes de navigation"><button data-n="a">A · Haute</button><button data-n="b">B · Latérale</button><button data-n="c">C · Dock</button><button data-n="d">D · Split</button></div>
+<div id="bd"></div>
+<main>
+<section id="v-list">
+  <h1>Suivi du <em>registre</em> des systèmes IA</h1>
+  <p class="sub">Vue d’ensemble, niveaux de risque et prochaines revues · Mise à jour : 08/12/2026 à 09:42</p>
+  <div class="kpis">
+    <div class="kpi hero"><b id="k1">0</b><span>Systèmes déclarés</span></div>
+    <div class="kpi"><b id="k2">0</b><span>En production</span></div>
+    <div class="kpi"><b id="k3" style="color:var(--hi)">0</b><span>Risque élevé</span></div>
+    <div class="kpi"><b id="k4" style="color:var(--wr)">0</b><span>Revue à planifier</span></div>
+  </div>
+  <div class="card">
+    <div class="tools"><input id="q" placeholder="Rechercher un système, un propriétaire…"><select id="fs"><option value="">Tous les statuts</option><option>Idée</option><option>En évaluation</option><option>En production</option><option>Retiré</option></select></div>
+    <div class="chips" id="chips"><button class="chip on" data-r="">Tous</button><button class="chip" data-r="Minimal">Minimal</button><button class="chip" data-r="Limité">Limité</button><button class="chip" data-r="Élevé">Élevé</button><button class="chip" data-r="Interdit">Interdit</button></div>
+    <div class="tw"><table><thead><tr><th>Système</th><th class="xc">Propriétaire</th><th>Risque</th><th>Statut</th><th class="xc">Revue</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div id="cg"></div>
+    <div class="empty" id="em">Aucun système ne correspond à votre recherche.</div>
+    <div class="foot" id="cnt"></div>
+  </div>
+</section>
+<aside id="det" class="card"></aside>
+<section id="v-new" class="card">
+  <div class="fh"><div><h2>Déclarer un <i>système IA</i></h2><small style="color:var(--mut)">Les champs * sont obligatoires.</small></div><button class="ic" data-a="list" aria-label="Fermer">✕</button></div>
+  <div class="row"><div><label>Nom du système <sup>*</sup></label><input id="f-nom" placeholder="Ex. Assistant de tri des courriers"></div><div><label>Fournisseur / modèle</label><input id="f-four" placeholder="Interne, Mistral…"></div></div>
+  <div class="row"><div><label>Propriétaire métier <sup>*</sup></label><input id="f-prop" placeholder="Prénom Nom"></div><div><label>Direction</label><select id="f-dir"><option>Systèmes d’information</option><option>Juridique</option><option>Finance</option><option>Ressources humaines</option><option>Relation client</option></select></div></div>
+  <div class="row"><div style="grid-column:1/-1"><label>Finalité</label><textarea placeholder="Besoin et résultat attendu…"></textarea></div></div>
+  <label>Niveau de risque</label>
+  <div class="risk">
+    <label><input type="radio" name="r" value="Minimal" checked><div>Minimal<small>Sans impact</small></div></label>
+    <label><input type="radio" name="r" value="Limité"><div>Limité<small>Transparence</small></div></label>
+    <label><input type="radio" name="r" value="Élevé"><div>Élevé<small>Contrôle renforcé</small></div></label>
+    <label><input type="radio" name="r" value="Interdit"><div>Interdit<small>Non autorisé</small></div></label>
+  </div>
+  <div class="row"><div><label>Statut</label><select id="f-st"><option>Idée</option><option selected>En évaluation</option><option>En production</option><option>Retiré</option></select></div><div><label>Prochaine revue</label><input id="f-rev" type="date" value="2027-03-01"></div></div>
+  <div class="actions"><button class="btn o" data-a="list">Annuler</button><button class="btn" id="save">Ajouter au registre →</button></div>
+</section>
+</main>
+<div id="pl"><div class="pb"><input id="pq" placeholder="Que souhaitez-vous faire ? (Échap pour fermer)"><ul id="pu"></ul></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var D=[["Assistant de tri des courriers","Interne · LLM léger","Claire Martin","Relation client","Limité","En production","2027-02-12"],["Scoring des candidatures","Éditeur RH","Julien Roche","Ressources humaines","Élevé","En évaluation","2026-12-20"],["Résumé de contrats","Azure OpenAI","Sophie Bernard","Juridique","Limité","En production","2027-04-05"],["Détection de fraude","Interne · ML","Marc Dupuis","Finance","Élevé","En production","2026-12-15"],["Chatbot FAQ collaborateurs","Mistral","Amina Benali","Systèmes d’information","Minimal","En production","2027-06-30"],["Estimation de biens","Crédit Logement","Paul Girard","Finance","Limité","Idée","2027-01-18"],["Reconnaissance d’émotions","Éditeur tiers","Luc Moreau","Ressources humaines","Interdit","Retiré","2026-11-30"],["Aide à la rédaction de code","Copilote","Inès Lambert","Systèmes d’information","Minimal","En évaluation","2027-02-01"]].map(function(a,i){return{id:i,n:a[0],f:a[1],o:a[2],d:a[3],r:a[4],s:a[5],v:a[6]}});
+var RC={Minimal:"t-ok",Limité:"t-in",Élevé:"t-hi",Interdit:"t-ko"},SC={"Idée":"t-in","En évaluation":"t-wr","En production":"t-ok","Retiré":"t-ko"};
+var rk="",cur=0,B=document.body,$=function(i){return document.getElementById(i)},all=function(s){return document.querySelectorAll(s)};
+var fd=function(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]},soon=function(s){return(new Date(s)-new Date("2026-12-08"))/864e5<45};
+var tg=function(c,t){return'<span class="tag '+c+'">'+t+'</span>'};
+function ini(o){return o.split(" ").map(function(w){return w[0]}).join("")}
+function render(){
+  var q=$("q").value.toLowerCase(),st=$("fs").value;
+  var L=D.filter(function(x){return(!rk||x.r==rk)&&(!st||x.s==st)&&(x.n+x.f+x.o+x.d).toLowerCase().indexOf(q)>-1});
+  $("tb").innerHTML=L.map(function(x){return'<tr data-i="'+x.id+'" class="'+(x.id==cur?"sel":"")+'"><td class="nm">'+x.n+'<small>'+x.f+'</small></td><td class="xc"><span class="av">'+ini(x.o)+'</span>'+x.o+'</td><td>'+tg(RC[x.r],x.r)+'</td><td>'+tg(SC[x.s],x.s)+'</td><td class="xc"'+(soon(x.v)&&x.s!="Retiré"?' style="color:var(--wr);font-weight:600"':'')+'>'+fd(x.v)+'</td></tr>'}).join("");
+  $("cg").innerHTML=L.map(function(x){return'<div class="cd" data-i="'+x.id+'"><h3>'+x.n+'</h3><p>'+x.f+'</p>'+tg(RC[x.r],x.r)+' '+tg(SC[x.s],x.s)+'<div class="l"><span><span class="av">'+ini(x.o)+'</span>'+x.o.split(" ")[0]+'</span><span>Revue '+fd(x.v)+'</span></div></div>'}).join("");
+  $("em").style.display=L.length?"none":"block";$("cnt").textContent=L.length+" système"+(L.length>1?"s":"");
+  $("k1").textContent=D.length;$("k2").textContent=D.filter(function(x){return x.s=="En production"}).length;$("k3").textContent=D.filter(function(x){return x.r=="Élevé"}).length;$("k4").textContent=D.filter(function(x){return soon(x.v)&&x.s!="Retiré"}).length;
+}
+function sel(i){cur=i;var x=D[i];
+  $("det").innerHTML='<small style="color:var(--mut)">Détail du système</small><h2>'+x.n+'</h2><p style="color:var(--mut);margin:2px 0 12px">'+x.f+'</p>'+tg(RC[x.r],x.r)+' '+tg(SC[x.s],x.s)+'<div class="kv"><div><small>Propriétaire</small>'+x.o+'</div><div><small>Direction</small>'+x.d+'</div><div><small>Prochaine revue</small>'+fd(x.v)+'</div><div><small>Référence</small>IA-'+(100+x.id)+'</div></div><div class="actions" style="border:0;padding:0"><button class="btn o">Historique</button><button class="btn">Modifier</button></div>';
+  all("#tb tr").forEach(function(r){r.classList.toggle("sel",r.dataset.i==i)});}
+function setS(s){B.dataset.s=s;all("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.a==s)});if(B.dataset.v=="a")scrollTo({top:0})}
+function setV(n){B.dataset.v=n;all("#vs button").forEach(function(b){b.classList.toggle("on",b.dataset.n==n)});if(location.hash!="#"+n)location.hash=n;setS("list")}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2300)}
+function pal(on){$("pl").classList.toggle("on",on);if(on){$("pq").value="";pl();$("pq").focus()}}
+function pl(){var q=$("pq").value.toLowerCase(),A=[["Suivi du registre","Aller à",function(){setS("list")}],["Déclarer un système","Créer",function(){setS("new")}],["Changer de thème","Affichage",function(){$("th").click()}]];
+  D.forEach(function(x){A.push([x.n,"Système",function(){setS("list");sel(x.id)}])});
+  var R=A.filter(function(a){return a[0].toLowerCase().indexOf(q)>-1}).slice(0,7);
+  $("pu").innerHTML=R.map(function(a,i){return'<li data-i="'+i+'">'+a[0]+'<small>'+a[1]+'</small></li>'}).join("");
+  $("pu").onclick=function(e){var l=e.target.closest("li");if(l){pal(false);R[l.dataset.i][2]()}};$("pq").onkeydown=function(e){if(e.key=="Enter"&&R[0]){pal(false);R[0][2]()}}}
+all("[data-a]").forEach(function(b){b.onclick=function(){var a=b.dataset.a;a=="k"?pal(true):setS(a)}});
+all("#vs button").forEach(function(b){b.onclick=function(){setV(b.dataset.n)}});
+$("bd").onclick=function(){setS("list")};$("pq").oninput=pl;$("pl").onclick=function(e){if(e.target==$("pl"))pal(false)};
+addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key=="k"){e.preventDefault();pal(true)}if(e.key=="Escape"){pal(false);if(B.dataset.v!="a"||B.dataset.s=="new")setS("list")}});
+$("q").oninput=render;$("fs").onchange=render;
+$("chips").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;rk=c.dataset.r;all(".chip").forEach(function(x){x.classList.toggle("on",x==c)});render()};
+function pick(e){var r=e.target.closest("[data-i]");if(r)sel(+r.dataset.i)}$("tb").onclick=pick;$("cg").onclick=pick;
+$("save").onclick=function(){var n=$("f-nom").value.trim(),p=$("f-prop").value.trim();if(!n||!p){toast("Renseignez le nom et le propriétaire");return}
+  var id=D.length;D.unshift({id:id,n:n,f:$("f-four").value||"Non précisé",o:p,d:$("f-dir").value,r:document.querySelector("input[name=r]:checked").value,s:$("f-st").value,v:$("f-rev").value||"2027-03-01"});
+  render();sel(id);setS("list");toast("Système ajouté au registre ✓")};
+var root=document.documentElement;function setT(t){root.dataset.theme=t;$("th").textContent=t=="dark"?"☀":"☾"}
+setT(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");$("th").onclick=function(){setT(root.dataset.theme=="dark"?"light":"dark")};
+addEventListener("hashchange",function(){var h=location.hash.slice(1);if("abcd".indexOf(h)>-1&&h&&h!=B.dataset.v)setV(h)});
+render();sel(0);var h0=location.hash.slice(1);setV(h0&&"abcd".indexOf(h0)>-1?h0:"a");
+</script>
+</body>
+</html>

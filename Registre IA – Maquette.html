@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registre IA – Maquette</title>
+<meta name="claude:search" content="Maquette d’application web de registre des systèmes d’intelligence artificielle. Deux écrans : création d’une fiche de système IA et liste suivie avec indicateurs, filtres et tableau. Style turquoise et vert dégradé, coins arrondis, mode clair et sombre.">
+<style>
+:root{--bg:#f6f9f9;--card:#fff;--ink:#14212b;--mut:#5d6b76;--line:#e1e9ea;--a:#00b5b8;--a2:#5ddc94;--soft:#e3f7f7;--hdr:rgba(255,255,255,.85);--sh:0 8px 30px rgba(0,60,70,.08);
+--ok:#1f9d63;--okb:#e0f6ea;--wr:#b7791f;--wrb:#fdf1d8;--hi:#d9480f;--hib:#ffe8dc;--ko:#c0243b;--kob:#fde1e5;--info:#2563eb;--infob:#e4ecff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0e1519;--card:#16212a;--ink:#e8f1f3;--mut:#93a4ae;--line:#25343f;--a:#26d0d3;--a2:#5ddc94;--soft:#12353a;--hdr:rgba(14,21,25,.85);--sh:0 8px 30px rgba(0,0,0,.4);
+--okb:#123a28;--ok:#5ddc94;--wrb:#3d3012;--wr:#f2c260;--hib:#40200f;--hi:#ff9a62;--kob:#401720;--ko:#ff7d92;--infob:#172a52;--info:#8fb0ff;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1519;--card:#16212a;--ink:#e8f1f3;--mut:#93a4ae;--line:#25343f;--a:#26d0d3;--soft:#12353a;--hdr:rgba(14,21,25,.85);--sh:0 8px 30px rgba(0,0,0,.4);--okb:#123a28;--ok:#5ddc94;--wrb:#3d3012;--wr:#f2c260;--hib:#40200f;--hi:#ff9a62;--kob:#401720;--ko:#ff7d92;--infob:#172a52;--info:#8fb0ff;color-scheme:dark}}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transition:background .25s,color .25s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:30}
+.blob{position:fixed;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a));opacity:.16;z-index:0;pointer-events:none}
+.b1{width:420px;height:420px;right:-120px;top:-100px}.b2{width:300px;height:300px;left:-110px;bottom:-90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:20px}.logo i{color:var(--a);font-style:normal}
+nav{display:flex;gap:4px;margin:0 auto}
+nav button{background:none;border:0;color:var(--ink);font:inherit;font-weight:500;padding:8px 16px;border-radius:99px;cursor:pointer}
+nav button.on{color:var(--a);background:var(--soft)}nav button:hover{color:var(--a)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--a);background:var(--a);color:#042a2c;font:inherit;font-weight:600;padding:9px 18px;border-radius:99px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,181,184,.35)}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}.btn.o:hover{border-color:var(--a);box-shadow:none}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:17px}
+main{position:relative;z-index:1;max-width:1180px;margin:auto;padding:28px 20px 60px}
+h1{font-size:clamp(24px,4vw,34px);font-weight:500;margin:0 0 6px}h1 em{color:var(--a);font-style:normal}
+.sub{color:var(--mut);margin:0 0 24px}
+.view{display:none;animation:in .3s}.view.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.kpi{padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.kpi b{display:block;font-size:30px;font-weight:600}.kpi span{color:var(--mut);font-size:13px}
+.kpi.hero{background:linear-gradient(135deg,var(--a),#00969a);color:#fff;border:0}.kpi.hero span{color:#e0fbfb}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:220px;position:relative}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;outline:0;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--soft)}
+.search input{padding-left:38px;border-radius:99px}.search:before{content:"⌕";position:absolute;left:15px;top:6px;font-size:20px;color:var(--mut)}
+.tools select{width:auto;border-radius:99px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--a);border-color:var(--a);color:#042a2c;font-weight:600}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:600;padding:10px 14px}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:var(--soft)}
+.nm{font-weight:600}.nm small{display:block;font-weight:400;color:var(--mut)}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{background:var(--okb);color:var(--ok)}.t-wr{background:var(--wrb);color:var(--wr)}.t-hi{background:var(--hib);color:var(--hi)}.t-ko{background:var(--kob);color:var(--ko)}.t-in{background:var(--infob);color:var(--info)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--a);font-size:12px;font-weight:700;margin-right:8px;vertical-align:middle}
+.foot{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;padding-top:14px}
+.empty{display:none;text-align:center;color:var(--mut);padding:30px}
+/* form */
+.grid{display:grid;grid-template-columns:230px 1fr;gap:22px}
+.steps{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;gap:6px;padding:0;list-style:none;margin:0}
+.steps a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;color:var(--mut);text-decoration:none;font-weight:500}
+.steps a span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:13px}
+.steps a.on{color:var(--ink);background:var(--soft)}.steps a.on span{background:var(--a);color:#042a2c;border-color:var(--a)}
+fieldset{border:0;padding:0;margin:0 0 18px}.card h2{margin:0 0 4px;font-size:18px;font-weight:600}.card h2 i{font-style:normal;color:var(--a)}
+.hint{color:var(--mut);font-size:13px;margin:0 0 16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}label sup{color:var(--ko)}
+textarea{min-height:84px;resize:vertical}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.risk label{margin:0;cursor:pointer}.risk input{display:none}
+.risk div{border:1.5px solid var(--line);border-radius:16px;padding:14px;height:100%;transition:.15s}
+.risk b{display:block;margin-bottom:2px}.risk small{color:var(--mut);font-weight:400}
+.risk input:checked+div{border-color:var(--a);background:var(--soft);box-shadow:0 0 0 3px var(--soft)}
+.sw{display:flex;gap:10px;align-items:center;font-weight:500;margin:6px 0}.sw input{width:18px;height:18px;accent-color:var(--a)}
+.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.steps{display:none}nav{margin:0}.bar{gap:8px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<header><div class="bar">
+  <div class="logo">REGISTRE<i>.</i>IA</div>
+  <nav>
+    <button class="on" data-v="list">Suivi du registre</button>
+    <button data-v="new">Nouveau système</button>
+  </nav>
+  <button class="btn hide-s" data-v="new">+ Déclarer un système</button>
+  <button class="ic" id="th" title="Changer de thème" aria-label="Changer de thème">☾</button>
+</div></header>
+
+<main>
+<!-- LISTE -->
+<section class="view on" id="v-list">
+  <h1>Suivi du <em>registre</em> des systèmes IA</h1>
+  <p class="sub">Vue d’ensemble, niveaux de risque et prochaines revues. Dernière mise à jour : 08/12/2026 à 09:42.</p>
+  <div class="kpis">
+    <div class="kpi hero"><b id="k1">0</b><span>Systèmes déclarés</span></div>
+    <div class="kpi"><b id="k2">0</b><span>En production</span></div>
+    <div class="kpi"><b id="k3" style="color:var(--hi)">0</b><span>Risque élevé</span></div>
+    <div class="kpi"><b id="k4" style="color:var(--wr)">0</b><span>Revue à planifier</span></div>
+  </div>
+  <div class="card">
+    <div class="tools">
+      <div class="search"><input id="q" placeholder="Rechercher un système, un propriétaire, un fournisseur…"></div>
+      <select id="fs"><option value="">Tous les statuts</option><option>Idée</option><option>En évaluation</option><option>En production</option><option>Retiré</option></select>
+      <button class="btn o" id="exp">Exporter JSON</button>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-r="">Tous les risques</button>
+      <button class="chip" data-r="Minimal">Minimal</button>
+      <button class="chip" data-r="Limité">Limité</button>
+      <button class="chip" data-r="Élevé">Élevé</button>
+      <button class="chip" data-r="Interdit">Interdit</button>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Système</th><th>Propriétaire</th><th>Risque</th><th>Statut</th><th>Prochaine revue</th></tr></thead>
+      <tbody id="tb"></tbody></table></div>
+    <div class="empty" id="em">Aucun système ne correspond à votre recherche.</div>
+    <div class="foot"><span id="cnt"></span><span>Schéma registre-ia/v1</span></div>
+  </div>
+</section>
+
+<!-- CREATION -->
+<section class="view" id="v-new">
+  <h1>Déclarer un <em>système IA</em></h1>
+  <p class="sub">Quatre étapes courtes. Les champs marqués d’un * sont obligatoires, le reste peut être complété plus tard.</p>
+  <div class="grid">
+    <ul class="steps" id="steps">
+      <li><a href="#s1" class="on"><span>1</span>Identification</a></li>
+      <li><a href="#s2"><span>2</span>Usage &amp; données</a></li>
+      <li><a href="#s3"><span>3</span>Classification</a></li>
+      <li><a href="#s4"><span>4</span>Pilotage</a></li>
+    </ul>
+    <div class="card">
+      <fieldset id="s1"><h2><i>1.</i> Identification</h2><p class="hint">Qui est ce système et qui en répond ?</p>
+        <div class="row"><div><label>Nom du système <sup>*</sup></label><input id="f-nom" placeholder="Ex. Assistant de tri des courriers"></div>
+          <div><label>Fournisseur / modèle</label><input id="f-four" placeholder="Ex. Interne, Mistral, Azure OpenAI…"></div></div>
+        <div class="row"><div><label>Propriétaire métier <sup>*</sup></label><input id="f-prop" placeholder="Prénom Nom"></div>
+          <div><label>Direction</label><select id="f-dir"><option>Systèmes d’information</option><option>Juridique</option><option>Finance</option><option>Ressources humaines</option><option>Relation client</option></select></div></div>
+      </fieldset>
+      <fieldset id="s2"><h2><i>2.</i> Usage &amp; données</h2><p class="hint">À quoi sert-il et sur quoi s’appuie-t-il ?</p>
+        <div class="row"><div style="grid-column:1/-1"><label>Finalité <sup>*</sup></label><textarea placeholder="Décrivez le besoin et le résultat attendu…"></textarea></div></div>
+        <div class="row"><div><label>Type de données traitées</label><select><option>Aucune donnée personnelle</option><option>Données personnelles</option><option>Données sensibles</option><option>Données confidentielles</option></select></div>
+          <div><label>Hébergement</label><select><option>SI interne (on prem)</option><option>Cloud européen</option><option>Cloud hors UE</option></select></div></div>
+        <label class="sw"><input type="checkbox"> Interaction directe avec des personnes (clients, collaborateurs)</label>
+      </fieldset>
+      <fieldset id="s3"><h2><i>3.</i> Classification du risque</h2><p class="hint">Choisissez le niveau qui correspond le mieux. Il pourra être revu après validation.</p>
+        <div class="risk" id="risk">
+          <label><input type="radio" name="r" value="Minimal" checked><div><b><span class="dot" style="color:var(--ok)"></span>Minimal</b><small>Aucun impact sur les personnes.</small></div></label>
+          <label><input type="radio" name="r" value="Limité"><div><b><span class="dot" style="color:var(--info)"></span>Limité</b><small>Obligation de transparence.</small></div></label>
+          <label><input type="radio" name="r" value="Élevé"><div><b><span class="dot" style="color:var(--hi)"></span>Élevé</b><small>Décision à fort impact, contrôle renforcé.</small></div></label>
+          <label><input type="radio" name="r" value="Interdit"><div><b><span class="dot" style="color:var(--ko)"></span>Interdit</b><small>Pratique non autorisée.</small></div></label>
+        </div>
+      </fieldset>
+      <fieldset id="s4"><h2><i>4.</i> Pilotage</h2><p class="hint">Statut actuel et prochaine échéance.</p>
+        <div class="row"><div><label>Statut</label><select id="f-st"><option>Idée</option><option selected>En évaluation</option><option>En production</option><option>Retiré</option></select></div>
+          <div><label>Prochaine revue</label><input id="f-rev" type="date" value="2027-03-01"></div></div>
+        <label class="sw"><input type="checkbox" checked> Supervision humaine prévue</label>
+        <label class="sw"><input type="checkbox"> Analyse d’impact réalisée</label>
+      </fieldset>
+      <div class="actions"><button class="btn o" data-v="list">Annuler</button><button class="btn o" id="draft">Enregistrer en brouillon</button><button class="btn" id="save">Ajouter au registre →</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+var D=[
+["Assistant de tri des courriers","Interne · LLM léger","Claire Martin","Relation client","Limité","En production","2027-02-12"],
+["Scoring des candidatures","Éditeur RH","Julien Roche","Ressources humaines","Élevé","En évaluation","2026-12-20"],
+["Résumé de contrats","Azure OpenAI","Sophie Bernard","Juridique","Limité","En production","2027-04-05"],
+["Détection de fraude","Interne · ML","Marc Dupuis","Finance","Élevé","En production","2026-12-15"],
+["Chatbot FAQ collaborateurs","Mistral","Amina Benali","Systèmes d’information","Minimal","En production","2027-06-30"],
+["Estimation de biens","Crédit Logement","Paul Girard","Finance","Limité","Idée","2027-01-18"],
+["Reconnaissance d’émotions","Éditeur tiers","Luc Moreau","Ressources humaines","Interdit","Retiré","2026-11-30"],
+["Aide à la rédaction de code","Copilote","Inès Lambert","Systèmes d’information","Minimal","En évaluation","2027-02-01"]
+].map(function(a,i){return{id:i,n:a[0],f:a[1],o:a[2],d:a[3],r:a[4],s:a[5],v:a[6]}});
+var RC={Minimal:"t-ok",Limité:"t-in",Élevé:"t-hi",Interdit:"t-ko"},SC={"Idée":"t-in","En évaluation":"t-wr","En production":"t-ok","Retiré":"t-ko"};
+var rk="",$=function(i){return document.getElementById(i)};
+function fd(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function soon(s){return (new Date(s)-new Date("2026-12-08"))/864e5<45}
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function render(){
+  var q=$("q").value.toLowerCase(),st=$("fs").value;
+  var L=D.filter(function(x){return(!rk||x.r==rk)&&(!st||x.s==st)&&(x.n+x.f+x.o+x.d).toLowerCase().indexOf(q)>-1});
+  $("tb").innerHTML=L.map(function(x){var ini=x.o.split(" ").map(function(w){return w[0]}).join("");
+    return '<tr><td class="nm">'+esc(x.n)+'<small>'+esc(x.f)+'</small></td><td><span class="av">'+ini+'</span>'+esc(x.o)+'</td><td><span class="tag '+RC[x.r]+'">'+x.r+'</span></td><td><span class="tag '+SC[x.s]+'">'+x.s+'</span></td><td'+(soon(x.v)&&x.s!="Retiré"?' style="color:var(--wr);font-weight:600"':'')+'>'+fd(x.v)+'</td></tr>'}).join("");
+  $("em").style.display=L.length?"none":"block";$("cnt").textContent=L.length+" système"+(L.length>1?"s":"")+" affiché"+(L.length>1?"s":"");
+  $("k1").textContent=D.length;$("k2").textContent=D.filter(function(x){return x.s=="En production"}).length;
+  $("k3").textContent=D.filter(function(x){return x.r=="Élevé"}).length;
+  $("k4").textContent=D.filter(function(x){return soon(x.v)&&x.s!="Retiré"}).length;
+}
+function show(v){
+  document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id=="v-"+v)});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v==v)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2400)}
+document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+$("q").oninput=render;$("fs").onchange=render;
+$("chips").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;rk=c.dataset.r;
+  document.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x==c)});render()};
+$("save").onclick=function(){
+  var n=$("f-nom").value.trim(),p=$("f-prop").value.trim();
+  if(!n||!p){toast("Renseignez le nom et le propriétaire");return}
+  D.unshift({id:D.length,n:n,f:$("f-four").value||"Non précisé",o:p,d:$("f-dir").value,r:document.querySelector("input[name=r]:checked").value,s:$("f-st").value,v:$("f-rev").value||"2027-03-01"});
+  render();show("list");toast("Système ajouté au registre ✓");
+};
+$("draft").onclick=function(){toast("Brouillon enregistré")};
+$("exp").onclick=function(){
+  var b=new Blob([JSON.stringify({schema:"registre-ia/v1",systemes:D},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="registre-ia.json";a.click();
+};
+// thème
+var root=document.documentElement;
+function setT(t){root.dataset.theme=t;$("th").textContent=t=="dark"?"☀":"☾"}
+setT(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+$("th").onclick=function(){setT(root.dataset.theme=="dark"?"light":"dark")};
+// étapes actives
+var st=document.querySelectorAll("#steps a");
+addEventListener("scroll",function(){var cur=0;["s1","s2","s3","s4"].forEach(function(id,i){if($(id).getBoundingClientRect().top<180)cur=i});
+  st.forEach(function(a,i){a.classList.toggle("on",i==cur)})});
+render();
+</script>
+</body>
+</html>

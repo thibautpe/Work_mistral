@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>registre.ia – V6 Cartes + volet</title><meta name="claude:search" content="Maquette d’un registre des systèmes d’IA aux couleurs turquoise et vert menthe : liste de suivi et création d’une fiche, avec une expérience d’usage propre à la version V6 Cartes + volet. Mode clair et sombre."><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"><style>:root{--bg:#F4F7F7;--panel:#fff;--ink:#141414;--mute:#6B6F72;--line:#E4E8E9;--soft:#EEF2F2;--teal:#00B5BD;--teal-ink:#007F86;--on-teal:#fff;--tealsoft:#DDF5F6;--nav:#2B333B;--g1:#7DE79A;--g2:#12BDB0;--ok:#0B8A5F;--ok-bg:#DAF4E8;--warn:#A86400;--warn-bg:#FCEBCB;--bad:#C2304A;--bad-bg:#FBE0E5;--shadow:0 2px 14px rgba(20,30,35,.09);color-scheme:light; box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1415;--panel:#171D1F;--ink:#EDF2F2;--mute:#97A3A6;--line:#272F32;--soft:#1E2527;--teal:#2CD0D6;--teal-ink:#2CD0D6;--on-teal:#06292B;--tealsoft:#123A3D;--nav:#0A0E0F;--ok:#4FD6A0;--ok-bg:#12352B;--warn:#F2B35A;--warn-bg:#3B2C10;--bad:#FF7C93;--bad-bg:#3E1824;--shadow:0 2px 18px rgba(0,0,0,.45);color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0F1415;--panel:#171D1F;--ink:#EDF2F2;--mute:#97A3A6;--line:#272F32;--soft:#1E2527;--teal:#2CD0D6;--teal-ink:#2CD0D6;--on-teal:#06292B;--tealsoft:#123A3D;--nav:#0A0E0F;--ok:#4FD6A0;--ok-bg:#12352B;--warn:#F2B35A;--warn-bg:#3B2C10;--bad:#FF7C93;--bad-bg:#3E1824;--shadow:0 2px 18px rgba(0,0,0,.45);color-scheme:dark;}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:300 16px/1.55 'Manrope',system-ui,sans-serif;transition:background .25s}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.01em}b{font-weight:500}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}.t{color:var(--teal-ink)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:600 25px 'Manrope',sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink)}.logo em{font-style:normal;color:var(--teal)}
+.ver{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}.sp{flex:1}
+.nv{display:flex;gap:4px;background:var(--soft);border-radius:99px;padding:4px}
+.nv a{padding:7px 16px;border-radius:99px;text-decoration:none;color:var(--mute);font-size:14.5px}.nv a.on{background:var(--panel);color:var(--teal-ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.outline{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--ink);background:none;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:12px;border:0;background:var(--teal);color:var(--on-teal);padding:7px 7px 7px 20px;border-radius:99px;cursor:pointer;font-size:15px;text-decoration:none}
+.btn i{width:30px;height:30px;border-radius:50%;background:var(--on-teal);display:grid;place-items:center}.btn i svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);padding:11px 20px}.btn:hover{filter:brightness(1.06)}
+.view{display:none}.view.on{display:block}.wrap{padding:28px clamp(16px,4vw,40px) 60px;max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.top h1{font-size:clamp(25px,4vw,36px);line-height:1.2}.top p{margin:6px 0 0;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 11px;font-size:13.5px;white-space:nowrap}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-n{background:var(--soft);color:var(--mute)}
+.av{width:28px;height:28px;border-radius:50%;background:var(--tealsoft);color:var(--teal-ink);display:inline-grid;place-items:center;font-size:12px;font-weight:500;flex:none}
+label>span{display:block;margin:0 0 6px;font-size:14.5px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:11px 13px;outline:0}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--teal);background:var(--panel);box-shadow:0 0 0 3px var(--tealsoft)}textarea{min-height:84px;resize:vertical}
+.rk{position:relative}.rk input{position:absolute;opacity:0}.rk div{border:1.5px solid var(--line);border-radius:12px;padding:12px;height:100%;cursor:pointer;background:var(--panel)}
+.rk b{display:block}.rk small{display:block;color:var(--mute);font-size:13px;line-height:1.35}.rk input:checked+div{border-color:var(--teal);background:var(--tealsoft)}.rk input:focus-visible+div{outline:2px solid var(--teal)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.checks label{display:flex;gap:12px;align-items:center;padding:8px 0;cursor:pointer}.checks input{accent-color:var(--teal);width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--nav);color:#fff;padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:30}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.nv a{padding:7px 10px}.ver{display:none}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.stack{padding:18px 20px;margin-bottom:20px}.sbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--soft);gap:2px}.sbar i{display:block;height:100%}
+.leg{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.leg button{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:8px}.leg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.pc{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rc);border-radius:14px;padding:18px;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .15s}.pc:hover{transform:translateY(-2px)}
+.pc h3{font-size:18px;line-height:1.3;margin-top:6px}.pc small{color:var(--mute)}.pg{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:8px}.pg i{display:block;height:100%;background:var(--teal)}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-top:4px}.foot span:last-child{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.ovl{position:fixed;inset:0;background:rgba(10,20,22,.45);opacity:0;pointer-events:none;transition:.25s;z-index:20}.ovl.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--panel);z-index:21;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top,0px)}.dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}.dh h2{font-size:21px}
+.x{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px}
+.db{padding:20px 22px;overflow:auto;flex:1;display:grid;gap:16px;align-content:start}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.df{padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.df span{color:var(--mute);font-size:14px}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}</style></head><body><header class="hd"><a class="logo" href="#liste">REGISTRE<em>.</em>IA</a><span class="ver">V6 Cartes + volet</span><span class="sp"></span><nav class="nv"><a href="#liste" data-nav="liste">Mes systèmes</a><a href="#creation" data-nav="creation">Nouvelle fiche</a></nav><button class="outline" id="theme" aria-label="Changer de thème"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span id="tl">Mode sombre</span></button></header><section class="view" id="v-liste"><div class="wrap"><div class="top"><div><h1>Vos systèmes d’IA, <span class="t">classés par risque</span></h1><p>Cliquez sur une carte pour ouvrir et modifier sa fiche.</p></div><button class="btn" id="add">Nouvelle fiche<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
+<div class="card stack"><div class="sbar" id="sbar"></div><div class="leg" id="leg"></div></div><div class="cards" id="cards"></div></div></section>
+<section class="view" id="v-creation"></section>
+<div class="ovl" id="ov"></div>
+<aside class="dr" id="dr" aria-hidden="true" role="dialog" aria-label="Fiche du système"><div class="dh"><h2 id="dt">Nouvelle fiche</h2><button class="x" id="cl" aria-label="Fermer">×</button></div>
+<div class="db"><label><span>Nom du système</span><input type="text" id="n" placeholder="Ex. Assistant de rédaction d’annonces"></label>
+<div class="g2"><label><span>Fournisseur</span><input type="text" id="f"></label><label><span>Service</span><select id="s"><option>Commercial</option><option>Ressources humaines</option><option>Finance</option><option>Juridique</option><option>Support client</option><option>Informatique</option></select></label></div>
+<div><span style="font-size:14.5px;display:block;margin-bottom:6px">Niveau de risque</span><div class="rg" id="rg"></div></div>
+<label><span>Responsable</span><input type="text" id="p" placeholder="Prénom Nom"></label>
+<div class="checks" id="ck"></div></div>
+<div class="df"><span id="pcn">0/4 contrôles</span><button class="btn" id="sv">Enregistrer<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div></aside><div class="toast" id="toast" role="status"></div><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+const rc={Minimal:"p-ok",Limité:"p-warn",Élevé:"p-bad",Interdit:"p-n"},sc={Conforme:"p-ok","En revue":"p-warn","À documenter":"p-bad",Retiré:"p-n"};
+const data=[
+ {n:"Assistant de rédaction d’annonces",f:"Mistral AI",s:"Commercial",r:"Limité",st:"Conforme",p:"Camille Roux",d:"12 mars 2027",c:4},
+ {n:"Tri automatique des CV",f:"HireLogic",s:"Ressources humaines",r:"Élevé",st:"À documenter",p:"Nadia Benali",d:"15 janv. 2027",c:1},
+ {n:"Chatbot du service client",f:"Intercom",s:"Support client",r:"Limité",st:"En revue",p:"Julien Martin",d:"28 févr. 2027",c:3},
+ {n:"Estimation de valeur des biens",f:"Interne",s:"Commercial",r:"Limité",st:"Conforme",p:"Sophie Girard",d:"9 juin 2027",c:4},
+ {n:"Détection de fraude documentaire",f:"Onfido",s:"Juridique",r:"Élevé",st:"En revue",p:"Marc Lefèvre",d:"3 févr. 2027",c:2},
+ {n:"Filtre anti-spam",f:"Microsoft",s:"Informatique",r:"Minimal",st:"Conforme",p:"Léa Dubois",d:"1 sept. 2027",c:4},
+ {n:"Analyse des émotions en visio",f:"Sentia",s:"Ressources humaines",r:"Interdit",st:"À documenter",p:"Nadia Benali",d:"Retrait à planifier",c:0}
+];let uid=0;data.forEach(d=>d.id=uid++);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
+function route(){const v=location.hash==="#creation"?"creation":"liste";$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$$("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===v));scrollTo(0,0);if(window.onRoute)onRoute(v)}
+addEventListener("hashchange",route);
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("#tl").textContent=t==="dark"?"Mode clair":"Mode sombre";try{localStorage.setItem("theme-v6",t)}catch(e){}}
+$("#theme").addEventListener("click",()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"));
+(function(){let t=null;try{t=localStorage.getItem("theme-v6")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";setTheme(t)})();
+const RK=["Minimal","Limité","Élevé","Interdit"],RC={Minimal:"var(--ok)",Limité:"var(--warn)",Élevé:"var(--bad)",Interdit:"var(--mute)"};
+const RD={Minimal:"Filtres, correcteurs",Limité:"Chatbots, contenus générés",Élevé:"Décisions sur des personnes",Interdit:"Pratiques exclues"};
+const CK=["Analyse RGPD réalisée","Supervision humaine prévue","Utilisateurs informés","Documentation fournisseur reçue"];
+const stOf=c=>c>=4?"Conforme":c>=2?"En revue":"À documenter";let rf="all",cur=null;
+function list(){const n=RK.map(r=>data.filter(d=>d.r===r).length);
+ $("#sbar").innerHTML=RK.map((r,i)=>`<i style="flex:${n[i]||0.001};background:${RC[r]}" title="${r}"></i>`).join("");
+ $("#leg").innerHTML=`<button data-r="all" aria-pressed="${rf==="all"}">Tous · ${data.length}</button>`+RK.map((r,i)=>`<button data-r="${r}" aria-pressed="${rf===r}"><span class="dot" style="background:${RC[r]};margin:0"></span>${r} · ${n[i]}</button>`).join("");
+ $("#cards").innerHTML=data.filter(d=>rf==="all"||d.r===rf).map(d=>`<article class="pc" tabindex="0" data-id="${d.id}" style="--rc:${RC[d.r]}"><span><span class="pill ${sc[d.st]}">${d.st}</span></span><h3>${esc(d.n)}</h3><small>${esc(d.f)} · ${esc(d.s)}</small><div class="pg"><i style="width:${d.c/4*100}%"></i></div><div class="foot"><span>${d.c}/4 contrôles</span><span><span class="av">${esc(ini(d.p))}</span>${esc(d.p.split(" ")[0])}</span></div></article>`).join("")}
+$("#leg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;rf=b.dataset.r;list()});
+$("#rg").innerHTML=RK.map(r=>`<label class="rk"><input type="radio" name="r" value="${r}"><div><b><span class="dot" style="background:${RC[r]}"></span>${r}</b><small>${RD[r]}</small></div></label>`).join("");
+$("#ck").innerHTML=CK.map((x,i)=>`<label><input type="checkbox" class="ck" data-i="${i}">${x}</label>`).join("");
+const cnt=()=>{$("#pcn").textContent=$$(".ck:checked").length+"/4 contrôles"};$("#ck").addEventListener("change",cnt);
+function open(d){cur=d;$("#dt").textContent=d?"Modifier la fiche":"Nouvelle fiche";
+ $("#n").value=d?d.n:"";$("#f").value=d?d.f:"";$("#s").value=d?d.s:"Commercial";$("#p").value=d&&d.p!=="Non assigné"?d.p:"";
+ $$("input[name=r]").forEach(r=>r.checked=r.value===(d?d.r:"Minimal"));$$(".ck").forEach((c,i)=>c.checked=d?i<d.c:false);cnt();
+ $("#dr").classList.add("on");$("#ov").classList.add("on");$("#dr").setAttribute("aria-hidden","false");setTimeout(()=>$("#n").focus(),300)}
+function close(){$("#dr").classList.remove("on");$("#ov").classList.remove("on");$("#dr").setAttribute("aria-hidden","true");if(location.hash==="#creation")history.replaceState(null,"","#liste"),route()}
+$("#add").onclick=()=>open(null);$("#cl").onclick=close;$("#ov").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("#cards").addEventListener("click",e=>{const c=e.target.closest(".pc");if(c)open(data.find(x=>x.id==c.dataset.id))});
+$("#cards").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".pc");if(c)open(data.find(x=>x.id==c.dataset.id))}});
+$("#sv").onclick=()=>{const n=$("#n").value.trim();if(!n){$("#n").focus();toast("Ajoutez un nom pour enregistrer.");return}
+ const c=$$(".ck:checked").length,o={n,f:$("#f").value||"Non renseigné",s:$("#s").value,r:$("input[name=r]:checked").value,p:$("#p").value||"Non assigné",c,st:stOf(c)};
+ if(cur)Object.assign(cur,o);else data.unshift({id:uid++,d:"À planifier",...o});list();close();toast("Fiche enregistrée")};
+window.onRoute=v=>{if(v==="creation"){$("#v-liste").classList.add("on");open(null)}};list();route();</script></body></html>
